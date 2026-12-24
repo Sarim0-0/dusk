@@ -1,6 +1,5 @@
-// Local-only preview for Node 24+. A browser profile acts as one simulated visitor.
+// Loopback server for the same application and session code used in production.
 import { createServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
@@ -27,8 +26,7 @@ function atomic(fn) {
     throw e;
   }
 }
-db.exec(`CREATE TABLE IF NOT EXISTS _preview_migrations(name TEXT PRIMARY KEY);
-  CREATE TABLE IF NOT EXISTS _preview_sessions(token TEXT PRIMARY KEY, visitor TEXT NOT NULL)`);
+db.exec('CREATE TABLE IF NOT EXISTS _preview_migrations(name TEXT PRIMARY KEY)');
 const sqlDir = new URL('./drizzle/', import.meta.url);
 for (const file of readdirSync(sqlDir).filter(f => f.endsWith('.sql')).sort()) {
   atomic(() => {
@@ -68,25 +66,16 @@ const DB = {
 const server = createServer(async (req, res) => {
   const host = '127.0.0.1:' + server.address().port;
   const origin = 'http://' + host;
-  if (req.headers.host !== host || !req.url.startsWith('/') ||
-      (req.headers.origin && req.headers.origin !== origin)) {
+  if (req.headers.host !== host || !req.url.startsWith('/')) {
     res.writeHead(403).end();
     return;
   }
   try {
     const headers = new Headers();
-    for (const name of ['content-type', 'content-length', 'origin', 'accept', 'sec-fetch-site']) {
+    for (const name of ['content-type', 'content-length', 'origin', 'accept', 'sec-fetch-site', 'cookie', 'x-dusk-player']) {
       if (req.headers[name]) headers.set(name, req.headers[name]);
     }
-    const token = req.headers.cookie?.match(/(?:^|;\s*)dusk_preview=([0-9a-f-]{36})(?:;|$)/)?.[1];
-    let id = token && db.prepare('SELECT visitor FROM _preview_sessions WHERE token=?').get(token)?.visitor;
-    if (!id) {
-      const session = randomUUID();
-      id = 'preview-' + randomUUID();
-      db.prepare('INSERT INTO _preview_sessions VALUES(?,?)').run(session, id);
-      res.setHeader('Set-Cookie', 'dusk_preview=' + session + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000');
-    }
-    headers.set('oai-authenticated-user-id', id);
+    headers.set('CF-Connecting-IP','127.0.0.1');
     const chunks = [];
     let bytes = 0;
     for await (const chunk of req) {
@@ -97,7 +86,7 @@ const server = createServer(async (req, res) => {
     const request = new Request(origin + req.url, {
       method: req.method, headers, body: bytes ? Buffer.concat(chunks) : undefined
     });
-    const result = await worker.fetch(request, { DB }, {});
+    const result = await worker.fetch(request, { ...process.env, DB }, {});
     res.writeHead(result.status, Object.fromEntries(result.headers));
     res.end(Buffer.from(await result.arrayBuffer()));
   } catch (e) {

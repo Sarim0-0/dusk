@@ -4,3 +4,11 @@ dist/
 *.db
 node_modules/
 site.tar.gz
+.wrangler/
+.dev.vars*
+.env
+.env.*
+*.pem
+*.p8
+*.key
+wrangler.local.jsonc

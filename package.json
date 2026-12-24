@@ -5,6 +5,15 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "start": "node preview.mjs"
+    "start": "node preview.mjs",
+    "test": "node scripts/test.mjs",
+    "deploy": "npm run build && wrangler deploy --config wrangler.local.jsonc"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.177.0"
   }
 }

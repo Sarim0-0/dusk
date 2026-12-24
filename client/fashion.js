@@ -112,7 +112,7 @@ function showPiece(i,source,seller=0){
  const drawer=side?row(state().slots.map((id,slot)=>btn('place',id===i.sku?'On '+(slot+1):'Display '+(slot+1),slot,id===i.sku?'ftRose':'')).join(''))+row(btn('edit','Edit',i.sku)+btn('duplicate','Make a copy',i.sku)+btn('askDelete','Delete',i.sku)):'';
  screen(i.name,'<div class="ftFit"><div class="ftMirror dwActor">'+window.DuskWalker(avatar)+'</div><div><small>'+esc(source==='shop'?get().inside?.shop.name||'Boutique':i.brand||state().name)+'</small><h3>'+esc(window.DuskLoomOptions.cut[i.design.cut])+'</h3>'+
  tip([['sleeve',' sleeves'],['neck',' collar'],['hem',' hem']].map(([key,s])=>window.DuskLoomOptions[key][i.design[key]]+s).join(' · '))+
- '<div class="ftCost">'+(free?(side?'Your design · '+money(i.price):'Owned'):money(i.price)+' · '+(ledger?ledger.balance+' available':'Sign in to buy'))+'</div>'+
+ '<div class="ftCost">'+(free?(side?'Your design · '+money(i.price):'Owned'):money(i.price)+' · '+(ledger?ledger.balance+' available':'Refresh balance'))+'</div>'+
  row(btn('turn','Turn around','','','FlipHorizontal2')+(free?primary('wear','Wear it','','Check'):primary('buy','Buy & wear','','Bookmark')))+drawer+
  (free?'':tip('One purchase adds this edition to your collection. The designer receives the stamps.'))+'</div></div>'+
  row(btn(side?'manage':source==='shop'?'browse':'orders',side?'My boutique':source==='shop'?'Collection':'Purchases','','','ChevronLeft')+btn('done','Done')))
@@ -144,8 +144,8 @@ function sales(){
 }
 
 function signIn(){
- screen('Open the online market',tip('Sign in to trade for stamps. You can also design and wear your own pieces privately.')+
- '<a class="primary stLogin" target="_top" href="/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+location.search+location.hash)+'">Sign in with ChatGPT</a>'+row(btn('manage','My boutique')))
+ screen('Open the online market',tip('Reconnect to trade for stamps. Your private designs are saved here.')+
+  row('<button class="ftBtn ftPrimary" type="button" data-do="account">Account &amp; profile</button>'+btn('manage','My boutique')))
 }
 function recover(s){
  const d=state();

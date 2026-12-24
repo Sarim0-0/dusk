@@ -1,0 +1,111 @@
+/* The traveler pass uses the market's night sky and the player's own artwork. */
+#qwRoot #daChip{
+ position:absolute;bottom:26px;left:2%;z-index:5;max-width:calc(46vw - 319px);
+ min-height:50px;padding:7px 17px 7px 14px;gap:11px;justify-content:flex-start;
+ background:var(--panel);color:#fff2da;border:1px solid var(--ed);border-radius:20px;box-shadow:var(--s)
+}
+#daChip span{display:grid;gap:1px;text-align:left;min-width:0}
+#daChip small{font-size:.72rem;line-height:1.25;color:#eacbbc}
+#daChip b{font-size:.89rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#daChip .icon,.daSetting .icon:first-child{color:#ffdb91}
+#sheet .daSetting{
+ display:flex;width:100%;font-size:.98rem;text-align:left;justify-content:flex-start;border-radius:15px;
+ color:#ffe6bc;padding:13px 14px;gap:10px;background:#ffe3b411;border:1px solid #ffdba638;margin-bottom:14px
+}
+.daSetting .icon:last-child{margin-left:auto}
+.daSetting small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;color:#eed0d4}
+#sheet[data-modal=account]{
+ --daGold:#ffda97;--daMuted:#e0ccd8;--daBorder:#ecc0b434;
+ width:486px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 28px);border-radius:25px;
+ color:#fff1db;background:radial-gradient(ellipse at 10% 0%,#50304c,transparent 75%),#291e36;
+ border:1px solid #efbe8d83;box-shadow:0 25px 90px #160922ba;scrollbar-color:#b87d8c #291d38;padding:0
+}
+#sheet[data-modal=account]::backdrop{background:#130d26a3;backdrop-filter:blur(7px)}
+#sheet[data-modal=account] .sheetHead{margin:0;padding:13px 21px;border-bottom:1px solid var(--daBorder)}
+#sheet[data-modal=account] .sheetHead h2{margin:0;font:normal 1.65rem/1.2 var(--face);letter-spacing:-.03em}
+#sheet[data-modal=account] .sheetHead button{width:36px;height:36px;border-radius:50%;background:#fff1}
+.daPanel{padding:18px 22px 20px;line-height:1.4;display:grid;gap:15px}
+.daPanel>*{min-width:0}
+.daPanel .daHint,.daPanel p{margin:0;color:var(--daMuted);font-size:.91rem;line-height:1.45}
+.daPanel h3{margin:0;font-size:1rem}
+.daPortrait{
+ display:flex;position:relative;isolation:isolate;align-items:center;gap:15px;
+ background:linear-gradient(110deg,#744467,#46375e 62%,#2e2a4e);overflow:hidden;
+ min-height:102px;padding:10px 15px;border:1px solid #ffd5a976;border-radius:16px;box-shadow:inset 0 0 0 4px #1b172a28
+}
+.daSky,.daSky:before,.daSky:after,.daSky i{position:absolute;z-index:-1;pointer-events:none}
+.daSky{inset:0;overflow:hidden}
+.daSky:before{content:"";left:-10%;bottom:-88px;width:98%;height:124px;background:#cc778a44;border-radius:50%;rotate:6deg}
+.daSky:after{content:"";right:-12%;bottom:-124px;width:110%;height:145px;background:#25203f77;border-radius:50%;rotate:-7deg}
+.daSky i{display:block;top:8%;left:20%;width:10px;height:10px;background:#ffda90;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)}
+.daSky i:nth-child(2){left:94%;top:22%;width:15px;height:15px;opacity:.7}
+.daSky i:nth-child(3){left:89%;width:7px;height:7px}
+.daFace{position:relative;flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:linear-gradient(#ae696c,#efac7d);border:2px solid var(--daGold);box-shadow:0 0 0 4px #2c172d5c;overflow:hidden}
+.daFace .dwSprite{width:84px;height:112px;max-width:none;position:absolute;top:-3px;left:50%;transform:translateX(-50%)}
+.daFace>.icon{color:#46283b}
+.daIdentity{min-width:0;overflow-wrap:anywhere}
+.daIdentity small{font-size:.72rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:var(--daGold)}
+.daIdentity h3{font:normal 1.66rem/1.24 var(--face);letter-spacing:-.02em;color:#fff3d6;margin:3px 0}
+.daIdentity p{font-size:.9rem;color:#fff1ea}
+.daLine,.daChoice,.daLinks,.daProviders{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.daLine>*,.daProviders>*,.daChoice button{flex:1}
+.daPanel .daAction{
+ min-height:43px;padding:9px 12px;color:#fff1dc;font-size:.92rem;font-weight:700;border-radius:12px;
+ border:1px solid var(--daBorder);background:#fff1;line-height:1.3;gap:7px
+}
+.daChoice{padding:4px;background:#1c142995;border:1px solid var(--daBorder);border-radius:15px;gap:4px}
+.daChoice .daAction{min-height:37px;border-color:transparent;background:transparent;color:var(--daMuted)}
+.daChoice .daSelected{background:#784667;color:#fff0d8;border-color:#ffdfb152}
+.daPanel .daPrimary{color:#432339;background:linear-gradient(#ffe7b2,#f8c077);border-color:#ffdaa5;min-height:46px;font-size:.98rem}
+.daForm,.daPrivate{display:grid;gap:13px}
+.daForm label{display:grid;gap:5px;font-size:.88rem;color:#ffeacf;font-weight:650}
+.daForm input,.daForm textarea{background:#19122a99;border:1px solid #deb8c84a;border-radius:12px;font-size:1rem;color:#fff1e2;padding:10px 12px;font-weight:400;min-height:44px;line-height:1.25}
+.daForm input:focus,.daForm textarea:focus{outline:1px solid var(--daGold);border-color:var(--daGold)}
+.daForm small{margin-top:-7px;font-size:.8rem;color:var(--daMuted)}
+.daSecret{display:grid;position:relative}
+.daSecret input{padding-right:48px}
+.daSecret button{position:absolute;top:2px;bottom:2px;right:2px;min-width:42px;color:var(--daGold)}
+.daLinks{gap:8px;flex-wrap:wrap}
+.daLinks .daAction{background:transparent;color:var(--daGold);border:0;font-size:.85rem;padding:6px 1px;min-height:32px}
+.daPrivate{gap:6px;border-block:1px solid var(--daBorder);padding:15px 0;overflow-wrap:anywhere}
+.daPrivate h3{display:flex;align-items:center;gap:7px;color:var(--daGold);font-size:.91rem}
+.daProviders{flex-wrap:wrap}
+.daProviders button{width:100%}
+.daOr{display:flex;align-items:center;gap:10px;font-size:.81rem;color:var(--daMuted);line-height:1}
+.daOr:before,.daOr:after{content:"";height:1px;background:var(--daBorder);flex:1}
+.daError:empty{display:none}
+.daPanel .daNotice,.daError{padding:10px 14px;font-size:.9rem;color:#d3ffdd;background:#2c504a;border-radius:12px}
+.daError{background:#752d45;color:#ffe7ba}
+.daPanel[aria-busy=true]{opacity:.7;cursor:wait}
+.qwActor.other .qwName{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){
+ #qwRoot #daChip:hover,#sheet .daSetting:hover{background:#543851}
+ .daAction:hover,.daSecret button:hover{filter:brightness(1.14);border-color:#ffd29c88}
+ .daLinks button:hover{text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:1050px){
+ #qwRoot #daChip{width:46px;max-width:none;height:46px;min-height:0;border-radius:50%;padding:0;justify-content:center}
+ #daChip span{display:none}
+}
+@media(max-width:820px),(max-height:580px){#qwRoot #daChip{display:none}}
+@media(max-width:500px),(max-height:790px){
+ #sheet[data-modal=account]{max-height:calc(100dvh - 16px);max-width:calc(100vw - 14px);border-radius:19px}
+ #sheet[data-modal=account] .sheetHead{padding:9px 14px}
+ #sheet[data-modal=account] .sheetHead h2{font-size:1.47rem}
+ .daPanel{gap:11px;padding:14px 15px}
+ .daPortrait{min-height:86px;padding:10px 12px;gap:13px}
+ .daFace{width:61px;height:61px}
+ .daFace .dwSprite{width:67px;height:89px}
+ .daIdentity h3{font-size:1.38rem}
+ .daForm{gap:10px}
+ .daPanel .daHint{font-size:.875rem}
+ .daChoice .daAction,.daProviders .daAction{font-size:.85rem;padding-inline:5px}
+ .daLinks .daAction{font-size:.79rem}
+ #sheet .daSetting{font-size:.88rem;gap:6px}
+ .daSetting small{font-size:.75rem;max-width:38%}
+}
+@media(max-width:365px){
+ .daLinks{justify-content:center;gap:0}
+ .daPanel{padding:12px}
+ .daSetting small{display:none}
+}

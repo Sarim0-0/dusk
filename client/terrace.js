@@ -76,7 +76,7 @@ function globalItems(doors){
  return doors.flatMap(d=>d.plan?d.plan.items.map(f=>({...f,x:f.x+444*d.slot,id:f.id+1000*d.slot,lot:d.slot,shop:d.id,rev:d.front?.rev||0})):[])
 }
 let editor,shop,plan,initial,sel,tab,group,drag,undo,redo,state,ro,zoom=1,snap=false,busy=false,storedKey,focusBack;
-const key=n=>'dusk.quay.front.1.'+shop.kind+'.'+n;
+const key=n=>window.duskVault.localKey('dusk.quay.front.1.'+shop.kind+'.'+n);
 function read(n='draft'){
  try{const d=JSON.parse(localStorage.getItem(key(n)));return valid(d)?d:null}catch{return null}
 }

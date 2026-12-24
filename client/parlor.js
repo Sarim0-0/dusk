@@ -82,7 +82,7 @@ function tableFor(o,items){
  for(const t of items.filter(i=>i.lot===o.lot&&(tables.includes(i.k)||i.k==='patioTable'))){const d=Math.hypot(o.x-t.x,o.y-t.y);if(d<r){circle=t.id;r=d}}
  return circle
 }
-const key=(k,s)=>'dusk.parlor.1.'+k+'.'+s;
+const key=(k,s)=>window.duskVault.localKey('dusk.parlor.1.'+k+'.'+s);
 function read(kind,slot='draft'){
  try{const d=JSON.parse(localStorage.getItem(key(kind,slot)));return safe(d)?d:null}catch{return null}
 }

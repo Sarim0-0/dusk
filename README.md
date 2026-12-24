@@ -2,15 +2,24 @@
 
 Lantern Quay is home to player shops and ten fictional neighbors. Start your own boutique, café, florist or bakery in solo mode, or publish a shop to serve other players. Local customers pay in stars. Player purchases use stamps. Both are game currencies.
 
-[Play Dusk online](https://dusk-night-journal-6m2v.sarim-7212.chatgpt.site) · [Testing and deployment](#source-and-local-testing)
+[Play Dusk online](https://dusk-lantern-quay.dusk-market.workers.dev) · [Testing and deployment](#source-and-local-testing)
+
+## Play as a guest or keep your progress
+
+Open the game to play immediately. **Go live → Join live** lets guests meet other travelers. You can create shops, trade, purchase garments and send postcards without registering. Choose **Save progress** to give your current traveler a username, email and password. Registration keeps the same player, published shop, stamps, purchases, mailbox and private browser save. Write down your password somewhere safe. Email verification and password reset by email are not configured.
+
+**Sign in** switches to an existing account instead. Dusk holds this browser's guest separately and restores it when you sign out. Players can edit a public username and bio from their profile. Other players never receive your account email.
+
+**Before clearing cookies, leaving private browsing or changing devices**, register the guest you want to keep. Your online market progress travels with your account. Personal rooms, journal entries, local characters and design drafts stay in the browser that created them. Use the game's backup tools to move local data. A new host has separate browser storage and a separate market database. Registration on this host cannot import another host's balances or purchases.
 
 ## Run locally
 
 With Node.js 24 or later, run these commands from the repository root.
 
 ```sh
-node scripts/build.mjs
-node preview.mjs
+npm ci
+npm run build
+npm start
 ```
 
 Open the local URL printed in your terminal. To try multiplayer on one computer, open it in two separate browser profiles.
@@ -54,7 +63,7 @@ Open **Style** at the bottom of the market, tap your own traveler or visit the t
 ## Walk together
 
 * Open the market and walk with WASD, arrow keys, or a tap. Hold Shift to run or drag to steer. Tap a storefront to walk through the door, or use E to enter the nearest shop and interact at the counter. M opens the map. Choose Buddy for a game of fetch or let your companion choose a stop.
-* Select Go live, sign in with ChatGPT if prompted, then choose Join live. Everyone starts solo. The number at the top counts you and nearby travelers. People marked Local are story characters who can give directions. To meet a friend in the same place, open the player count and choose Copy meet-up link. Recipients choose whether to go live.
+* Select **Go live**, then **Join live**. Everyone starts solo. The number at the top counts you and nearby travelers. People marked Local are story characters who can give directions. To meet a friend in the same place, open the player count and choose Copy meet-up link. Recipients choose whether to go live.
 * Tap another traveler to wave, walk with them, visit their open shop, block or report. T opens a speech bubble. F waves. Press L within a few seconds of someone else to make a lantern duet. Play a tune together at the Blue Note. You can change clothes in Style and edit your companion under Buddy.
 * In a player shop, select Browse shelf to buy something, leave a postcard, or pay it forward. The map and the signs show recent visitor counts. For your own place, open Menu → My shop. Use the player count → Go solo to leave live mode.
 
@@ -115,7 +124,7 @@ Select another player or open **Buddy → Play together**. Choose fetch, chase o
 
 ## Trade and publish
 
-* Open Market → Visit shops. Sign in with ChatGPT for the online features. Pick a shop type or let Wander surprise you. Stocked and unvisited shops get priority. A quiet street means there are no other matching open shops yet.
+* Open Market → Visit shops. Guests can use the online market. Pick a shop type or let Wander surprise you. Stocked and unvisited shops get priority. A quiet street means there are no other matching open shops yet.
 * Choose Counter to design your café, florist or bakery. Under Visit shops → My shop, preview the public design, select an illustrated host and choose whether to accept postcards. Only Publish shop or Update public shop sends the design to the street.
 * Stock shelf lists recent creations. You can also make a gift, finish it and choose Give or sell → Put on shelf. Offer up to eight items at a time, free or for one stamp. Every item has a single recipient. Close shop takes it out of circulation until you reopen.
 * Copy link shares a direct address for this shop. A visitor can save a shop in their passport and revisit while it is open. No automatic invitation is sent.
@@ -128,28 +137,31 @@ While you are live in your own shop, the public map can show that you are servin
 
 Live play shares your traveler number, outfit, companion appearance, in-game position, gestures and short public speech bubbles with other players in the area. The server stores your latest position and activity. It sends up to 24 nearby travelers per update. Clients poll roughly every 0.55 to 1.8 seconds and smooth the motion between updates. Fast gestures or notes can be missed. Live bubbles are visible for up to nine seconds. Reports may preserve them for review. The client requests removal on departure or when hidden. Inactive players stop appearing after about 13 seconds. Stale rows older than a minute are cleaned up on subsequent joins and periodically during play.
 
-The online Worker requires the hosting platform’s trusted site-specific user identity header for market API requests. Players do not see the account ID, name or email. Only the generated traveler number or published shop name is shown. Server records include stall ownership, the latest published shop, visits, favorites, trades, stamps, reports, block lists and mail. Shop owners see the visitor count, and postcards reveal the sender's traveler number and their storefront if open. The operator can read the database. Avoid personal details. Reports record evidence and block the other player immediately. The operator must review reports in the reports table and may set players.suspended to 1 for abusive accounts. There is no staffed moderation service.
+Dusk uses an HttpOnly session cookie, secure on HTTPS. The database stores session token digests. A guest cookie lasts up to a year and an account session lasts 30 days, with renewal during active use. Logging in, signing up or signing out rotates the cookie. Email addresses, salted password hashes and linked provider identifiers are private account data. Traveler numbers, usernames and bios are public in the market. Server records include stall ownership, the latest published shop, visits, favorites, trades, stamps, reports, block lists and mail. Shop owners see the visitor count, and postcards reveal the sender's traveler number and their storefront if open. The operator can read the database. Avoid personal details. Reports record evidence and block the other player immediately. The operator must review reports in the reports table and may set players.suspended to 1 for abusive accounts. There is no staffed moderation service.
 
 The client keeps rooms, journal entries, companion settings and local drafts in browser storage, separate for each browser profile and origin. Anyone with access to that profile may see local data. Use Settings → Privacy & backup → Save market only in the original client and Restore market in the online client to move your designs without the journal. Confirming a restore replaces the local market. Published designs, account balances and mail stay on the server.
 
 ## Source and local testing
 
-Use Node.js 24 or later. No package downloads are required.
+Use Node.js 24 or later. Run `npm ci`, then `npm test` to build the Worker and run the test suites. The tests use disposable SQLite databases, local HTTP requests, browser storage doubles and simulated Google and Apple token responses. They need no live accounts or provider secrets.
 
-    node scripts/build.mjs
-    node scripts/validate-artifact.mjs
-    node verify.mjs
-    node world-test.mjs
-    node service-test.mjs
-    node parlor-test.mjs
-    node terrace-test.mjs
-    node delivery-test.mjs
-    node regular-book-test.mjs
-    node walk-in-test.mjs
-    node studio-test.mjs
-    node boutique-test.mjs
-    node preview.mjs
+Run `npm start` after building. The loopback preview uses SQLite in `.local` and the same application, login and session code as the Worker. For disposable sessions run `node preview.mjs --memory`. Keep this server local. To build a separate, device-only HTML file, use `node scripts/build.mjs Dusk.html`. Standalone HTML has no multiplayer service.
 
-Visit the printed loopback URL. Different browser profiles get separate simulated player identities. The preview uses SQLite in .local. Use --memory for a disposable database. The preview adapter is strictly for local testing. Publishing it would remove the platform sign-in boundary.
+## Host your own market
 
-The build copies the schema and generates a self-contained Worker ES module in dist/server. The hosted runtime supplies the D1 binding DB and handles sign-in. Apply ordered migrations in drizzle before running a new deployment. The game only serves the HTML and the same-origin JSON API. The server dispatch must provide trustworthy sign-in headers. Keep the preview script, databases and source outside all public asset roots.
+This is a Cloudflare Worker with a D1 database. The browser calls the same origin for the game, the account service at `/auth/*` and market actions at `/dusk/street`. Each deployment needs its own database. Use a persistent HTTPS hostname to keep the browser's origin and cookie stable.
+
+1. Install packages and test with `npm ci` and `npm test`.
+2. Sign in using `npx wrangler login` and create a D1 database with `npx wrangler d1 create dusk-lantern-quay`.
+3. Copy `wrangler.jsonc` to `wrangler.local.jsonc`. Add `"database_id": "YOUR_DATABASE_ID"` to the object under `d1_databases`. Keep the binding `DB`. Change the Worker and database names if necessary. Keep local settings out of the repository.
+4. Apply the ordered schema migrations with `npx wrangler d1 migrations apply DB --remote --config wrangler.local.jsonc`.
+5. Run `npm run deploy`. Future updates use the same database, migrations and deployment commands. A Git push alone does not deploy.
+
+### Optional Google and Apple sign-in
+
+Guest access, email/password accounts and public profiles work with no provider keys. Each social sign-in option appears when its set of secrets is configured. Use `npx wrangler secret put KEY --config wrangler.local.jsonc` for each value, replacing KEY with the variable name and entering the value only at the secure prompt. Keep identity provider keys and browser session tokens out of source control. For a single production hostname set `PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash.
+
+- [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) uses a web application client. Register `https://YOUR-HOST/auth/google/callback` as a redirect URI. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+- [Sign in with Apple on the web](https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple) uses a Services ID associated with an eligible App ID. Register the domain and `https://YOUR-HOST/auth/apple/callback` as the return URL. Set `APPLE_CLIENT_ID` to the Services ID and supply `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (the full PEM, including header and footer).
+
+The server checks each provider's signed identity token and matches its stable subject. An account owner can link a provider while signed in. Dusk never merges accounts based on matching email addresses. Verify each configured provider with its actual sign-in, registration and linking flows on your production hostname before advertising it.

@@ -1,0 +1,17 @@
+{
+  "name": "dusk-lantern-quay",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dusk-lantern-quay",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

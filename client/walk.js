@@ -64,7 +64,7 @@ async function designFront(){
   const publish=!!(live&&uid&&(myShopOpen||inside?.id===uid));
   const state=publish?await request('front',{shop:uid}):null;
   if(!mounted||ticket!==epoch)return;
-  if(state?.login)throw Error('Sign in again to publish.');
+  if(state?.login)throw Error('Reload the market to publish.');
   const d=data(),shop=state?.shop||d.shops[d.index];
   T.open({id:uid,shop,rev:state?.rev||0,publish,layout:previewFront?.plan||state?.layout,
    trial:(shop,plan)=>{
@@ -310,7 +310,7 @@ function runShop(){
  if(fashion.local()||myShopOpen&&publicShop?.boutique)return fashion.open();
  const d=data(),own=inside?.id===uid&&uid>0,shop=own?inside.shop:publicShop||d.shops[d.index];
  dialog('Run your shop',`<div class="actions">${action('fashion','Clothing shop','Layers')}</div>${tip('Design clothes, dress mannequins and open a boutique.')}<div class="lvHostIntro">${window.DuskGoods.draw(shop.kind,[0,1,0],shop.awning)}<div><h3>${esc(shop.name)}</h3>${tip('Take custom orders in person. Each pickup earns one stamp, or you can treat your guest.')}</div></div>`+
- (live?`<div class="actions">${myShopOpen||own?action('shift',own&&joined?'Back to service':'Work live shift','HouseHeart'):action('mine',uid?'Open my shop':'Sign in to open','HousePlus')}${myShopOpen?ui('mine','Manage shop','Gift','','outline'):''}</div>`:
+ (live?`<div class="actions">${myShopOpen||own?action('shift',own&&joined?'Back to service':'Work live shift','HouseHeart'):action('mine','Open my shop','HousePlus')}${myShopOpen?ui('mine','Manage shop','Gift','','outline'):''}</div>`:
  tip('Go online to serve other travelers.'))+
  `<div class="actions">${action('welcome','Serve locals','Coffee')}${ui('regulars','Regulars','BookHeart','','outline')}</div>${tip('Locals drop in on their own. Earn stars, get to know them and remember their usuals.')}<div class="actions">${ui('furnish','Decorate interior','Armchair','','outline')}${ui('front','Design storefront','Palette','','outline')}${myShopOpen?ui('patio','Serve patio','Coffee','','outline'):''}</div><h3>Practice in private</h3>${tip('Serve Pip in your local shop. Practice uses no stamps and leaves live mode.')}<div class="qwGroup">${ui('patioTrial','Practice patio service','PawPrint','','outline')}${ui('trial','Practice shift','Coffee','','outline')}${ui('counter','Design & solo orders','Palette','','outline')}${!live?ui('live','Play online','Waypoints','','outline'):''}</div>`)
 }
@@ -379,6 +379,7 @@ function build(){
  <div class="qwDock">${ui('wardrobe','Style','Palette')}${ui('emotes','Emotes','Hand')}${ui('pet','Buddy','PawPrint')}${ui('chat','Say hi','MessageCircleHeart')}${ui('map','Map','Waypoints')}${ui('sound','Sound','AudioLines')}</div>
  </div>
  <div id="qwTip" class="qwHint">Click to walk · Tap a chair to sit · E to enter</div>
+ ${window.duskAccount.chip()}
  <div id="qwHelp">${ui('help','Help','CircleHelp','','qwIcon')}</div>
  </div>`;
  stage=$('#qwStage');ground=$('#qwCamera');outside=$('#qwOut');inner=$('#qwIn');actorLayer=$('#qwActors');
@@ -610,7 +611,7 @@ function loop(t){
 }
 
 async function request(action,payload={}){
- const res=await fetch('/dusk/street',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload}),signal:AbortSignal.timeout(7500)});
+ const res=await window.duskAccount.street({action,...payload},{signal:AbortSignal.timeout(7500)});
  if(res.status>=500)throw Error('Street connection interrupted.');
  const r=await res.json();
  if(!res.ok)throw Object.assign(new Error(r.error||'Please try again.'),{code:res.status});
@@ -652,7 +653,7 @@ function connect(){
 }
 function depart(){
  if(!joined||!session)return;
- fetch('/dusk/street',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'depart',session}),keepalive:true}).catch(()=>{});
+ window.duskAccount.street({action:'depart',session},{keepalive:true}).catch(()=>{});
 }
 function disconnect(){
  pendingSeat=0;depart();joined=false;session='';nextBeat=0;act='';say='';lounge.disconnect();counter.reset();wipeGuests();if(mounted)drawDoors();hud();counter.draw()
@@ -664,7 +665,7 @@ async function beat(){
    const r=await request('move',{session:sent,tick:number,place:scene,rev:lounge.rev,...position,dx:Math.round(me.vx),dy:Math.round(me.vy),
     outfit:looks(),pet:publicPet(),act:a,say:s,join:joinNeeded,shelf:scene>0&&start>=nextShelf});
    if(!mounted||!joined||sent!==session||scene!==sceneID()||atScene!==transition)return;
-   if(r.replaced||r.login){joined=false;lounge.disconnect();counter.reset();wipeGuests();drawDoors();counter.draw();flash(r.login?'Sign in again to join.':'You joined from another tab.');return}
+   if(r.replaced||r.login){joined=false;lounge.disconnect();counter.reset();wipeGuests();drawDoors();counter.draw();flash(r.login?'Reload the market to reconnect.':'You joined from another tab.');return}
    if(r.closed){close();back();flash('This shop has closed.');return}
    if(r.retry){if(a&&!act)act=a;if(s&&!say)say=s;nextBeat=now()+310;return}
    status='live';joinNeeded=false;uid=r.uid;me.reported=position;
@@ -705,10 +706,12 @@ function sync(players,serverTime){
  for(const r of players){
   seen.add(r.id);
   let a=remote.get(r.id);
+  const name=r.username||(inside?.id===r.id?'Shopkeeper':'Traveler '+r.id);
   if(!a){
-   a=pair(r.id,r.x,r.y,r.outfit,r.pet,inside?.id===r.id?'Shopkeeper':'Traveler '+r.id);
+   a=pair(r.id,r.x,r.y,r.outfit,r.pet,name);
    remote.set(r.id,a);
   }else{dress(a,r.outfit);dress(a.buddy,r.pet)}
+  if(a.name!==name){a.name=name;a.el.setAttribute('aria-label',name);a.tag.textContent=name}
   a.open=r.open;
   if(a.time!==r.time){
     a.gx=r.x;a.gy=r.y;a.dx=r.dx;a.dy=r.dy;a.updated=now();a.time=r.time;
@@ -726,13 +729,17 @@ function sync(players,serverTime){
 function showLive(){
  if(inside?.trial||drill){runShop();return}
  if(live&&!ready&&dirLoading){invitePending=true;return}
- const sessionNote=tip('Players here see your avatar, companion, position, speech and order choices. At your shop or near your patio, you’ll appear on the Serving now list. You appear as a numbered traveler. Leave live mode at any time.');
- if(!live){dialog('Market Street',tip('This file lets you explore alone. Join other people on the live street.')+`<a class="primary stLogin" rel="noopener noreferrer" target="_blank" href="${esc(window.DUSK_LIVE_URL||'https://dusk-night-journal-6m2v.sarim-7212.chatgpt.site')}">Play online</a>`);return}
- if(!joined){
-   dialog('Join the live street',sessionNote+(uid?`<div class="actions">${action('join','Join live','Waypoints')}</div>`:
-    `<a class="primary stLogin" target="_top" href="/signin-with-chatgpt?return_to=${encodeURIComponent('/?walk='+lane+(inside?'&place='+inside.id:destination?'&place='+destination:'&terrace='+streetStop()))}">Sign in with ChatGPT</a>${tip('You can also keep exploring solo.')}`));return
+ const sessionNote=tip('Nearby players can see your username or traveler number, avatar, companion, location, speech and order choices. Leave live mode whenever you like.');
+ if(!live){
+   dialog('Market Street',tip('Explore solo here. Open a hosted game to meet other travelers.')+
+    (window.DUSK_LIVE_URL?`<a class="primary stLogin" rel="noopener noreferrer" target="_blank" href="${esc(window.DUSK_LIVE_URL)}">Play online</a>`:''));
+   return
  }
- dialog('Here with you',`<p>You’re Traveler ${uid}. ${remote.size?'Choose someone to meet.':'There are no other players in this area yet. The locals are story characters.'}</p>
+ if(!joined){
+   dialog('Join the live street',sessionNote+`<div class="actions">${action('join',window.duskAccount.session.guest?'Join as guest':'Join live','Waypoints')}${ui('account','Account & profile','BadgeCheck','','outline')}</div>`);
+   return
+ }
+ dialog('Here with you',`<p>You’re ${esc(window.duskAccount.session.username||'Traveler '+uid)}. ${remote.size?'Choose someone to meet.':'There are no other players in this area yet. The locals are story characters.'}</p>
  <div class="qwGroup">${[...remote.values()].map(a=>ui('person',a.name,'MessageCircleHeart',a.id,'outline')).join('')}</div>
  ${sessionNote}<div class="actions">${ui('solo','Go solo','Moon','','outline')}${action('invite','Copy meet-up link','Copy')}</div>`)
 }
@@ -924,7 +931,7 @@ function map(){
 }
 function streetPage(which){close();street.openView(which)}
 function menu(){
- dialog('Dusk',`<div class="qwMenu">${ui('fashion','Clothing shop','Layers')}${ui('run','Run shop','HousePlus')}${ui('hosts','Serving now','Waypoints')}${ui('counter','Run the counter','Coffee')}${ui('mine','My shop','HousePlus')}${ui('shops','Visit shops','HouseHeart')}${ui('mail','Mailbox','Mail')}${ui('album','Passport','BookMarked')}${ui('book','Guestbook','BookHeart')}${ui('help','How to play','CircleHelp')}${ui('sound','Soundscape','AudioLines')}
+ dialog('Dusk',`${live?'<button class="daSetting" data-q="account">'+icon('BadgeCheck',21)+'Account &amp; profile<small>'+esc(window.duskAccount.session.guest?'Save guest progress':window.duskAccount.session.username||'Signed in')+'</small>'+icon('ChevronRight',16)+'</button>':''}<div class="qwMenu">${ui('fashion','Clothing shop','Layers')}${ui('run','Run shop','HousePlus')}${ui('hosts','Serving now','Waypoints')}${ui('counter','Run the counter','Coffee')}${ui('mine','My shop','HousePlus')}${ui('shops','Visit shops','HouseHeart')}${ui('mail','Mailbox','Mail')}${ui('album','Passport','BookMarked')}${ui('book','Guestbook','BookHeart')}${ui('help','How to play','CircleHelp')}${ui('sound','Soundscape','AudioLines')}
  ${[['room','Room','House'],['companion','Companion','PawPrint'],['tonight','Tonight','Moon'],['journal','Journal','BookOpen'],['settings','Settings','Settings']].map(([k,n,i])=>ui('app',n,i,k)).join('')}</div>`);
 }
 function meetLocal(n){
@@ -947,7 +954,7 @@ function meet(id){
  const a=remote.get(id);if(!a){flash('This traveler moved on.');return}
  dialog(a.name,`<div class="qwPortrait">${window.DuskWalker(a.design)}${window.duskCritter(a.buddy.design,'love')}</div>
  ${tip('Speech bubbles can be read by everyone here.')}<div class="qwGroup">
- ${a.seat&&!inside?action('shareTable','Join table','Armchair',id):''}${action('playdate','Play together','PawPrint',id)}${ui('hello','Wave hello','Hand',id,'outline')}${ui('follow','Walk together','PawPrint',id,'outline')}${ui('chat','Say something','MessageCircleHeart','','outline')}
+ ${ui('profile','Public profile','BadgeCheck',id,'outline')}${a.seat&&!inside?action('shareTable','Join table','Armchair',id):''}${action('playdate','Play together','PawPrint',id)}${ui('hello','Wave hello','Hand',id,'outline')}${ui('follow','Walk together','PawPrint',id,'outline')}${ui('chat','Say something','MessageCircleHeart','','outline')}
  ${a.design.garment?action('findDesign','Find this design','Layers',id):''}${ui('tryOutfit','Try their outfit','Palette',id,'outline')}${a.open&&inside?.id!==id?ui('visit','Visit their shop','HouseHeart',id,'outline'):''}
  ${ui('safety','Block or report','ShieldCheck',id,'mSoft')}</div>`)
 }
@@ -1071,6 +1078,8 @@ function handle(k,v,el){
   case 'shareTable':lounge.joinTable(remote.get(n));break;
   case 'travel':travel(doors[n]);break;
   case 'live':showLive();break;
+  case 'account':window.duskAccount.home();break;
+  case 'profile':if(remote.has(n))window.duskAccount.profile(n,remote.get(n).design);else flash('This traveler moved on.');break;
   case 'regulars':locals.book.open();break;
   case 'welcome':welcome();break;
   case 'findDesign':if(remote.get(n)?.design.garment)fashion.findDesign(remote.get(n).design.garment);break;

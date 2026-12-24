@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {build} from 'esbuild';
 import {resolve} from 'node:path';
 const read=name=>fs.readFileSync(resolve('client',name),'utf8');
 const uri=(file,mime)=>'data:'+mime+';base64,'+fs.readFileSync(resolve('client',file)).toString('base64');
@@ -12,8 +13,10 @@ let html=read('index.html').replace(/<script defer src="([^"]+)"><\/script>/g,(_
 if(process.argv[2])fs.writeFileSync(process.argv[2],html);
 html=html.replace('<html lang="en">','<html lang="en" data-street>');
 fs.mkdirSync('dist/server',{recursive:true});
-fs.mkdirSync('dist/.openai',{recursive:true});
-fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
 fs.cpSync('drizzle','dist/drizzle',{recursive:true});
-fs.writeFileSync('dist/server/index.js','const GAME_HTML='+JSON.stringify(html)+';\n'+fs.readFileSync('worker/index.js','utf8'));
+await build({
+  entryPoints:['worker/entry.js'],bundle:true,format:'esm',platform:'neutral',target:'es2022',
+  outfile:'dist/server/index.js',external:['node:*'],conditions:['workerd','worker','browser'],
+  banner:{js:'const GAME_HTML='+JSON.stringify(html)+';'}
+});
 console.log('Built Dusk Worker');

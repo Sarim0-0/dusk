@@ -1,8 +1,13 @@
-// Store one versioned, authenticated snapshot. The key belongs to this browser
-// profile. It prevents plaintext storage, but it is not an app passcode.
+// The server keeps the same saveKey when a guest signs up. It is only a
+// namespace. The private snapshot and its encryption key stay in this browser.
 window.duskVault = (() => {
   let db, key, revision = 0, pending = Promise.resolve();
+  let prefix;
   const fail = message => new Error(message);
+  function localKey(name) {
+    if (prefix === undefined) throw fail("Open your Dusk profile first.");
+    return prefix + name;
+  }
   function request(r) {
     return new Promise((resolve,reject)=>{
       r.onsuccess=()=>resolve(r.result);
@@ -18,9 +23,19 @@ window.duskVault = (() => {
       task(tx.objectStore("journal"),msg=>{problem=fail(msg);tx.abort()});
     });
   }
-  async function open(){
+  async function open(session){
     if (!window.crypto?.subtle || !window.indexedDB) throw fail("This browser cannot open the private journal.");
-    const start=indexedDB.open("DuskEveningV1",1);
+    // Never retarget a running page or its queued saves to another account.
+    if (prefix !== undefined) throw fail("Reload to switch Dusk profiles.");
+    if (document.documentElement.hasAttribute("data-street")) {
+      const id=session?.saveKey;
+      if (typeof id !== "string" || !id.trim()) throw fail("Dusk profile unavailable.");
+      prefix="dusk.profile."+encodeURIComponent(id)+":";
+    } else {
+      // Standalone HTML keeps its original device-only journal and drafts.
+      prefix="";
+    }
+    const start=indexedDB.open(localKey("DuskEveningV1"),1);
     start.onupgradeneeded=()=>start.result.createObjectStore("journal");
     db=await request(start);
     const candidate=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
@@ -59,5 +74,5 @@ window.duskVault = (() => {
     pending=job.catch(()=>{});
     return job;
   }
-  return {open,save};
+  return {open,save,localKey,flush:()=>pending};
 })();

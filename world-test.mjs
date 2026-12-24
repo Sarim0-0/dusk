@@ -10,6 +10,7 @@ db.exec(readFileSync('drizzle/0003_parlors.sql','utf8'));
 db.exec(readFileSync('drizzle/0004_terraces.sql','utf8'));
 db.exec(readFileSync('drizzle/0005_delivery.sql','utf8'));
 db.exec(readFileSync('drizzle/0006_boutique.sql','utf8'));
+db.exec(readFileSync('drizzle/0007_accounts.sql','utf8'));
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 await new AsyncFunction('db','assert',adapter.slice(adapter.indexOf('const stats ='),adapter.indexOf('const server ='))+src+`
 const ask=(id,action,extra={})=>game(DB,id,{action,...extra});

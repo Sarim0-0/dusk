@@ -612,7 +612,7 @@ async function plaza(q,uid,b,now,player){
   await q('DELETE FROM tickets WHERE id IN (SELECT id FROM tickets WHERE touched<? LIMIT 36)',now-orderWindow-30000).run();
  }
  if(b.join||Math.random()<.008)await q('DELETE FROM footprints WHERE player IN (SELECT player FROM footprints WHERE touched<? LIMIT 36)',now-60000).run();
- const rows=(await q(`SELECT f.*,p.is_open FROM footprints f JOIN players p ON p.id=f.player
+ const rows=(await q(`SELECT f.*,p.is_open,p.username FROM footprints f JOIN players p ON p.id=f.player
   WHERE f.place=? AND f.touched>=? AND f.player<>? AND p.suspended=0 AND ${visibleTo('f.player')}
   ORDER BY abs(f.x-?)+abs(f.y-?) LIMIT 24`,place,fresh,uid,x,y).all()).results;
  let shelf,rackShop,recentSale;
@@ -642,7 +642,7 @@ async function plaza(q,uid,b,now,player){
   return validPatio(r,fronts)?{patio:r.patio,patioRev:r.seat_rev,seat:r.seat}:{patio:0,patioRev:0,seat:0};
  };
  return {uid,now,shelf,rackShop,recentSale,fronts,...loungeState,...await shared(q,uid,place,now,block),chatOK:!say||updated.said===now,actOK:!act||updated.gestured===now,players:rows.map(r=>({
-  id:r.player,...seated(r),holding:sharedFood(r.holding),x:r.x,y:r.y,dx:r.dx,dy:r.dy,time:r.touched,open:!!r.is_open,
+  id:r.player,username:r.username||'',...seated(r),holding:sharedFood(r.holding),x:r.x,y:r.y,dx:r.dx,dy:r.dy,time:r.touched,open:!!r.is_open,
   outfit:JSON.parse(r.outfit),pet:JSON.parse(r.companion),
   act:r.gestured>=now-5300?r.gesture:'',gestured:r.gestured,
   say:r.said>=now-9000?r.bubble:'',said:r.said
@@ -813,30 +813,6 @@ async function game(db,owner,b){
  }
  return {...out,...await badge()};
 }
-const app={
- async fetch(req,env){
-  const url=new URL(req.url);
-  if(req.method==='GET'&&['/','/index.html'].includes(url.pathname)){
-    return new Response(GAME_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()'}});
-  }
-  if(url.pathname!=='/dusk/street'||req.method!=='POST')return json({error:'Page not found.'},404);
-  if(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')?.split(';')[0]!=='application/json')return json({error:'Use the market page.'},403);
-  const user=req.headers.get('oai-authenticated-user-id');
-  if(!user)return json({login:true});
-  if(Number(req.headers.get('content-length'))>32000)return json({error:'Display too large.'},413);
-  try{
-    const str=await req.text();
-    if(str.length>32000)fail('Display too large.');
-    const b=JSON.parse(str);
-    if(!b||typeof b.action!=='string')fail('Check your request.');
-    return json(await game(env.DB,user,b));
-  }catch(e){
-    if(e.status&&e.status>=400&&e.status<500)return json({error:e.message},e.status);
-    if(e instanceof SyntaxError||e instanceof TypeError)return json({error:'Check your request.'},400);
-    console.error('Street database request failed',e.name);
-    return json({error:'The street is busy. Refresh your shelf before trying again.'},503);
-  }
- }
-};
-
+// The HTTP entry point resolves the owner exclusively from a server session.
+const app=game;
 export default app;

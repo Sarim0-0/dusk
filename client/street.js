@@ -15,7 +15,7 @@ const when=n=>new Date(n).toLocaleDateString(undefined,{month:'short',day:'numer
 const status=()=>`<p class="stError" role="alert">${esc(failure)}</p>`;
 const dialog=(title,body)=>{failure='';show('streetModal',title,body+status())};
 const actions=(body)=>`<div class="actions">${body}</div>`;
-const signIn=()=>`<a class="primary stLogin" target="_top" href="/signin-with-chatgpt?return_to=${encodeURIComponent('/'+location.hash)}">Sign in with ChatGPT</a>`;
+const signIn=()=>'<button class="primary" type="button" data-do="account">Account &amp; profile</button>';
 const pager=()=>`<div class="stTabs">${[['home','Wander','Shuffle'],['shop','My shop','House'],['album','Passport','BookMarked'],['mailbox','Mail','Mail']].map(([key,t,i])=>B('view',t,i,key,'stTab',view===key)).join('')}<span id="stCount"></span></div>`;
 const timestamp=()=>`<div class="stBalance" title="Game currency only">${I('Stars')} ${state.me.balance} stamp${state.me.balance===1?'':'s'}</div>`;
 const panel=()=>$('#marketContent');
@@ -23,7 +23,7 @@ const hashId=()=>Number(location.hash.match(/^#shop-(\d{1,12})$/)?.[1]||0);
 const lead=()=>`<div class="stHero"><div class="stScene">${window.DuskLane()}</div>
  <div class="stOverlay"><span class="stLabel">${I('MoonStar')} Market street</span><h2>Where to tonight?</h2>
  ${!live?`<p>Make a gift here, or join the online market to visit other players.</p>${onlineLink()}`:
- login?`<p>Step into shops made by real people. Sign in to visit, collect keepsakes and trade. Your ChatGPT name and email stay off the street.</p>${signIn()}`:
+ login?`<p>Step into shops made by real people. Reopen the market to reconnect your traveler.</p>${signIn()}`:
  !state?`<p>${failure?'We couldn’t open the street.':'Lighting the lanterns…'}</p>${failure?B('view','Try again','RefreshCw','home','primary'):''}`:
  `<p>${state.me.others?'Step inside a stranger’s shop. Find something made for you, or leave a gift for the next visitor.':'You’re first on this street. Open your shop and share its address so the next visitor has a door to discover.'}</p>
  ${state.me.others?`<div class="stFilters">${Object.entries({'':'Any shop',...labels}).map(([k,t])=>B('filter',t,'',k,'',kind===k)).join('')}</div>`:''}
@@ -83,6 +83,7 @@ function visit(){
  ${B('wander','Next shop','Shuffle','','primary')}</div></div>
  <aside class="stPanel stShop"><div class="stRow"><span class="stLabel">${doorIcon(s)}${labels[s.boutique?'boutique':s.kind]} · Shop ${d.id}</span><div class="stMark">${mark(s)}</div></div>
  <h2>${esc(s.name)}</h2><p>${esc(s.tag)}</p>
+ ${B('profile','Shopkeeper profile','BadgeCheck',d.id,'mSoft')}
  ${d.first?`<span class="stBadge">New passport stamp</span>`:''}
  <div class="stRow"><h3>${s.boutique?'On display':'On the shelf'}</h3>${B('visit','Refresh','RefreshCw',d.id,'mSoft')}</div>
  ${s.boutique?outfits(s,d.id,'Try on clothes'):stock(d.items,false)}
@@ -127,7 +128,7 @@ function showBadge(){
 }
 function pause(){clearInterval(clock)}
 async function call(action,args={}){
- const res=await fetch('/dusk/street',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...args}),signal:AbortSignal.timeout(14000)});
+ const res=await window.duskAccount.street({action,...args},{signal:AbortSignal.timeout(14000)});
  const body=await res.json();
  if(body.login){login=true;state=null;return null}
  if(!res.ok)throw new Error(body.error||'Try again later.');
@@ -193,7 +194,7 @@ function publishForm(){
  `<div id="stPreview">${windowView(draftShop)}</div><p><b>${esc(draftShop.name)}</b> · ${esc(draftShop.tag)}</p>
  <h3>Choose a shopkeeper</h3><div class="stHosts">${Array.from({length:10},(_,i)=>`<button data-st="host" data-id="${i}" aria-label="Host ${i+1}" aria-pressed="${i===host}">${V.draw(i)}</button>`).join('')}</div>
  <label class="switch">Accept postcards<input type="checkbox" id="stMail" ${mail?'checked':''}></label>
- ${muted('Strangers will see this shop, its sign, tagline, display and listings. Changing shops keeps your current stock. Your room, journal and ChatGPT profile stay private.')}
+ ${muted('Strangers will see this shop, its sign, tagline, display and listings. Changing shops keeps your current stock. Your journal and sign-in details stay private.')}
  ${actions(B('publish',state.me.open?'Update public shop':'Publish shop','House','','primary'))}`);
 }
 function showItem(o){
@@ -239,6 +240,7 @@ async function handle(k,v,t){
  if(pending)return;
  switch(k){
  case 'enter':close();api.enter(n);break;
+ case 'profile':window.duskAccount.profile(n);break;
  case 'view':prepared=null;if(v==='mailbox')sub='notes';go(v==='shop'?'home':v,{},v);break;
  case 'filter':kind=v;document.querySelectorAll('[data-st=filter]').forEach(x=>x.setAttribute('aria-pressed',x===t));break;
  case 'wander':go('random',{skip:d?.id||0,kind},'door');break;

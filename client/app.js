@@ -44,6 +44,18 @@ const pendingLetter=()=>data.letters.filter(x=>x.date<=day()).sort((a,b)=>a.date
 const valid=e=>bodyText(e).trim().length>0||e.mood>=0;
 const petPic=(p=pet,n=nights())=>n<5?window.duskPet(p.animal,p.coat,p.accessory,n):window.duskCritter(p,'sleep');
 const quoteName=e=>e.moodName||pref.moods[e.mood];
+const account=window.duskAccount=window.DuskAccount({
+  icon,esc,show,close,flash,look:()=>window.DuskStyle.clean(data.walkLook||{skin:'#f3b98c',hair:'#5e3338',accent:'#f5b545',coat:'#2d9092',cut:1,hat:1}),
+  backup(){
+    const copy=editing?{...data,entries:data.entries.map(e=>e.id===editing.id?editing:e)}:data;
+    download(new Blob([JSON.stringify(copy,null,2)],{type:'application/json'}),'Dusk-recovery-'+day()+'.json')
+  },
+  async flush(){
+    if(working||editing)return false;
+    await duskVault.flush();
+    return !dirty||await persist()
+  }
+});
 const room=window.createDuskRoom({get data(){return data},get active(){return page==='room'},get busy(){return working},main,icon,esc,show,close,download,openPage,soundscape,ask,flash,changed:()=>draftChanged(),petPic,quickPage,dress});
 const market=window.createMarket({get data(){return data},get active(){return page==='market'},get busy(){return working},main,icon,esc,show,close,room,download,openPage,soundscape,flash,saveMarketNow:()=>{dirty=true;return persist()},changed:()=>draftChanged()});
 function flash(msg,long=false){
@@ -392,7 +404,8 @@ function rituals(){
   <div class="actions"><button class="outline" data-do="customize">Customize</button><button class="outline" data-do="audio">Mix sounds</button></div>`)
 }
 function settings(){
-  show('settings','Settings',`<label class="field">Your name<input id="userName" maxlength="24" placeholder="Optional" value="${esc(pref.name)}"></label>
+  show('settings','Settings',`${account.online?'<button class="daSetting" data-do="account">'+icon('BadgeCheck',21)+'Account &amp; public profile'+icon('ChevronRight',16)+'</button>':''}
+  <label class="field">Private journal name<input id="userName" maxlength="24" placeholder="Optional" value="${esc(pref.name)}"></label>
   <label class="field">Closing words<input id="farewell" maxlength="80" placeholder="Good night." value="${esc(pref.farewell)}"></label>
   <h3>New entries</h3>${optionSet({free:'Free write',guided:'Guided'},pref.mode,'defaultMode')}
   ${switcher('showEgg','Companion on Tonight')}
@@ -526,6 +539,7 @@ async function act(action,v,b){
     case 'trash':show('trash','Delete this entry?',`<p>This permanently removes it from this browser. Companion progress stays.</p><div class="actions"><button class="outline" data-do="read" data-val="${activeId}">Cancel</button><button class="danger" data-do="confirmTrash">Delete</button></div>`);return;
     case 'confirmTrash':return commit({...data,entries:data.entries.filter(e=>e.id!==activeId)},()=>{close();render();flash('Entry deleted.')});
     case 'close':return dismiss();
+    case 'account':return account.home();
     case 'settings':return settings();
     case 'customize':return customize();
     case 'type':return textStyle();
@@ -655,8 +669,16 @@ document.addEventListener('keydown',e=>{
   if((page==='tonight'||(page==='room'&&e.target.matches('.mobilePaper textarea')))&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();saveEntry()}
 });
 async function boot(){
+  let session;
   try{
-    const state=await duskVault.open();
+    session=await account.start();
+  }catch(error){
+    main.innerHTML='<section class="panel final"><h1>Couldn’t open the market</h1><p>Check your connection and allow cookies for Dusk. Your local saves are still here.</p><button class="outline" id="daReload">Try again</button></section>';
+    $('#daReload').onclick=()=>location.reload();
+    return
+  }
+  try{
+    const state=await duskVault.open(session);
     if(state)assign(state);
     if(data.version!==1)throw Error('Unknown journal format');
     if(typeof pref.roomFirst!=='boolean')pref.roomFirst=true;
@@ -664,10 +686,11 @@ async function boot(){
     if(pref.shopChimes==null)pref.shopChimes=true;
     if(!valid(data.draft))page=pref.start;
     if(document.documentElement.hasAttribute('data-street')&&(/^#shop-\d+$/.test(location.hash)||new URLSearchParams(location.search).has('walk')))page='market';
-    render();
+    render();account.ready();
   }catch(error){
     console.error(error);bar.innerHTML='';
-    main.innerHTML=`<section class="panel final"><h1>Storage unavailable</h1><p>Dusk needs local storage and Web Crypto. Reopen in a regular window in a current browser. Your existing journal has not been overwritten.</p><button class="outline" onclick="location.reload()">Try again</button></section>`;
+    main.innerHTML=`<section class="panel final"><h1>Storage unavailable</h1><p>Dusk needs local storage and Web Crypto. Reopen in a regular window in a current browser. Your existing journal has not been overwritten.</p><button class="outline" id="daReload">Try again</button></section>`;
+    $('#daReload').onclick=()=>location.reload();
   }
 }
 boot();
