@@ -1,0 +1,29 @@
+#qwRoot .dkBook{display:flex;align-items:center;white-space:nowrap}
+#qwRoot .dkBook.dkWaiting{border-color:#eeaf62;color:#ffdf95}
+#qwRoot .dkBook.dkWaiting:before{content:"";height:7px;width:7px;border-radius:50%;background:#ffc975;box-shadow:0 0 10px #ffc975}
+.dkMine{position:absolute;top:20px;left:50%;transform:translateX(-50%);display:block;padding:6px 14px;border-radius:18px;background:#234042f7;border:2px solid #8ac4a9;color:#fff2c3;white-space:nowrap;font-weight:650;font-size:16px}
+#qwActors .dkPatron .qwName{border:1.5px solid var(--dkColor);color:#ffe9bf;font-weight:650}
+#qwActors .dkPatron .qwBubble{border-color:var(--dkColor)}
+#qwActors .dkPaid{position:absolute;display:flex;align-items:center;gap:5px;background:#342139;border:2px solid #ffca72;color:#ffda79;font:700 20px system-ui;box-shadow:0 2px 9px #2b133858;left:39px;bottom:76px;border-radius:30px;padding:4px 12px 4px 6px;white-space:nowrap;pointer-events:none}
+.dkPaid .dkCoin{width:31px;height:31px}
+@media(prefers-reduced-motion:no-preference){
+ .motion .dkPaid{animation:dkEarn 3s ease-out both}
+ @keyframes dkEarn{0%{opacity:0;transform:scale(.6) translateY(25px)}15%,75%{opacity:1;transform:translateY(-9px)}100%{opacity:0;transform:translateY(-45px)}}
+}
+@media(max-width:1210px){#qwRoot .qwCluster>button{padding-inline:11px}#qwRoot .qwLocation b{max-width:18vw}#qwRoot .qwRight>button:not(.qwIcon) span{display:none}}
+@media(max-width:860px){#qwRoot .qwLocation b{max-width:26vw}}
+#sheet .rb .rbResponse small{color:#6e4256}
+@media(max-width:690px){
+ #qwRoot .dkBook{min-height:38px;padding:0;width:39px;justify-content:center;position:relative}
+ #qwRoot .dkBook span{display:none}
+ #qwRoot .dkBook.dkWaiting:before{position:absolute;right:0;top:0}
+ #qwRoot .qwLocation b{max-width:24vw}
+ #qwRoot .qwCluster.qwRight>button{padding:0;width:37px;height:37px}
+ #qwRoot .qwCluster.qwRight>button span{display:none}
+ #qwRoot .qwRight .lvRun svg{display:block}
+ #qwRoot .qwHint{display:none}
+ #qwRoot:not(:has(#lvTicket:not([hidden]))) .dkBook{width:auto;position:absolute;top:calc(100% + 6px);left:0;min-height:35px;font-size:.8rem;padding-inline:10px;background:#2d2038f5}
+ #qwRoot:not(:has(#lvTicket:not([hidden]))) .dkBook span{display:inline}
+}
+@media(max-width:410px){#qwRoot .qwLocation b{max-width:21vw}#qwRoot .qwLocation{padding-inline:6px}#qwRoot .qwCluster{gap:4px}#qwRoot .qwPresence{padding-inline:7px}}
+@media(max-width:360px){#qwRoot .qwPresence svg{display:block}#qwRoot .qwPresence span{display:none}#qwRoot .qwCluster.qwRight>button{width:33px}}

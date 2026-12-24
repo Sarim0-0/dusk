@@ -1,0 +1,111 @@
+/* Articulated companion. Each animated SVG group has its own local origin. */
+.duskCritter { --dc-step:.68s; --dc-sway:3.6s }
+.duskCritter.dc-run { --dc-step:.39s; --dc-sway:.56s }
+.duskCritter.dc-play { --dc-sway:.64s }
+.duskCritter [class^="dc-"] { transform-box:view-box; transform-origin:0 0 }
+.duskCritter .dc-eye { animation:dc-blink 5.4s linear infinite }
+.duskCritter .dc-tail { animation:dc-sway var(--dc-sway) ease-in-out infinite }
+.duskCritter .dc-ear { animation:dc-listen 6.2s ease-in-out infinite }
+.duskCritter .dc-farEar { animation:dc-listen 5.1s ease-in-out -1.7s infinite }
+.duskCritter .dc-head { animation:dc-breathe 3.6s ease-in-out infinite }
+.duskCritter.dc-idle .dc-head { animation:dc-tilt 7.8s ease-in-out infinite }
+.duskCritter:is(.dc-run,.dc-walk) .dc-head { animation:dc-bob var(--dc-step) ease-in-out infinite }
+.duskCritter:is(.dc-run,.dc-walk) .dc-back { animation:dc-bob var(--dc-step) ease-in-out -.05s infinite }
+.duskCritter:is(.dc-run,.dc-walk) .dc-legA { animation:dc-stride var(--dc-step) linear infinite }
+.duskCritter:is(.dc-run,.dc-walk) .dc-legB { animation:dc-stride var(--dc-step) linear calc(var(--dc-step) * -.5) infinite }
+.duskCritter.dc-run :is(.dc-ear,.dc-farEar) { animation:dc-flop var(--dc-step) ease-in-out infinite }
+.duskCritter.dc-jump .dc-head { animation:dc-leap .64s ease-out both }
+.duskCritter.dc-play .dc-bat { animation:dc-bat 1.15s ease-in-out infinite }
+.duskCritter.dc-play .dc-head { animation:dc-watch 1.15s ease-in-out infinite }
+.duskCritter.dc-love .dc-head { animation:dc-love 1.5s ease-in-out infinite }
+.duskCritter.dc-love .dc-hug { animation:dc-hug .54s ease-in-out infinite }
+.duskCritter.dc-love :is(.dc-heart0,.dc-heart1,.dc-heart2) { animation:dc-float 1.65s ease-out infinite }
+.duskCritter.dc-love .dc-heart0 { animation-delay:-.54s }
+.duskCritter.dc-love .dc-heart2 { animation-delay:-1.08s }
+.duskCritter.dc-sleep .dc-back { transform-origin:77px 132px; animation:dc-sleep 3.7s ease-in-out infinite }
+.duskCritter.dc-sleep .dc-head { animation:dc-breathe 3.7s ease-in-out -.3s infinite }
+.duskCritter.dc-sleep .dc-dream { animation:dc-dream 3.7s ease-in-out infinite }
+.duskCritter.dc-eat .dc-head { animation:dc-nibble 1s ease-in-out infinite }
+.duskCritter.dc-eat .dc-crumbs { animation:dc-crumbs .5s ease-out infinite }
+.petStill .duskCritter g,.duskCritter.petStill g { animation:none!important }
+@media(prefers-reduced-motion:reduce){.duskCritter g{animation:none!important}}
+@keyframes dc-blink{
+  0%,43%,47%,85%,89%,94%,98%,100%{transform:scaleY(1)}
+  45%,87%,96%{transform:scaleY(.075)}
+}
+@keyframes dc-sway{
+  0%,100%{transform:rotate(-3deg)}
+  46%{transform:rotate(12deg)}
+  66%{transform:rotate(8deg)}
+  78%{transform:rotate(10deg)}
+}
+@keyframes dc-listen{
+  0%,69%,80%,100%{transform:rotate(0)}
+  73%{transform:rotate(13deg)}
+  77%{transform:rotate(-4deg)}
+}
+@keyframes dc-flop{
+  0%,100%{transform:rotate(-4deg)}
+  54%{transform:rotate(10deg)}
+}
+@keyframes dc-breathe{50%{transform:translateY(-1.6px) rotate(1deg)}}
+@keyframes dc-tilt{
+  0%,100%{transform:translateY(0)}
+  24%,69%{transform:translateY(-1.7px)}
+  40%{transform:translateY(0)}
+  76%,83%{transform:translate(2px,-1px) rotate(9deg)}
+}
+@keyframes dc-bob{
+  25%,75%{transform:translateY(-2.8px)}
+  0%,50%,100%{transform:translateY(.8px)}
+}
+@keyframes dc-stride{
+  0%,100%{transform:translateY(1px) rotate(-23deg)}
+  13%{transform:translateY(0) rotate(-11deg)}
+  26%{transform:translateY(-1px) rotate(0deg)}
+  39%{transform:translateY(0) rotate(11deg)}
+  52%{transform:translateY(1px) rotate(23deg)}
+  62%{transform:translateY(-3px) rotate(19deg)}
+  76%{transform:translateY(-8px) rotate(-2deg)}
+  91%{transform:translateY(-4px) rotate(-18deg)}
+}
+@keyframes dc-leap{
+  0%{transform:translateY(3px) rotate(-6deg)}
+  42%{transform:translateY(-2px)}
+  to{transform:translateY(3px) rotate(9deg)}
+}
+@keyframes dc-watch{
+  18%{transform:translate(-5px,1px) rotate(-7deg)}
+  40%,50%{transform:translate(3px,2px) rotate(5deg)}
+  80%{transform:translate(-1px,0)}
+}
+@keyframes dc-bat{
+  0%,100%{transform:rotate(2deg)}
+  19%{transform:translateX(-12px) rotate(-15deg)}
+  36%{transform:translateX(7px) rotate(3deg)}
+  50%{transform:translateX(1px) rotate(4deg)}
+  64%{transform:translateX(-6px) rotate(-1deg)}
+}
+@keyframes dc-love{50%{transform:translateY(-2px) rotate(14deg)}}
+@keyframes dc-hug{50%{transform:translateY(-3px)}}
+@keyframes dc-float{
+  0%{transform:translateY(7px) scale(.45);opacity:0}
+  22%{opacity:1}
+  70%{opacity:1;transform:translateY(-8px) scale(1.12)}
+  100%{transform:translateY(-16px) scale(.75);opacity:0}
+}
+@keyframes dc-sleep{50%{transform:scale(1.015,1.067)}}
+@keyframes dc-dream{
+  0%{transform:translate(-4px,9px) scale(.7);opacity:0}
+  30%,64%{opacity:1}
+  100%{transform:translate(4px,-14px) scale(1.12);opacity:0}
+}
+@keyframes dc-nibble{
+  0%,50%,100%{transform:translate(0,-3px) rotate(-4deg)}
+  24%,72%{transform:translate(2px,5px) rotate(4deg)}
+}
+@keyframes dc-crumbs{
+  0%{transform:translate(0,0);opacity:0}
+  25%{transform:translate(2px,-5px);opacity:1}
+  100%{transform:translate(8px,2px);opacity:0}
+}

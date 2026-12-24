@@ -1,0 +1,23 @@
+/* The near hand rests 25px behind the local's center. Mirror its entire span. */
+#qwActors .qwActor>.dkProp{
+ position:absolute;left:-24px;bottom:3px;width:48px;height:48px;
+ transform:scaleX(var(--localDir,1)) translateX(-34px);
+ transform-origin:center;overflow:visible;display:block;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #30122745)
+}
+#qwActors .qwActor:not(.npc)>.dkProp{bottom:6px;transform:scaleX(var(--localDir,1)) translateX(-37px) scale(1.05)}
+#qwActors .qwActor:is(.sitting,.pqInSeat,.dkEating,.dancing)>.dkProp{display:none}
+.dkGrip{transform-origin:45px 32px}
+.dkCoin{display:inline-block;vertical-align:middle;pointer-events:none;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .motion .dkGrip{animation:dkRest 3.1s ease-in-out infinite}
+ .motion .walking .dkGrip{animation:dkStride .58s ease-in-out infinite}
+ .motion .dkLight{animation:dkGlow 2.3s ease-in-out infinite}
+}
+@keyframes dkRest{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes dkStride{
+ 0%,100%{transform:translate(-8px,-4px) rotate(11deg)}
+ 25%,75%{transform:translate(0,-3px)}
+ 50%{transform:translate(11px,3px) rotate(-9deg)}
+}
+@keyframes dkGlow{0%,100%{opacity:1}55%{opacity:.62}70%{opacity:.88}}

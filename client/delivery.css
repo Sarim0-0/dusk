@@ -1,0 +1,39 @@
+/* Outdoor orders use the same ticket as the indoor counter. */
+#lvTicket .dlActions{display:flex;flex-direction:column;gap:7px;min-width:0}
+#lvTicket .dlActions small{margin:0;line-height:1.28}
+#lvTicket .dlActions button+button{background:#774053;border-color:#633143;box-shadow:0 2px 0 #592839;color:#fff2cc;overflow-wrap:anywhere}
+#lvTicket .dlActions .lvMain:hover{filter:brightness(1.12)}
+#lvTicket .dlActions p{margin:3px 0 5px}
+#lvTicket .lvFoot{flex-wrap:wrap;row-gap:2px}
+#lvTicket.dlOutdoor .lvTop strong{overflow-wrap:anywhere}
+#lvTicket .lvMain .icon{flex-shrink:0}
+#lvTicket .lvMain span{overflow-wrap:anywhere}
+#lvTicket .lvSteps{margin:2px 0}
+#lvTicket .lvLine>div+div{min-width:0}
+#lvTicket .lvLine b{overflow-wrap:anywhere}
+.dlPet{border:1px solid #ffe2a047;border-radius:18px;background:#57355066;display:flex;align-items:center;gap:18px;padding:8px 15px}
+.dlPet svg{width:94px;height:80px;flex:none}
+.dlPet p{margin:0;line-height:1.45;overflow-wrap:anywhere}
+.tfStreet .lvOrderIcon{bottom:107px;left:30px;box-shadow:0 0 0 3px #ab6946,0 3px 9px #321c37c9}
+@media(max-width:680px){
+ #lvTicket .dlActions{gap:5px}
+ #lvTicket .dlActions .lvMain{min-width:0;gap:4px}
+ #lvTicket .dlActions .lvMain span{font-size:.86rem}
+ #lvTicket .lvFoot{margin-top:3px}
+ #lvTicket .lvTop strong{overflow-wrap:anywhere}
+ #lvTicket.lvSmall .lvTop{grid-column:1 / -1}
+ #lvTicket .lvLine span{line-height:1.12}
+}
+@media(max-width:355px){
+ #lvTicket{padding:7px 10px}
+ #lvTicket .lvLine svg{width:40px}
+ #lvTicket .dlActions .icon{display:none}
+}
+@media(max-height:530px){
+ #lvTicket{max-height:calc(100% - 138px);overflow:auto}
+}
+.dlPlaces{display:grid;gap:12px}
+.dlPlaces>div{padding:15px;border-radius:18px;background:#39243d8a;border:1px solid #ffe2a34d}
+.dlPlaces b{font:600 1.25rem var(--face);color:#ffe1a8;overflow-wrap:anywhere}
+.dlPlaces small{display:block;margin:5px 0 8px;color:#f3d1ce;font-size:.9rem}
+.dlPlaces .actions{justify-content:flex-start;flex-wrap:wrap;margin:0}

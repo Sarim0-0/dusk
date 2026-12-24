@@ -1,0 +1,176 @@
+/* Velvet Thread, the quay's fitting room */
+#sheet[data-modal=studio]{
+ --dsInk:#fff0db;--dsSoft:#e6cfdc;--dsAmber:#ffd792;--dsLine:#f4cebf33;--dsDark:#241c32;
+ color:var(--dsInk);width:1140px;max-width:calc(100vw - 44px);height:815px;max-height:calc(100dvh - 44px);
+ border-radius:26px;border:1px solid #d4a9858a;padding:0;overflow:hidden;
+ box-shadow:0 30px 100px #1a082d80,inset 0 1px 0 #ffdcae34;
+ background:linear-gradient(145deg,#412941,#271e36 54%,#201b33);font-size:1rem;
+}
+#sheet[data-modal=studio]::backdrop{background:#140d27ac;backdrop-filter:blur(9px)}
+#sheet[data-modal=studio] .sheetHead{height:68px;margin:0;padding:0 22px;justify-content:flex-start;gap:11px;border-bottom:1px solid var(--dsLine)}
+#sheet[data-modal=studio] .sheetHead h2{font-size:1.9rem;letter-spacing:-.03em;margin:0;font-weight:500}
+.dsBrand{color:var(--dsAmber);display:flex}
+.dsHistory,.dsCamera,.dsPoses,.dsTabs,.dsChips,.dsParts,.dsRandom,.dsInks,.dsColorRow,.dsSwatches,.dsFoot,.dsFoot>div,.dsMode,.dsPopup>div>div,.dsFiles>div,.dsSaves article>div{display:flex;align-items:center;gap:8px}
+.dsHistory{margin-left:auto;gap:6px;padding-right:13px;border-right:1px solid var(--dsLine)}
+#sheet[data-modal=studio] button.dsRound,#sheet[data-modal=studio] .sheetHead button{border-radius:50%;width:38px;height:38px;min-height:0;flex:0 0 auto;background:#fff1;padding:0;display:grid;place-items:center}
+#sheet[data-modal=studio] button:disabled{opacity:.36;cursor:default}
+#sheet[data-modal=studio] .dsRound:is(:hover,[aria-pressed=true]),#sheet[data-modal=studio] .sheetHead button:hover:not(:disabled){background:#ffdeb12b;color:var(--dsAmber)}
+.dsStudio{display:grid;grid-template-columns:39% 61%;grid-template-rows:minmax(0,1fr) 76px;height:calc(100% - 68px);position:relative}
+.dsMirror{position:relative;isolation:isolate;overflow:hidden;background:#322640;border-right:1px solid var(--dsLine)}
+.dsScene,.dsStage,.dsDoll{position:absolute;inset:0;pointer-events:none}
+.dsDoll{inset:9.5% 2% 13.5%}
+.dsDoll .dwSprite{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 4px #230e2d50)}
+.dsZoom .dsDoll{inset:12% -7% 0}
+.dsZoom .dsDoll .dwSprite{overflow:visible}
+.dsCamera{position:absolute;top:15px;left:15px;right:15px;gap:6px}
+.dsCamera>span{margin-right:auto;background:#251c33d4;padding:5px 10px;border-radius:14px;color:#ffe6b5;font-size:.875rem}
+#sheet[data-modal=studio] .dsCamera .dsRound,.dsPoses{background:#251b33e8;border:1px solid #eec49455;box-shadow:0 2px 10px #16092725}
+#sheet[data-modal=studio] .dsCamera .dsRound:is(:hover,[aria-pressed=true]){background:#ffe0a7;color:#432639}
+.dsPoses{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);justify-content:center;border-radius:26px;padding:5px;gap:1px;width:max-content}
+.dsPoses button,.dsChips button,.dsMode button,.dsInks button,.dsSoft{font-size:.89rem;color:var(--dsSoft);min-height:33px;padding:6px 13px;border-radius:19px;white-space:nowrap;gap:7px}
+.dsPoses button[aria-pressed=true],.dsChips button[aria-pressed=true],.dsMode button[aria-pressed=true]{background:#ffdfab;color:#412536;font-weight:650}
+.dsMirror.dsComparing:after{content:'Before';position:absolute;top:13%;border-radius:24px;left:50%;transform:translateX(-50%);background:#2c193bdb;color:#ffe5bf;padding:6px 18px;font-size:.9rem}
+.dsEditor{display:flex;flex-direction:column;min-height:0;min-width:0;padding:0 22px}
+.dsTabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--dsLine);gap:0}
+.dsTabs button{color:var(--dsSoft);border-radius:0;position:relative;display:flex;flex-direction:column;padding:15px 0 13px;gap:6px;font-size:.92rem;min-width:0}
+.dsTabs button svg{width:21px;height:21px}
+.dsTabs button[aria-pressed=true]{color:var(--dsAmber);background:linear-gradient(transparent,#ffcb8414);font-weight:650}
+.dsTabs button[aria-pressed=true]:after{content:'';height:3px;background:var(--dsAmber);position:absolute;bottom:-1px;width:80%;border-radius:5px}
+.dsParts{justify-content:space-between;gap:10px;padding:15px 0 13px}
+.dsChips{flex-wrap:wrap;gap:6px;min-width:0}
+.dsChips button,.dsMode button{background:#ffffff0b;border:1px solid #fae6dc21;padding:6px 14px}
+.dsRandom{gap:5px;align-self:flex-start}
+#sheet[data-modal=studio] .dsRandom button.dsRound{width:34px;height:34px}
+.dsScroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#a8828f70 transparent;scrollbar-width:thin;margin:0 -13px 0 -7px;padding:0 8px 18px 7px;position:relative;min-height:0}
+.dsTools:not(:empty){margin-bottom:14px}
+.dsTints{background:#120f2238;border-radius:15px;padding:12px 15px 14px;border:1px solid #f3ccbb21}
+.dsInks{margin-bottom:9px}
+.dsInks button{padding:2px 8px;min-height:27px;gap:7px}
+.dsInks button:first-child{margin-left:-6px}
+.dsInks button[aria-pressed=true]{color:#ffdb96;background:#ffffff0c}
+.dsInks i{display:inline-block;border:1px solid #ffefcba1;border-radius:5px;width:16px;height:16px}
+.dsInks .dsLink{margin-left:auto}
+.dsSwatches{justify-content:space-between;gap:3px;flex:1}
+.dsSwatches button{position:relative;width:clamp(20px,2.23vw,31px);aspect-ratio:1;border-radius:50%;background:var(--tint);border:1px solid #ffffff44;box-shadow:0 2px 3px #140a1960}
+.dsSwatches button[aria-pressed=true]{outline:2px solid var(--dsAmber);outline-offset:2px}
+.dsColorRow{gap:13px}
+.dsCustom{width:34px;height:34px;background:#ffffff15;position:relative;display:grid;place-items:center;border-radius:50%;color:#ffe1a8;border:1px solid var(--dsLine)}
+.dsCustom input[type=color]{opacity:0;width:100%;height:100%;position:absolute;inset:0;cursor:pointer}
+.dsCustom:focus-within{outline:2px solid var(--dsAmber)}
+.dsHex{font:500 .89rem/1.1 ui-monospace,Consolas,monospace;background:#191525;border:1px solid var(--dsLine);border-radius:10px;width:91px;height:34px;text-align:center;letter-spacing:.03em;padding:0}
+.dsTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.dsTile{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;border-radius:16px;border:1.5px solid #e9bda833;overflow:hidden;background:#49354c;color:#ffedde;font-size:.91rem;font-weight:500;padding:0}
+.dsArt{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 69%,#b38582,#795571 80%,#5f425e);height:clamp(88px,11.9vh,118px);padding:5px 0}
+.dsTile .dwSprite{width:100%;height:100%;min-height:0;display:block;filter:drop-shadow(0 3px 2px #230d2929)}
+.dsTile>span+span{align-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 5px;line-height:1.25}
+.dsTile>.icon{display:none}
+.dsTile[aria-pressed=true]{border-color:#fbd18f;color:#392235;background:#ffdb9f;box-shadow:0 0 0 1px #fbd18f}
+.dsTile[aria-pressed=true] .dsArt{background:radial-gradient(ellipse at 50% 75%,#ffdeac,#d49678)}
+.dsTile[aria-pressed=true]>.icon{display:block;position:absolute;right:7px;top:7px;width:22px;height:22px;padding:3px;border-radius:50%;background:#ffe4ae;stroke-width:3;color:#40283c}
+.dsSets,.dsSaves,.dsTiles[data-crop=build]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dsSets .dsArt,.dsSaves .dsArt,.dsTiles[data-crop=build] .dsArt{height:clamp(112px,16.2vh,165px)}
+.dsSlider{display:block;padding:14px 18px;background:#ffffff08;border:1px solid var(--dsLine);border-radius:14px;margin:10px 0}
+.dsSlider span{display:flex;justify-content:space-between;font-size:1rem}
+.dsSlider output{color:var(--dsAmber);font-variant-numeric:tabular-nums}
+.dsSlider input{display:block;width:100%;margin:12px 0 3px;accent-color:var(--dsAmber)}
+.dsFoot{grid-column:1/-1;justify-content:space-between;padding:0 22px;border-top:1px solid var(--dsLine);background:#24182d5c}
+.dsFoot>div{gap:10px}
+.dsFoot button,.dsPopup button,.dsFiles button{background:#fff1;border-radius:25px;min-height:44px;padding:0 18px;white-space:nowrap;border:1px solid var(--dsLine)}
+#sheet .dsMain{background:linear-gradient(#ffe5b2,#f8bd75);color:#402238;font-weight:700;min-width:134px;border:1px solid #ffdfad}
+.dsFoot [aria-pressed=true]{color:#ffcf92;border-color:currentColor}
+.dsMode{margin-bottom:16px}
+.dsPaletteList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dsPaletteList button{padding:13px;border-radius:15px;background:#ffffff0f;border:1px solid var(--dsLine);flex-direction:column}
+.dsPaletteList span{display:flex;width:100%;overflow:hidden;border-radius:9px}.dsPaletteList i{height:39px;flex:1}
+.dsFiles{padding:18px;border:1px solid var(--dsLine);background:#ffffff08;border-radius:15px}
+.dsFiles h3,.dsPopup h3{font:normal 1.5rem var(--face);margin:0}
+.dsFiles>div{margin-bottom:26px;flex-wrap:wrap}
+#sheet .dsStudio p{color:var(--dsSoft);font-size:1rem;line-height:1.5;margin:6px 0 16px}
+.dsSaves article{min-width:0}.dsSaves article>div{justify-content:center;margin:7px 0}
+.dsSaves .dsTile{width:100%}
+.dsToast{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);width:max-content;max-width:87%;padding:11px 18px;background:#27203a;color:#fff1d5;text-align:center;border-radius:17px;border:1px solid #e8b9897d;box-shadow:0 4px 20px #190e2f70;pointer-events:none}
+.dsPopup:not([hidden]){display:grid;place-items:center;position:absolute;inset:-68px 0 0;background:#160f2399;backdrop-filter:blur(6px);z-index:3}
+.dsPopup>div{padding:25px;border-radius:21px;border:1px solid #e8b9897d;background:linear-gradient(125deg,#452d49,#292338);width:min(430px,94%);box-shadow:0 22px 66px #170b2380;overflow-wrap:anywhere}
+.dsPopup>div>div{justify-content:flex-end;margin-top:17px}
+#dsName{width:100%;padding:13px;border:1px solid var(--dsLine);border-radius:12px;background:#171124}
+@media(hover:hover){
+ .dsTile:hover,.dsChips button:hover,.dsMode button:hover,.dsFoot button:hover,.dsFiles button:hover,.dsPaletteList button:hover{border-color:var(--dsAmber);filter:brightness(1.1)}
+ .dsTabs button:hover,.dsInks button:hover,.dsSoft:hover{color:var(--dsAmber)}
+ .dsSwatches button:hover{transform:scale(1.15)}
+}
+@media(max-width:1060px){
+ .dsTiles,.dsSets,.dsSaves,.dsTiles[data-crop=build]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dsStudio{grid-template-columns:38% 62%}
+ .dsEditor{padding:0 15px}.dsChips button{padding-inline:11px}.dsPoses button{padding:5px 9px}
+ .dsSwatches button{width:clamp(17px,2.4vw,26px)}.dsColorRow{gap:9px}
+ .dsHex{width:78px}.dsTints{padding-inline:10px}
+}
+@media(max-width:885px){
+ #sheet[data-modal=studio]{max-width:calc(100vw - 16px);max-height:calc(100dvh - 18px)}
+ .dsPoses button{padding:4px 6px}
+ .dsTabs button,.dsChips button,.dsPoses button{font-size:.865rem}
+ .dsEditor{padding:0 12px}.dsTabs button{padding-block:10px}
+ .dsTiles{gap:8px}.dsParts{padding:9px 0}.dsInks{gap:2px}.dsChips{gap:4px}
+ .dsChips button{min-height:31px;padding-inline:10px}
+ .dsStudio{grid-template-rows:minmax(0,1fr) 66px}.dsFoot{padding:0 13px}
+ .dsFoot button{padding-inline:13px}
+ .dsSwatches button{width:2.4vw}.dsColorRow{gap:7px}.dsCustom{width:30px;height:30px}
+ .dsHex{width:73px;font-size:.82rem}.dsColorRow{flex-wrap:wrap}
+}
+@media(max-width:730px) and (orientation:portrait), (max-width:570px){
+ #sheet[data-modal=studio]{border:0;max-height:100dvh;height:100dvh;max-width:100vw;border-radius:0;padding-top:env(safe-area-inset-top)}
+ #sheet[data-modal=studio] .sheetHead{height:52px;padding:0 12px;gap:6px}
+ #sheet[data-modal=studio] .sheetHead h2{font-size:1.38rem}
+ #sheet[data-modal=studio] .sheetHead button{height:32px;width:32px}
+ .dsBrand svg{width:19px}.dsHistory{padding-right:6px;gap:4px}
+ .dsStudio{grid-template-columns:100%;grid-template-rows:minmax(150px,34%) minmax(0,1fr) calc(62px + env(safe-area-inset-bottom));height:calc(100% - 52px)}
+ .dsMirror{border:0;border-bottom:1px solid var(--dsLine)}.dsScene{left:6%;right:6%}
+ .dsMirror{background:linear-gradient(90deg,#24172e,#513345 45%,#24172e)}
+ .dsScene:before,.dsScene:after{content:'';position:absolute;inset:0 auto 0 -8%;width:20%;background:linear-gradient(90deg,#291932 12%,transparent)}
+ .dsScene:after{left:auto;right:-8%;transform:rotate(180deg)}
+ .dsDoll{inset:2% 15% 13%}
+ .dsZoom .dsDoll{inset:1% 12%}
+ .dsCamera{top:8px;left:10px;right:auto;flex-direction:column;gap:6px}
+ .dsCamera>span{display:none}.dsPoses{right:9px;left:auto;transform:translateY(-50%);top:50%;bottom:auto;flex-direction:column;gap:1px;padding:4px;border-radius:17px}
+ #sheet[data-modal=studio] .dsCamera button.dsRound{height:34px;width:34px}
+ .dsPoses button{padding:3px 6px;min-height:clamp(21px,4.2vh,32px);width:100%}
+ .dsTabs button{padding:7px 0;gap:3px;font-size:.85rem}.dsTabs button svg{width:18px;height:18px}
+ .dsParts{gap:6px;padding:8px 0}.dsChips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 93%,transparent);padding-right:14px}
+ .dsChips button{padding:5px 10px;font-size:.875rem}.dsRandom{gap:4px}
+ #sheet[data-modal=studio] .dsRandom button.dsRound{width:31px;height:31px}
+ .dsTints{padding:8px 9px 9px}.dsColorRow{gap:7px;display:grid;grid-template-columns:1fr 29px 72px}
+ .dsSwatches{display:grid;grid-template-columns:repeat(6,1fr);gap:5px 4px;justify-items:center}
+ .dsSwatches button{width:clamp(18px,5.6vw,25px)}
+ .dsCustom{width:30px;height:34px;border-radius:12px}
+ .dsInks button{min-height:23px;padding:1px 6px;font-size:.86rem}
+ .dsInks{margin-bottom:7px}.dsTools:not(:empty){margin-bottom:9px}.dsTabs{margin:0 -6px}
+ .dsTiles{gap:8px}.dsArt{height:86px}.dsTile{border-radius:13px}.dsTile>span+span{padding:5px 3px;font-size:.86rem}
+ .dsTile[aria-pressed=true]>.icon{right:4px;top:4px;width:18px;height:18px}
+ .dsFiles{padding:13px}.dsSaves article>div{gap:3px}#sheet[data-modal=studio] .dsSaves button.dsRound{width:29px;height:29px}
+ .dsFoot{padding:0 10px env(safe-area-inset-bottom)}.dsFoot>div{gap:6px}
+ .dsFoot button,#sheet .dsFoot .dsMain{min-width:0;min-height:40px;padding:0 11px;font-size:.875rem;gap:6px}
+ .dsFoot [data-studio=compare] span{display:none}
+ .dsToast{bottom:72px;font-size:.9rem}
+ .dsPopup:not([hidden]){inset:-52px 0 0}
+ .dsSlider{margin:6px 0;padding:11px 14px}
+ .dsSlider input{margin-top:7px}
+}
+@media(max-width:380px){
+ .dsFoot [data-studio=mix] span,.dsBrand{display:none}.dsInks button{font-size:.8rem}
+ .dsColorRow{grid-template-columns:1fr 28px 65px}.dsHex{width:65px;font-size:.79rem}
+ .dsTiles.dsSaves{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:540px) and (min-width:571px){
+ #sheet[data-modal=studio]{height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0}
+ #sheet[data-modal=studio] .sheetHead{height:43px;padding:0 11px}
+ #sheet[data-modal=studio] .sheetHead h2{font-size:1.32rem}
+ #sheet[data-modal=studio] .dsRound,#sheet[data-modal=studio] .sheetHead button{height:31px;width:31px}
+ .dsStudio{height:calc(100% - 43px);grid-template-rows:minmax(0,1fr) 49px}
+ .dsFoot button{min-height:37px}.dsTabs button{padding:7px 0}.dsTabs button svg,.dsCamera span{display:none}
+ .dsParts{padding:6px 0}.dsChips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+ .dsPoses button{min-height:23px;padding:3px 5px;font-size:.8rem}.dsPoses{bottom:1%;padding:3px}
+ .dsPopup:not([hidden]){inset:-43px 0 0}.dsCamera{top:6px;left:6px;right:6px}
+ .dsCamera button:first-child{margin-right:auto}.dsTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dsArt{height:68px}.dsTile>span+span{font-size:.8rem;padding:4px}
+ .dsTints{padding-block:4px}.dsInks{margin-bottom:0}
+}

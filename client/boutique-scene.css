@@ -1,0 +1,12 @@
+/* The room is one drawing. The market's walk controller owns each interaction. */
+#qwIn>.btScene{display:block;width:1400px;height:900px}
+.btScene .btDisplay{cursor:pointer}
+.btScene .btAura{opacity:.18}
+.btScene .btDisplay:is(:hover,.btSelected) .btAura{opacity:.69}
+.btScene .btDisplay:is(:hover,.btSelected) .btGarment{filter:drop-shadow(0 2px 5px #ffdc8a70)}
+.btScene .btVacant .btGarment{opacity:.86}
+.btScene .dwDust{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .motion .btScene .btGarment,.motion .btScene .btAura{transition:opacity .21s ease,transform .21s ease}
+ .motion .btScene .btDisplay:hover .btGarment{transform:translateY(-3px)}
+}

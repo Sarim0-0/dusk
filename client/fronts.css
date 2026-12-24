@@ -1,0 +1,20 @@
+.dwFront{display:block;width:100%;height:100%;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .motion .dwFront .dwf-glow{animation:dwfFlicker 4.8s ease-in-out infinite alternate}
+ .motion .dwFront .dwf-lamp{animation:dwfHang 4.4s ease-in-out infinite alternate}
+ .motion .dwFront [class^=dwf-mist]{animation:dwfMist 4.2s ease-out infinite}
+ .motion .dwFront .dwf-mist1{animation-delay:-1.4s}
+ .motion .dwFront .dwf-mist2{animation-delay:-2.8s}
+ .motion .dwFront .dwf-bulb0,.motion .dwFront .dwf-bulb1{animation:dwfPulse 1.65s ease-in-out infinite alternate}
+ .motion .dwFront .dwf-bulb1{animation-delay:-1.65s}
+ .motion .dwFront .dwf-flag{animation:dwfFlag 3.8s ease-in-out infinite alternate}
+ .motion .dwFront .dwf-steam,.motion .dwFront .dwf-snooze{animation:dwfRise 3.4s ease-in-out infinite}
+ .motion .dwFront .dwf-doze{animation:dwfBreath 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+}
+@keyframes dwfBreath{to{transform:scaleY(1.1)}}
+@keyframes dwfPulse{from{opacity:.42}to{opacity:1}}
+@keyframes dwfFlag{from{transform:skewX(-5deg)}to{transform:skewX(10deg)}}
+@keyframes dwfRise{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translate(3px,-11px)}}
+@keyframes dwfHang{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes dwfFlicker{from{opacity:.73}to{opacity:1}}
+@keyframes dwfMist{0%{opacity:0;transform:translate(0,2px)}25%{opacity:1}100%{opacity:0;transform:translate(17px,-31px) scale(1.35)}}

@@ -1,0 +1,92 @@
+/* Docket on the wall, preparation station on the counter. */
+#qwRoot .lvRun{background:linear-gradient(#ffeab1,#ffc279);color:#492b3c;border-color:#ffda8a;font-weight:650}
+#qwRoot .lvRun svg{color:#65383a}
+#qwRoot .lvRun:hover{background:#ffdc92}
+#lvTicket,#lvFriends,#lvDrag{position:absolute;z-index:8;right:2%;top:102px;font-size:.96rem}
+#lvTicket{width:257px;max-width:94vw;border:1px solid #f4c880;background:repeating-linear-gradient(2deg,#efc68e12 0px 1px,transparent 1px 4px),linear-gradient(138deg,#fff3d6,#ffe8be);color:#492636;box-shadow:0 8px 19px #240c2670,inset 0 0 0 4px #fff4ce,inset 0 0 0 5px #a870482c;border-radius:14px;padding:17px 17px 13px;pointer-events:auto}
+#lvTicket .lvTop{display:flex;align-items:center;gap:7px;font-size:.93rem;border-bottom:1px dashed #98544777;padding-bottom:9px;margin-bottom:9px}
+.lvTop strong{flex:1}
+.lvTop svg{color:#a85237}
+#lvTicket p{font-size:.94rem;color:#713d3a;line-height:1.35;margin:7px 0 11px}
+#lvTicket .lvText,#lvFriends .lvText,.lvQueue .lvText{min-height:25px;font-weight:560;font-size:.85rem;padding:0 3px;background:none;color:#7b4b3d;text-decoration:underline;text-underline-offset:3px}
+#lvTicket .lvMain,#lvFriends .lvMain{width:100%;background:linear-gradient(#336864,#195254);border:1px solid #1b4846;box-shadow:0 2px 0 #17353d;border-radius:12px;min-height:40px;color:#ffefd0;padding:8px;gap:7px;line-height:1.12;justify-content:center;font-weight:640}
+#lvTicket .lvMain:hover,#lvFriends .lvMain:hover{background:#377c70}
+#lvTicket .lvMain:disabled{opacity:.7;cursor:wait}
+#lvTicket small{display:block;font-size:.81rem;margin:8px 0 2px;text-align:center;color:#6a3c40}
+.lvLine,.lvFoot,.lvSteps,.lvDraft,.lvColors,.lvGames,.lvPets,.lvMapActions,.lvHostIntro,.lvQueue>div{display:flex;align-items:center;gap:10px}
+.lvLine{margin:4px 0 11px;gap:5px}
+.lvLine svg{width:77px;height:66px;display:block}
+.lvLine b,.lvLine span{display:block;line-height:1.23}
+.lvLine b{font:normal 1.42rem/1.2 var(--face)}
+.lvLine span{color:#794a40;font-size:.89rem;margin-top:4px}
+.lvFoot{margin-top:7px;justify-content:center;gap:14px}
+.lvSteps{gap:4px;margin:4px 0 12px}
+.lvSteps i{border-radius:4px;height:6px;background:#d9b38b;flex:1}
+.lvSteps .next{background:#e37b40}.lvSteps .done{background:#448479}
+.lvIngredient{touch-action:none;cursor:grab;user-select:none}
+#lvTicket[data-fold=true]{padding:4px;background:#39243a;box-shadow:0 6px 14px #30122155;width:auto}
+#lvTicket[data-fold=true] button{background:transparent;border:0;box-shadow:none}
+#lvWork{position:absolute;width:278px;height:210px;left:561px;top:149px;pointer-events:none;z-index:2;display:grid;justify-items:center;filter:drop-shadow(0 6px 9px #361c3499)}
+.lvBoard{width:100%;height:100%;overflow:visible;background:radial-gradient(ellipse closest-side,#ffdc9dbc,transparent);animation:lvReveal .36s ease-out}
+#lvWork>span{position:absolute;bottom:-21px;font-size:17px;border-radius:30px;background:#271730f2;border:1px solid #e7b779;color:#fff0cc;padding:6px 15px;white-space:nowrap}
+#lvWork.lvDrop{filter:drop-shadow(0 0 17px #ffde78);outline:dashed 3px #fff8b6;border-radius:100px}
+#lvDrag{transform:translate(-50%,-55%);pointer-events:none;border:2px solid #ffe69a;border-radius:20px;background:#225457;padding:11px 16px;box-shadow:0 6px 15px #110a2433}
+.lvHolding{position:absolute;pointer-events:none;width:84px;height:74px;left:10px;bottom:9px;filter:drop-shadow(0 3px 3px #522f39aa)}
+.lvHolding svg{width:100%;height:100%}
+.lvOrderIcon{background:#fff1cb;color:#735047;border-radius:100%;padding:6px;position:absolute;bottom:73px;left:41px;box-shadow:0 3px 5px #1b0e2d9c}
+#lvFriends{display:flex;align-items:center;gap:8px;left:2%;right:auto;max-width:min(310px,44vw);padding:8px 12px;background:var(--panel);border-radius:19px;border:1px solid #9ed1c5;color:#fff2de;box-shadow:var(--s)}
+#lvFriends>.icon{flex:none;color:#9ed1c5}
+#lvFriends .lvText{color:#ffdaaf}
+#lvFriends .lvMain{width:auto}
+.lvToy{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.lvToy i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:2px solid #683b4a;background:radial-gradient(circle at 31% 24%,#fffaef 1px,transparent 6px),radial-gradient(circle at 20% 10%,transparent 42%,#ffe49d 44% 59%,transparent 61%),radial-gradient(circle at 28% 25%,#ff9e8f,#bf3348 70%,#972955);box-shadow:0 2px 12px #ffd170aa}
+.lvToy b{font-size:42px;color:#ff9695;text-shadow:0 3px 3px #521739;position:absolute;left:-9px;top:-8px}
+.lvToy b:nth-child(2){left:-74px;top:-36px;color:#a9ffe4}.lvToy b:nth-child(3){left:60px;top:-44px;color:#ffe788}
+.lvClip,.lvKettle{transform-box:fill-box;transform-origin:bottom center;animation:lvPour .83s ease-in-out alternate infinite}
+.lvSprig{animation:lvSprig 1.7s ease-in infinite}
+.lvWarm,.lvSteam,.lvToy b{animation:lvSteam 1.7s ease-in-out infinite}
+@keyframes lvReveal{from{opacity:.4;transform:translateY(-8px)}}
+@keyframes lvPour{from{transform:rotate(-9deg)}to{transform:rotate(6deg)}}
+@keyframes lvSprig{0%{transform:translateY(-15px);opacity:0}25%{opacity:1}100%{transform:translateY(66px) rotate(70deg);opacity:0}}
+@keyframes lvSteam{0%,100%{opacity:.18}60%{opacity:1;transform:translateY(-12px)}}
+#sheet[data-modal=liveService]{width:min(560px,94vw)}
+.lvDraft>div:first-child,.lvHostIntro svg{width:38%;flex:none}
+.lvDraft svg,.lvQueue svg:not(.icon){width:100%;display:block}
+.lvDraft p,.lvHostIntro p{line-height:1.42;margin:5px 0 12px}
+.lvColors,.lvGames,.lvMapActions{flex-wrap:wrap;gap:8px}
+.lvMapActions{margin-bottom:15px}
+.lvColors button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #211833}
+.lvColors [aria-pressed=true]{outline:2px solid #ffcb77}
+.lvSet{margin:12px 0}
+.lvSet>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.lvSet button{padding:7px 10px;border:1px solid #ffddbb47;border-radius:14px;min-height:36px;line-height:1.1;flex:auto;font-size:.95rem;background:#322538}
+.lvSet button[aria-pressed=true]{color:#3a2233;background:#ffda99;border-color:#ffa457}
+.lvQueue>div{margin-bottom:10px}
+.lvQueue>div>div{flex:1}.lvQueue>div>svg:not(.icon){width:74px}
+.lvGames button{flex:auto}
+.lvError{color:#ffb897;margin-top:10px}
+.lvPets{justify-content:center}.lvPets .duskCritter{width:32%;max-height:155px}
+#qwRoot:has(#lvTicket) #qwTip{display:none}
+@media(max-width:1350px){#qwTip{top:100px}}
+@media(max-width:1020px){.qwRight [data-q=counter]{display:none}#lvTicket{width:230px;padding:12px}}
+@media(max-width:820px){#lvTicket,#lvFriends{top:72px}#lvTicket{width:213px;font-size:.9rem}.lvLine svg{width:60px}.lvLine b{font-size:1.17rem}}
+@media(max-width:680px){
+ #lvTicket{width:96%;right:2%;top:70px;display:grid;grid-template-columns:1fr 44%;column-gap:6px;padding:10px 13px;align-items:center}
+ #lvTicket .lvTop{grid-column:1/-1;gap:5px;font-size:.86rem;padding-bottom:3px;margin-bottom:2px}
+ #lvTicket .lvTop strong{font-size:.93rem}
+ #lvTicket p{font-size:.87rem;line-height:1.25;margin:3px}
+ #lvTicket .lvMain{font-size:.87rem;min-height:37px;padding:5px 7px}
+ #lvTicket.lvSmall:not(:has(p)) .lvTop{grid-column:1;margin:0;padding:0;border:none}
+ #lvTicket[data-fold=true]{display:block;width:auto}
+ #lvTicket .lvLine{margin:0;gap:0}.lvLine svg{width:50px;height:45px}.lvLine span{font-size:.8rem}
+ .lvSteps,#lvTicket small{display:none}
+ .lvFoot{grid-column:1/-1;margin:1px}
+ #lvFriends{top:auto;bottom:132px;left:50%;transform:translateX(-50%);max-width:96vw;width:max-content;font-size:.88rem}
+ .qwRight [data-q=shops]{display:none}.qwRight [data-q=run]:not(.qwIcon){width:auto;padding-inline:10px}
+ .qwRight [data-q=run]:not(.qwIcon) span{display:inline}
+ .qwRight [data-q=run] svg{display:none}
+ .qwLocation b{max-width:27vw}.lvDraft .lvColors{gap:4px}.lvColors button{height:25px;width:25px}
+}
+@media(max-width:365px){.qwRight [data-q=run]:not(.qwIcon) span{display:none}.qwRight [data-q=run] svg{display:block}.qwLocation b{max-width:25vw}}
+@media(max-height:590px){#lvTicket{top:56px;width:205px;display:block;padding:9px 12px}#lvTicket .lvTop{padding:0;margin:0}#lvTicket .lvLine{margin:0}.lvSteps,#lvTicket small{display:none}.lvLine svg{height:44px}#lvFriends{left:1%;top:70px;bottom:auto;max-width:35vw;transform:none}}
+@media(prefers-reduced-motion:reduce){.lvSteam,.lvWarm,.lvSprig,.lvClip,.lvKettle,.lvBoard,.lvToy b{animation:none}}

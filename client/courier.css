@@ -1,0 +1,31 @@
+/* The server clock drives route and handoff. These animations only add detail. */
+.dcq,.dcq *{pointer-events:none!important;user-select:none}
+.dcq{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0}
+.dcqAway{visibility:hidden!important}
+#qwActors .dcqWaiter .dwArmR{transform:rotate(-44deg);animation:none}
+#qwActors .dcqWaiter>.pqCup{visibility:hidden}
+.dcqCourier>.duskCritter{position:absolute;bottom:-8px;left:-56px;width:112px;height:90px;overflow:visible;transform:scaleX(var(--dcq-dir,1))}
+.dcqWagon{position:absolute;top:-46px;left:-36px;overflow:visible;width:95px;height:48px;transform-origin:36px 46px;transform:scaleX(var(--dcq-facing,1));filter:drop-shadow(0 2px 2px #45172a66)}
+.dcqWheel{transform-origin:0 0;transform-box:view-box;transform:rotate(var(--dcq-wheel,0deg))}
+.dcqDish{filter:drop-shadow(0 2px 3px #331e37a8)}
+.dcqPlate{position:absolute;width:96px;height:28px;bottom:-17px;left:-48px;overflow:visible}
+.dcqFood{position:absolute;width:82px;height:71px;bottom:-8px;left:-41px;transform-origin:50% 90%}
+.dcqFood svg{display:block;width:100%;height:100%;overflow:visible}
+.dcqTicket{position:absolute;z-index:1;bottom:-8px;left:22px;rotate:12deg;padding:3px 4px;white-space:nowrap;line-height:1;font:700 13px/1.05 system-ui,sans-serif;border-radius:3px;border:1.7px solid #622f3d;background:linear-gradient(#fff3cf,#ffd798);color:#56273e;box-shadow:0 2px 2px #572e4266}
+.dcqTicket:before{content:"";position:absolute;top:-3px;left:50%;margin-left:-5px;width:9px;height:4px;border-radius:1px;background:#df9160;box-shadow:0 1px #72394a}
+.dcqDish i{position:absolute;left:-38px;top:-36px;width:9px;height:14px;clip-path:polygon(50% 0,65% 38%,100% 50%,65% 62%,50% 100%,35% 62%,0 50%,35% 38%);background:#fff3ad}
+.dcqDish i:nth-last-child(2){top:-56px;left:33px}
+.dcqDish i:last-child{top:-66px;left:-14px;width:6px;height:11px}
+.dcqArrival:before{content:"";position:absolute;left:-72px;top:-83px;width:144px;height:131px;background:radial-gradient(ellipse,#ffdc8d88,transparent 67%)}
+@media(prefers-reduced-motion:no-preference){
+ .motion .dcqDish i{animation:dcqGlimmer 1.55s ease-in-out infinite}
+ .motion .dcqDish i:nth-last-child(2){animation-delay:-.5s}
+ .motion .dcqDish i:last-child{animation-delay:-1s}
+ .motion .dcqArrival .dcqFood{animation:dcqSettle .4s ease-out}
+ .motion .dcqCourier>.dc-run{animation:dcqBounce .39s infinite ease-in-out}
+ .motion .dcqCarry .dcqFood{animation:dcqPoise 1.3s infinite ease-in-out}
+}
+@keyframes dcqGlimmer{0%,100%{opacity:0;transform:translateY(14px) scale(.37)}55%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:0;transform:translateY(-8px) scale(.5)}}
+@keyframes dcqSettle{0%{transform:translateY(-7px) rotate(4deg)}48%{transform:translateY(2px) rotate(-3deg)}77%{transform:translateY(-2px)}}
+@keyframes dcqBounce{25%,75%{translate:0 -3px}}
+@keyframes dcqPoise{50%{transform:translateY(-1px) rotate(1.5deg)}}

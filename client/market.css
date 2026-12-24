@@ -1,0 +1,260 @@
+/* Dusk Night Market */
+.inMarket{--accent:#ffcf94;--paper:#fff0d4;--ink:#492c2b;--line:#f2d1b729}
+.inMarket #scenery{background:radial-gradient(ellipse at 22% 35%,#47304a 0%,#261d35 46%,#171526 100%)}
+.inMarket #scenery:after{background:linear-gradient(#1412258a,transparent 35%)}
+.inMarket #picture,.inMarket #weather{display:none}
+.inMarket #bar{height:81px;border-bottom:1px solid #ebcaaa20;padding:0 4.1vw}
+#bar nav{gap:clamp(18px,2.6vw,45px)}
+.inMarket nav button{color:#efe3df}
+.inMarket nav button[aria-current]{color:#ffda9f}
+.mDesign{background:#f5c69c0c;border-color:#f0cea844}
+main.market{display:block;padding:0 4.1vw 24px;min-height:0}
+.marketShell{width:100%;max-width:1550px;margin:0 auto}
+.mTop,.mNav,.mStats,.mSoft,.mName button,.mFoot,.mKinds,.mGuest,.mKicker,.mKicker span,.mOrder>div,.mStoryTag,.mQueue,.mLine,.mSeats,.mRow,.mActions,.mChoices,.mColors label,.mPreset,.mPreset button,.mDesignDone,.mRequest,.mTints,#mSteps,.mIdeas,.mThanks,.mEarnings,.mSending,.kepTop,.mVisit{display:flex;align-items:center}
+.mTop,.mFoot,.mRow,.mKicker,.mOrder>div,.mPreset,.mDesignDone,#mSteps{justify-content:space-between;gap:12px}
+.mTop{padding:clamp(16px,3.3vh,38px) 0 22px;display:grid;grid-template-columns:1fr auto 1fr}
+.mName{min-width:0}
+.mName button{gap:10px;max-width:100%;justify-content:flex-start}
+.mName h1{font-size:clamp(2rem,2.65vw,3rem);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:-.036em}
+.mName small{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;color:#d2bdbd;font-size:.87rem;margin-top:4px}
+.mSign{display:none}
+.mStats{justify-content:flex-end;gap:9px}
+.mStars,.mTiny,.mSoft,.mInk{min-height:39px;padding:0 14px;gap:7px;font-size:.89rem;border-radius:24px;font-weight:500;color:#f3e5de}
+.mStars,.mTiny{border:1px solid var(--line);background:#ffe5d409}
+.mStars{color:#ffdf9a}
+.mTiny{width:39px;padding:0;flex:none}.mTiny span{display:none}
+.mNav,.mKinds{gap:3px;padding:4px;border-radius:40px;background:#120c216e;border:1px solid #fcd4be26}
+.mNav button,.mKinds button{font-size:.92rem;color:#dac7cf;border-radius:24px;padding:0 18px;min-height:38px;gap:8px}
+.mNav button[aria-pressed=true],.mKinds button[aria-pressed=true]{color:#ffdda9;background:#f3bb8033;box-shadow:0 0 0 1px #fed4b824 inset}
+.mLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,30vw,500px);gap:clamp(18px,2vw,36px);align-items:stretch}
+.mVisual{min-width:0;display:flex;flex-direction:column;gap:14px}
+#shopScene{background:#2e1932;flex:1;min-height:0;position:relative;overflow:hidden;isolation:isolate;border-radius:25px;box-shadow:0 14px 50px #12092061,0 0 0 1.5px #fbdfbb59}
+#shopScene>svg{width:100%;height:100%;position:absolute;inset:0}
+#shopScene [data-storepart]{cursor:pointer}
+.mFoot{color:#ebd8cf}
+.mFoot .mSoft{border:1px solid #ffeece39;color:#ffdda9}
+.mKinds{background:none;border-color:transparent;padding:0}
+.mKinds button{padding:0 14px}
+.mSide{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:max(560px,min(calc(100dvh - 225px),52vw))}
+.mTicket{position:relative;display:flex;flex:1;flex-direction:column;justify-content:space-evenly;gap:clamp(10px,1.8vh,24px);padding:clamp(21px,1.9vw,33px) clamp(23px,2.25vw,39px) 18px;border-radius:22px;color:#452b2b;background:radial-gradient(ellipse at 10% 15%,#fff9ea,#fce9c7 93%);box-shadow:0 14px 50px #1109193d,inset 0 0 0 1px #ffe3aa}
+.mKicker{color:#946346;text-transform:uppercase;font-weight:600;font-size:.72rem;letter-spacing:.1em;gap:6px}
+.mKicker span{gap:6px}
+.mGuest{gap:17px}
+.mGuest>svg,.mThanks>svg{width:clamp(70px,6vw,99px);height:auto;filter:drop-shadow(0 3px 4px #542c3929)}
+.mGuest h2,.mClose h2{font-size:clamp(2rem,2.5vw,2.8rem)}
+.mGuest span{font-size:.92rem;color:#875740}
+.mTicket blockquote,.mMade blockquote,.keepsake blockquote{font:italic clamp(1.13rem,1.39vw,1.64rem)/1.41 var(--face);margin:0;overflow-wrap:anywhere;letter-spacing:-.014em}
+.mPerf{margin:1px 0;border-top:1.5px dashed #c7956e}
+.mPerf:before,.mPerf:after{content:"";position:absolute;width:15px;height:24px;background:#20192d;left:0;translate:-1px -12px;border-radius:0 20px 20px 0}
+.mPerf:after{left:auto;right:0;border-radius:20px 0 0 20px;translate:1px -12px;background:#181526}
+.mOrder h3{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#925238;margin:0 0 7px}
+.mOrder>div{font-size:.97rem;line-height:1.62;padding-block:2px}
+.mOrder b{font-weight:600}.mOrder small{color:#825847;font-size:.91rem}
+.mMain{min-height:49px;width:100%;background:#833e31;color:#fff3d8;border-radius:27px;font-size:1rem;box-shadow:0 3px 10px #73310e24;font-weight:600;letter-spacing:.005em}
+.mMain[data-m=order]:after{content:"→";font-size:1.4rem;line-height:1}
+.mStoryTag{color:#916549;justify-content:center;font-size:.79rem;gap:6px;margin-top:-4px}
+.mQueue{justify-content:space-between;gap:10px;padding:14px 18px;background:#ffecd609;border:1px solid var(--line);border-radius:19px}
+.mLine{align-items:flex-start;flex-direction:column;gap:2px}
+.mLine small{color:#fbe8cc;font:400 1.29rem var(--face)}.mLine span{font-size:.81rem;color:#d9bdae}
+.mSeats{gap:9px}
+.mSeats button{position:relative;border-radius:50%;font-size:0;padding:2px;gap:0;opacity:.76}
+.mSeats button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #ffd58c}
+.mSeats svg:first-child{width:clamp(43px,3.4vw,63px);height:auto}
+.mFinished svg.icon{position:absolute;background:#47604e;border-radius:50%;right:-3px;bottom:0}
+.mClose{text-align:center;padding-top:28px}.mClose .mKicker,.mGroup{display:flex;justify-content:center;gap:10px;align-items:center}
+.mGroup span{width:28%}.mClose p{font-size:1rem;line-height:1.6}.mInk{color:#723c2e}
+.motion .storeGlow{animation:shopGlimmer 4s ease-in-out infinite alternate}
+.motion .storeWeather{animation:shopFall 7s linear infinite;animation-delay:calc(-7s * var(--t))}
+.motion .storeWeather.rain{animation-duration:1.22s}
+@keyframes shopGlimmer{from{filter:opacity(.68)}to{filter:opacity(1)}}
+@keyframes shopFall{0%{translate:32px -104px;opacity:0}30%,66%{opacity:1}100%{translate:-26px 112px;opacity:0}}
+.inMarket dialog{background:linear-gradient(150deg,#38283d,#211d32);border-color:#ffdda52e}
+.inMarket dialog h2{letter-spacing:-.025em}
+.inMarket .primary{background:#ffd395;color:#462438}
+.inMarket .outline{color:#ffebcf}
+#sheet:is([data-modal=shopStyle],[data-modal=make],[data-modal=shopReceipt],[data-modal=shops],[data-modal=shopRecipes],[data-modal=shopRewards]){width:calc(100vw - 32px);max-width:900px;max-height:94dvh}
+#sheet[data-modal=shopStyle]{max-width:1040px}
+#sheet[data-modal=shops],#sheet[data-modal=shopRewards],#sheet[data-modal=shopRecipes]{max-width:710px}
+.mDesigner,.mMaker,.mReceipt,.mBoxGrid,.mSelectShops,.mCards,.mCast,.mPaintGrid,.mColors{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.mDesigner{grid-template-columns:1.42fr minmax(320px,1fr);align-items:center}
+#previewShop>svg,.mSelectShops div>svg{border-radius:16px;width:100%;height:auto}
+.mDesignerRight{align-self:start}.mDesignerRight .field{margin-top:14px}
+.mDesignDone,#mSteps{margin-top:21px}
+.mChoices,.mActions,.mIdeas{gap:6px;flex-wrap:wrap}
+.mChoices button,.mIdeas button{padding:6px 10px;font-size:.83rem;border-radius:12px;background:#f1d2f30a;border:1px solid var(--line);min-height:39px;flex:1;color:#eddeef}
+.mChoices [aria-pressed=true]{border-color:#ffcea2;background:#ffdb9a23;color:#ffdb9a}
+.mPaintGrid{gap:8px}.mPaintGrid button{justify-content:flex-start;background:#fff1;padding:7px;font-size:.86rem}
+.mPaintGrid i{width:40px;height:24px;border-radius:6px}
+.mColors{gap:8px}.mColors label{text-transform:capitalize;font-size:.9rem;gap:8px}
+.mColors input,.mTints input{width:34px;height:32px;padding:2px;cursor:pointer}
+.mPreset button{gap:8px;min-height:44px}
+.mPreset i{border-radius:8px;width:21px;height:21px}.mKeep{margin:13px 0}
+.mSelectShops,.mBoxGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mSelectShops button,.mBoxGrid button,.mCast button,.mCards button{display:flex;flex-direction:column;gap:6px;min-width:0;border:1px solid var(--line);background:#eed4c609;padding:10px;border-radius:17px;overflow-wrap:anywhere}
+.mSelectShops button[aria-pressed=true]{border-color:var(--accent)}
+.mSelectShops button>div,.mSelectShops button svg{width:100%}
+.mSelectShops{margin-top:18px}.mBoxGrid{margin:14px 0}.mBoxGrid button svg{width:82%;height:122px}
+.mMeter{height:6px;background:#ffccad1a;margin:14px 0;border-radius:9px;overflow:hidden}
+.mMeter span{display:block;background:var(--accent);height:100%}
+.mMaker{grid-template-columns:.94fr minmax(360px,1.13fr);gap:24px}
+.mMade,.keepsake{border-radius:18px;padding:14px 20px 22px;background:radial-gradient(#fff8df,#f4d9b1);color:#553333;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;overflow:hidden;gap:9px;position:relative;box-shadow:inset 0 0 0 2px #d1a373,inset 0 0 0 8px #faeaca,inset 0 0 0 9px #d6a979}
+.mMade h2,.keepsake h2{font-size:1.84rem;overflow-wrap:anywhere;max-width:100%}
+.mMade>svg,.keepsake>svg{width:94%;height:auto;max-height:260px;filter:drop-shadow(0 8px 12px #472d3519)}
+.mMade>span,.keepsake small{font-size:.84rem;color:#91593d}
+.mMade blockquote,.keepsake blockquote{font-size:1.12rem;color:#723e2c;white-space:pre-line;max-width:100%}
+.mMedal,.kepTop{color:#995238;justify-content:center;gap:6px;font:italic 1.06rem var(--face);overflow-wrap:anywhere}
+.mMedal{position:absolute;top:17px;left:17px}
+.mRequest{background:#130c214f;gap:11px;padding:10px 12px;border-radius:14px}
+.mRequest svg{width:52px;height:52px}
+.mRequest span,.mRequest b{display:block;font-size:.9rem}.mRequest b{color:#ffe4bf;margin:0 0 4px}
+#mRecipeOptions h3{margin:14px 0 7px;font-weight:500}
+#mRecipeOptions h3 small{float:right;color:var(--accent);font-size:.78rem}
+#mRecipeOptions .field{margin-top:13px}
+.mTints{gap:9px;flex-wrap:wrap}
+.mTints button{height:25px;width:25px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff4}
+.mTints button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+.mIdeas{margin:8px 0 12px}.mIdeas button{font-size:.8rem}
+.mThanks{gap:13px}.mThanks b,.mThanks small{display:block}.mThanks b{font:400 1.8rem var(--face)}
+.mSummary p{font:italic 1.35rem/1.4 var(--face);margin:17px 0}.mSummary p.sub{font-size:1rem}
+.mEarnings{gap:7px;color:#ffda99;font-size:.92rem}
+.mSaveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:19px}
+.mSaveList .mSoft{width:100%;padding:5px;border:1px solid var(--line);font-size:.85rem}
+.mSaveList .mSoft[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.mCollection{padding:22px 25px;border:1px solid var(--line);border-radius:23px;background:#241d36ae}
+.mSub{width:100%;max-width:520px;margin:13px 0}
+#designTabs{margin-top:0}
+.mCast,.mCards{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:20px 0 0}
+.mCast svg,.mCards svg{width:86%;height:clamp(105px,11vw,170px)}
+.mCast span{display:flex;gap:4px}.mCast span i{width:21px;height:4px;border-radius:8px;background:#ffffff20}.mCast span i.filled{background:#ffcf8d}
+.mVisit{justify-content:flex-start;text-align:left;gap:10px;border-top:1px solid var(--line);margin:7px 0;padding:7px}
+.mVisit small{display:block;margin-top:4px}.mVisit svg{width:79px}
+.mEmpty,.mExchange{margin:24px auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
+.mExchange>p{max-width:590px;margin:0}.mExchange h3{font:400 1.8rem var(--face);margin:10px 0 0}
+.mExchange .mRow,.mExchange .mCards{width:100%}.mExchange .mChoices button{flex:auto}
+.mGiftArt{width:min(230px,60%);margin-bottom:-16px}.mGiftArt svg{width:100%}
+.mSending{gap:13px;overflow-wrap:anywhere}.mSending svg{width:100px}
+.mCode{font:12px/1.3 monospace;resize:none;margin:11px 0 5px;word-break:break-all}
+.inMarket #sheet .error{color:#ffb6a4}
+.inMarket .sub,.inMarket small:not(.mTicket small,.mLine small,.keepsake small){color:#dac9d4}
+.inMarket .actions{flex-wrap:wrap}
+@media(hover:hover){
+ .mNav button:hover,.mKinds button:hover,.mSoft:hover,.mStars:hover,.mTiny:hover,.mChoices button:hover,.mCast button:hover,.mBoxGrid button:hover,.mCards button:hover,.mSelectShops button:hover{background-color:#eec2901e;color:var(--accent)}
+ .mMain:hover{background:#9b4736}.mSeats button:hover{opacity:1}
+}
+@media(max-width:1180px){
+ .mTop{grid-template-columns:1fr auto auto}
+ #bar nav{gap:16px}#bar nav button{gap:5px;font-size:.89rem}
+ .mNav button,.mKinds button{padding:0 12px;font-size:.85rem}
+ .inMarket #bar,main.market{padding-inline:2.5vw}
+ .mLayout{gap:16px;grid-template-columns:minmax(0,1fr) 339px}
+ .mTicket{padding:19px 23px 16px}
+ .mFoot .mSoft{padding:0 10px}
+ .mCast,.mCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-height:815px){
+ .inMarket #bar{height:65px}
+ .mTop{padding:13px 0 15px}
+ .mSide{min-height:max(495px,min(calc(100dvh - 178px),54vw));gap:10px}
+ .mTicket{gap:10px;padding-block:16px}
+ .mGuest>svg{width:67px}.mGuest h2{font-size:2rem}
+ .mQueue{padding:9px 16px}
+ .mTicket blockquote{font-size:1.13rem}
+ .mMain{min-height:44px}.mOrder>div{padding:0}
+ .mFoot,.mVisual{gap:10px}
+}
+@media(max-width:980px) and (min-width:761px){
+ #bar nav button svg,.mNav button svg,.mKinds button svg,.mStars span,.mName small{display:none}
+ #bar nav{gap:11px}#bar{padding-inline:2%;gap:5px}.brand{font-size:1.9rem}
+ .header-tools .pill{padding:0 10px;font-size:.85rem}
+ .mName h1{font-size:1.75rem}
+ .mStars{padding:0 10px}
+ .mLayout{grid-template-columns:minmax(0,1fr) 310px}
+ #shopScene>svg{object-fit:contain}
+ .mKinds button{padding:0 8px}.mFoot .mSoft{font-size:.8rem;gap:5px}
+ .mQueue{padding:12px}.mCollection{padding:15px}
+ .mDesigner,.mMaker{grid-template-columns:1fr 1fr}
+ .mTints{gap:7px}
+}
+@media(max-width:760px){
+ .inMarket #bar{height:63px;padding-inline:15px}
+ #bar nav{gap:0;z-index:6;padding-inline:3px}#bar nav button{font-size:clamp(.66rem,2.88vw,.81rem);padding-inline:1px}
+ main.market{padding-inline:12px}
+ .mTop{padding:8px 0 11px;grid-template-columns:1fr auto;gap:10px}
+ .mNav{grid-row:2;grid-column:1/-1;padding:3px;border-radius:16px}
+ .mNav button{flex:1;font-size:.82rem;min-height:33px;padding:0 3px;gap:6px}
+ .mName h1{font-size:1.68rem}.mName small{font-size:.77rem}
+ .mStars,.mTiny{min-height:34px;font-size:.8rem}.mStars{padding:0 10px}
+ .mTiny{width:34px}.mStats{gap:5px}
+ .mLayout{display:flex;flex-direction:column;gap:12px}
+ #shopScene{aspect-ratio:960/710;border-radius:17px;width:100%;flex:none}
+ .mVisual{gap:10px}.mFoot{gap:3px}
+ .mFoot .mSoft,.mKinds button{gap:5px;padding:0 8px;min-height:34px;font-size:.79rem}
+ .mKinds button svg{display:none}
+ .mSide{min-height:0;gap:10px}
+ .mTicket{gap:11px;border-radius:17px;padding:16px 19px}
+ .mGuest>svg{width:60px}.mGuest h2{font-size:1.68rem}
+ .mTicket blockquote{font-size:1.1rem}
+ .mTicket:not(.mClose) :is(.mPerf,.mOrder,.mStoryTag){order:1}
+ .mTicket .mMain{min-height:43px}
+ .mOrder>div{padding:0;font-size:.9rem}
+ .mGuest{gap:11px}.mKicker{font-size:.68rem}
+ .mQueue{padding:10px 13px}
+ .mCollection{padding:14px}
+ .mCast,.mCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mRow{flex-wrap:wrap;gap:11px}
+ .mRow .mActions button{font-size:.84rem;padding:0 12px;min-height:38px}
+ .mChoices button{padding:5px 7px;font-size:.8rem}
+ .mRow h2{font-size:1.6rem}
+ .mTints{gap:7px}
+ #sheet:is([data-modal=shopStyle],[data-modal=make],[data-modal=shopReceipt],[data-modal=shops],[data-modal=shopRecipes],[data-modal=shopRewards]){width:calc(100vw - 16px);padding:15px;max-height:96dvh}
+ .mDesigner,.mMaker,.mReceipt{grid-template-columns:1fr;gap:13px}
+ #previewShop>svg{height:clamp(140px,28svh,275px)}
+ .mDesignerRight .field{margin-top:10px}
+ .mMade,.keepsake{padding:16px 13px}
+ .mMade>svg{height:clamp(100px,14svh,153px)}
+ .mMade{padding-block:10px;gap:6px}
+ #mSteps{margin-top:14px}
+ .mMade h2{font-size:1.5rem}
+ .mRequest{padding:6px 9px}.mRequest svg{width:39px;height:39px}
+ .mRequest span,.mRequest b{font-size:.8rem}
+ #mRecipeOptions h3{margin:9px 0 6px}
+ .mTints button{height:21px;width:21px}
+ .mDesignDone button,#mSteps button{padding:0 12px;min-height:40px;font-size:.85rem}
+ .mBoxGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mSelectShops{grid-template-columns:1fr;gap:10px}
+ .mSelectShops button{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .mSelectShops button>div{grid-row:1/3}
+ .mIdeas button{font-size:.76rem}
+ .keepsake>svg{height:165px}
+ .mThanks>svg{width:60px}.mThanks b{font-size:1.45rem}.mSummary p{font-size:1.15rem;margin:10px 0}
+ .mSub .mChoices button{flex:auto}
+}
+@media(max-width:390px){
+ .mNav button svg,.mFoot .mSoft svg{display:none}
+ .mKinds button,.mFoot .mSoft{padding:0 6px;font-size:.74rem}
+ .mNav button{font-size:.78rem}
+ .mSeats{gap:5px}.mSeats svg:first-child{width:38px}
+ #mSteps button,.mDesignDone button{padding:0 9px;gap:5px;font-size:.79rem}
+ #mSteps button svg{display:none}
+ .mTints{gap:6px}.mTints button{width:19px;height:19px}
+ .mChoices button{padding:4px 5px}
+}
+#previewShop [data-dis],#shopScene [data-dis]{cursor:pointer}
+.mDesigner:has(.shopDisplay) #previewShop [data-dis]{touch-action:none;cursor:grab}
+.mDesigner:has(.shopDisplay) #previewShop{touch-action:none;user-select:none}
+.shopDisplay .mActions{margin:12px 0}
+.shopDisplay .mActions .mSoft{font-size:.82rem;padding:6px}
+.shopDisplay input[type=color]{width:37px;height:36px;border-radius:12px;padding:0;border:0;background:none;cursor:pointer}
+.mShelfLine,.pinControls label{display:flex;align-items:center;gap:12px;font-size:.85rem}
+.mShelfLine{margin-top:14px}
+.mShelfLine select{flex:1;min-width:0;color:#ffe3bd;background:#3d2b42;border:1px solid var(--line);border-radius:9px;padding:9px}
+.pinControls label{justify-content:space-between;min-height:35px}
+.pinControls input{width:71%;accent-color:#f8c494;cursor:pointer}
+.propCatalog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-height:208px;overflow-y:auto}
+.propCatalog p{grid-column:1/-1}
+.propCatalog button{background:#ffdebf0a;border:1px solid var(--line);font-size:.78rem;padding:6px;border-radius:12px;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.propCatalog button:hover{background:#ffd28919}
+.propCatalog button span{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.propCatalog svg{width:100%;height:58px}
+.mSub .mChoices button{padding-inline:6px}
+@media(max-width:720px){.mDesigner:has(.shopDisplay) #previewShop{position:sticky;top:0;z-index:2}.propCatalog{max-height:180px}}

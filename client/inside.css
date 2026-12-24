@@ -1,0 +1,6 @@
+@media(prefers-reduced-motion:no-preference){
+ .motion .dwInside .dwLamp{animation:dwGlow 3.3s ease-in-out infinite alternate}
+ .motion .dwInside .dwDust{animation:dwMotes 8s ease-in-out infinite backwards}
+}
+@keyframes dwGlow{from{opacity:.86}to{opacity:1}}
+@keyframes dwMotes{0%,100%{transform:translateY(18px);opacity:0}43%{transform:translate(-11px,-19px);opacity:.82}88%{transform:translate(12px,-65px);opacity:0}}

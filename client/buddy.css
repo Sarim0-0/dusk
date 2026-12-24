@@ -1,0 +1,143 @@
+/* The companion lives in the same SVG coordinates as the room. */
+body:not(.motion) .duskCritter g,.decorating .duskCritter g{animation:none!important}
+#roomArt .liveCritter{cursor:pointer}
+.roomFoot:has(.petDock){gap:4px}
+.petDock,#petMenu,.petProfileActions,.petBottom,.petTabs,.lookSave,.pSelect,.coatColors label,.petRanges label,.friendInfo{display:flex;align-items:center}
+.petDock{min-width:0;flex:0 1 414px;background:linear-gradient(105deg,#383455bb,#282a48bf);border:1px solid #dac9ff35;padding:3px 6px;border-radius:28px;gap:1px}
+.petDock .mini{min-height:38px;min-width:38px;flex:1;border-radius:20px}
+.petDock .mini:hover,#petMenu:hover{background:#eee1ff14;color:#fff6da}
+.petDock .mini[data-play=love]{color:#ffb5c5}
+.petDock .mini[data-play=style],.petDock .mini[data-play=nap]{color:var(--accent)}
+.petDock.absent{flex:0 1 auto;justify-content:center;padding:9px 16px;overflow-wrap:anywhere}
+#petMenu{min-width:0;justify-content:flex-start;text-align:left;gap:10px;flex:1 1 148px;min-height:39px;padding:0 10px;border-radius:22px;color:#f8deb5}
+#petMenu span{min-width:0;flex:1;color:var(--cream)}
+#petMenu b,#petMenu small{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.22}
+#petMenu b{font-weight:600;font-size:.93rem}
+#petMenu small{color:var(--faded);font-size:.74rem;margin-top:1px;font-weight:400}
+#petMenu svg:last-child{color:var(--faded)}
+.friendInfo{gap:18px;background:radial-gradient(circle at 16% 50%,#97729166,transparent 41%),#ffffff08;padding:6px 14px;border-radius:18px;margin-bottom:14px}
+.friendInfo svg{width:103px;height:auto}
+.friendInfo b{font-weight:500;overflow-wrap:anywhere}
+.friendInfo .sub{margin:4px 0}
+.petCommands,.petTargets,.petTiles,.petAnimals,.coatOptions,.coatColors,.lookList{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.petCommands button,.petTargets button,.petTiles button,.petAnimals button,.coatOptions button,.coatColors label,.lookList>div{border:1px solid var(--line);border-radius:13px;background:#ffffff06;font-size:.86rem;line-height:1.25;min-height:40px;color:var(--sub);padding:7px 4px}
+.petCommands button{flex-direction:column;gap:6px;padding:12px 3px}
+.petCommands button svg{color:var(--accent)}
+.petCommands.shopLink{grid-template-columns:1.4fr 1fr;margin:9px 0 14px}
+.petCommands.shopLink button{flex-direction:row;color:var(--accent);padding:10px 5px;background:#ac80e913}
+.petTargets button,.petAnimals button{flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.petTargets button svg{width:72px;height:55px}
+.petTargets button span{max-width:100%}
+.petCommands [aria-pressed=true],#sheet .petStudio [aria-pressed=true]:not([data-buddy=tab]){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--cream)}
+#sheet .petStudio button:hover,.petTargets button:hover,.petCommands button:hover,.coatColors label:hover{background-color:#ffffff12}
+.buddyPortrait{display:grid;place-items:center;border-radius:17px;height:clamp(148px,22svh,215px);isolation:isolate;position:relative}
+.buddyPortrait:before{content:"";inset:0;position:absolute;z-index:-1;background:linear-gradient(transparent 50%,#16142ac9);border-radius:inherit}
+.buddyPortrait button{width:min(57%,clamp(170px,25svh,249px));height:100%}
+.buddyPortrait svg{width:100%;height:auto;filter:drop-shadow(0 4px 14px #2e1a42a1)}
+.petPage h1{font-size:2.5rem;margin:13px 0 2px}
+.pLabel{color:var(--accent);font-size:.89rem}
+.petProfileActions{justify-content:center;gap:12px;margin-top:18px}
+.petPage .petProfileActions .primary{margin-top:0}
+body .companionWrap{margin:10px auto 0}
+#sheet[data-modal=dress]{width:min(875px,calc(100vw - 32px));max-width:none;padding:22px 24px;max-height:95dvh;overflow:auto}
+#sheet[data-modal=dress] .sheetHead{margin:0 0 14px}
+.petStudio{display:grid;grid-template-columns:34% minmax(0,1fr);gap:20px;height:clamp(355px,63svh,580px)}
+.petStage{border:1px solid #eac8ff21;border-radius:18px;padding:18px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:17px;
+background:radial-gradient(ellipse at 50% 34%,#eabc9759,transparent 49%),radial-gradient(1px 1px at 7px 16px,#fae2be80,transparent) 0 0/51px 79px,radial-gradient(1.4px 1.4px at 36px 23px,#ffdacc9e,transparent) 0 0/87px 57px,linear-gradient(173deg,#363057,#564161 54%,#292948 99%)}
+#sheet[data-modal=dress] #portrait{width:100%;margin:0 auto;min-height:0;display:grid;place-items:center;flex:1;filter:drop-shadow(0 5px 14px #2e1a4244)}
+#portrait svg{width:100%;height:100%;min-height:0}
+.petID{display:grid;gap:12px}
+.petID label{font-size:.9rem;font-weight:500}
+.petID input,.pSelect select,.lookSave input{font:inherit;font-size:.92rem;color:var(--cream);border-radius:11px;height:40px;margin:4px 0 0;min-width:0;padding:4px 9px;background:#1c1c37ab;border:1px solid var(--line)}
+.pSelect{justify-content:space-between;font-size:.9rem;min-height:45px}
+.pSelect select{width:50%;margin:0;max-width:180px;cursor:pointer}.pSelect option{background:#232344}
+.petID .pSelect select{width:48%}
+.petSide{display:flex;min-height:0;flex-direction:column;gap:15px}
+.petTabs{border-bottom:1px solid var(--line);justify-content:space-between;gap:4px;padding:0 7px 0 0}
+.petTabs button{color:var(--faded);border-radius:0;font-size:.95rem;min-height:42px;flex:1}
+.petTabs [aria-pressed=true]{color:var(--accent);box-shadow:0 2px var(--accent)}
+#petConfig{flex:1;min-height:0;overflow:auto;padding:1px 12px 15px 3px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8e82a9 transparent}
+#petConfig h3{font-size:.97rem;letter-spacing:-.01em;margin:0 0 9px;font-weight:500}
+#petConfig section+section,#petConfig .petRanges{margin-top:19px}
+#petConfig section .sub{line-height:1.43;margin:9px 0;font-size:.86rem}
+#petConfig .switch{font-size:.9rem;min-height:44px;margin-top:0}
+.petAnimals{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.petAnimals button{padding:5px 2px 8px;font-size:.8rem;gap:2px}
+.petAnimals svg{width:100%;height:auto;max-width:70px}
+.coatOptions,.petTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.coatOptions button{font-size:.79rem;gap:6px;justify-content:flex-start;padding-left:7px}
+.coatOptions i{display:block;width:23px;height:23px;border-radius:50%;box-shadow:0 0 0 1px #ded5ec4f;flex:none}
+.petTiles button{font-size:.83rem;min-height:39px}
+.petTiles:has(button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.coatColors{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:9px}
+.coatColors label{gap:8px;padding:6px 8px;cursor:pointer}
+.coatColors input{appearance:none;padding:0;background:transparent;border:none;width:31px;height:28px;cursor:pointer;flex:none}
+.coatColors input::-webkit-color-swatch-wrapper{padding:0}
+.coatColors input::-webkit-color-swatch{border-radius:8px;border:1px solid #f0deec55}
+.petRanges label{flex-wrap:wrap;font-size:.9rem;justify-content:space-between;margin:10px 0}
+.petRanges output{color:var(--accent);font-variant-numeric:tabular-nums}
+.petRanges input{padding:0;height:25px;cursor:pointer}
+.petBottom{gap:10px;margin-top:18px}
+.petBottom .primary{margin-left:auto}
+.petBottom #petMessage{font-size:.83rem;color:var(--accent)}
+.lookSave{gap:8px}.lookSave input{margin:0}
+.lookList{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 20px}
+.lookList>div{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.lookList button:first-child{flex:1;min-width:0;justify-content:flex-start}
+.lookList button:first-child svg{width:62px;height:auto}
+.lookList button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:940px),(max-height:735px){
+ .roomFoot:has(.petDock) .rGentle span{display:none}
+ .petDock{flex:0 1 395px}
+}
+@media(max-width:800px){
+ .coatOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .petAnimals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .roomFoot:has(.petDock){flex-wrap:wrap;gap:4px}
+ .roomFoot:has(.petDock) .rGentle span{display:inline}
+ .petDock{order:-1;flex:1 0 100%;margin-top:5px}
+ .petDock.absent{flex:1 0 100%}
+ #petMenu{flex:1 1 30%;padding:0 6px;gap:6px}
+ #petMenu small{font-size:.72rem}
+ .petDock .mini{min-width:38px}
+ .petProfileActions{gap:6px}.petProfileActions button{padding:0 14px;font-size:.9rem}
+ .mobilePaper .writing textarea{height:clamp(85px,calc(100svh - 64vw - 553px),175px)}
+}
+@media(max-width:700px){
+ #sheet[data-modal=dress]{width:calc(100vw - 16px);padding:15px;height:95dvh;display:none;min-height:0}
+ #sheet[data-modal=dress][open]{display:flex;flex-direction:column}
+ #sheet[data-modal=dress] .sheetHead{margin-bottom:9px}
+ #sheet[data-modal=dress] .sheetHead h2{font-size:1.55rem}
+ .petStudio{display:flex;flex-direction:column;min-height:310px;flex:1;gap:3px}
+ .petStage{flex-direction:row;padding:10px 13px;align-items:center;gap:8px}
+ #sheet[data-modal=dress] #portrait{width:44%;height:clamp(85px,19svh,163px)}
+ .petID{width:51%;gap:4px}
+ .petID label,.petID .pSelect{font-size:.78rem}
+ .petID .pSelect{min-height:32px}
+ .petID input,.petID select,.lookSave input{font-size:16px;height:34px}
+ .petID .pSelect select{width:58%;font-size:.83rem;padding:0 3px}
+ .petSide{flex:1;gap:10px}.petTabs button{font-size:.85rem}
+ .petBottom{gap:4px;margin-top:10px;flex-wrap:wrap}
+ .petBottom button:not(.mini){font-size:.84rem;min-height:41px;padding:0 12px;gap:5px}
+ #petMessage:not(:empty){width:100%;order:2;text-align:center}
+ .petAnimals{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .petAnimals svg{max-width:64px}
+ .petTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .coatOptions i{width:19px;height:19px}
+ .coatOptions button{font-size:.74rem;padding-left:4px;gap:4px}
+ #petConfig{padding:2px 5px 10px 3px}
+ .lookList{grid-template-columns:1fr}
+}
+@media(max-width:385px){
+ #petMenu svg:last-child{display:none}
+ .petDock .mini{min-width:34px}
+ #sheet[data-modal=dress]{padding:11px}
+ .petBottom button:not(.mini){font-size:.79rem;padding:0 10px}
+ .petBottom button svg:not(.mini svg){display:none}
+ .petTabs button{font-size:.8rem}
+ .coatColors label{font-size:.8rem}
+ .petCommands button{font-size:.78rem}
+ .petProfileActions .outline{padding:0 10px}
+}

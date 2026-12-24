@@ -1,0 +1,107 @@
+/* The ledger lives in the same modal as the street and counter. */
+#sheet[data-modal="neighbors"]{
+ max-width:min(824px,calc(100vw - 24px));
+ border-color:#f7cd9d48;
+ background:radial-gradient(ellipse at 90% 0%,#93555440,transparent 50%),linear-gradient(155deg,#392943,#211d32 78%);
+}
+#sheet[data-modal="neighbors"]:has(.rbProfile){max-width:min(552px,calc(100vw - 24px))}
+#sheet[data-modal="neighbors"] .sheetHead{margin-bottom:12px}
+.rb{--gold:#ffdb98;--paper:#e0d2e5;--edge:#f5d3ce2b;color:#fff4e3;line-height:1.4;overflow-wrap:anywhere}
+.rb button{color:inherit}
+.rb button:focus-visible,.rb summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rb small,.rbIntro,.rbFoot,.rbOrder p{color:var(--paper);font-size:.9rem}
+.rbIntro{margin:12px 0 18px}
+.rbFoot{margin-top:14px;text-align:center}
+.rb h3,.rbPeople b,.rbOrder b{font:normal 1.34rem/1.14 var(--face);letter-spacing:-.015em}
+.rbLine,.rbStatus,.rbControls,.rbSeat,.rbNext,.rbStars,.rbBond,.rbHere{display:flex;align-items:center;gap:8px}
+.rbLine,.rbControls{justify-content:space-between;flex-wrap:wrap}
+.rbControls{gap:10px}
+.rbControls [role=switch]{min-height:40px;font-size:.94rem;font-weight:600}
+.rbControls [role=switch] span{padding:4px;background:#73637c;border-radius:20px;width:42px;flex:none}
+.rbControls [role=switch] span:before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff9ee}
+.rbControls [aria-checked=true] span{background:#8bd0b6}
+.rbControls [aria-checked=true] span:before{margin-left:auto;background:#30213a}
+.rbPace{padding:3px;border:1px solid var(--edge);background:#0f0d2260;border-radius:22px;display:flex}
+.rbPace button{min-height:34px;padding:5px 14px;flex:auto;border-radius:20px;font-size:.89rem;color:#e5d6eb}
+.rbPace [aria-pressed=true]{background:#674665;color:var(--gold);font-weight:650}
+.rb button.rbAction{border-radius:22px;min-height:40px;gap:6px;padding:8px 15px;background:var(--gold);color:#302033;font-weight:650}
+.rb button.rbSoft{background:#f7d6d212;color:#ffebca;border:1px solid var(--edge);font-weight:500}
+.rb .rbAction:hover{background:#ffeaba}
+.rb .rbSoft:hover,.rbPace button:hover,.rbQuestions button:hover{background:#724e68}
+.rbStars{font-weight:600;color:var(--gold);gap:5px;white-space:nowrap;font-size:.9rem}
+.rbPeople{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:9px;align-items:stretch}
+.rbPeople button{
+ display:flex;flex-direction:column;gap:4px;justify-content:flex-start;border-radius:18px;
+ background:linear-gradient(#faddca10,#eed4ff08);border:1px solid var(--edge);padding:9px 5px 11px;
+}
+.rbPeople button:has(.rbHere){border-color:#98e8be85;background-color:#70cbb614}
+.rbPeople button:has(.rbNext){border-color:#edc67f8c}
+.rbPeople button:hover{background-color:#e8bcfa17;border-color:var(--gold)}
+.rbPeople small{font-weight:400;font-size:.82rem}
+.rbPortrait{
+ position:relative;display:block;flex:none;height:85px;width:85px;isolation:isolate;overflow:hidden;
+ border-radius:52% 52% 46% 46%;background:radial-gradient(ellipse at 45% 20%,#ffdfaa68,transparent 68%),var(--rbTint);
+ box-shadow:inset 0 0 0 2px #fff3ce55,0 2px 0 #1a122b;
+}
+.rbPortrait:before,.rbPortrait:after{content:"✦";color:#fff3c8;position:absolute;left:7%;top:38%;font-size:13px}
+.rbPortrait:after{left:auto;top:25%;right:8%;font-size:9px}
+.rbPortrait .dwSprite{position:relative;top:2%;width:100%;height:auto;z-index:1}
+.rbPeople b{margin-top:3px}
+.rbBond{justify-content:center;gap:3px;color:#c0a4be99}
+.rbPeople .rbBond{margin-top:auto;padding-top:5px}
+.rbFilled{color:#ffa898}
+.rbFilled .icon{fill:currentColor}
+.rbLevel,.rbWhere{color:#f9d3ae;font-size:.82rem}
+.rbWhere:empty,.rbResponse:empty{display:none}
+.rbNext,.rbHere{gap:5px;justify-content:center;color:var(--gold);font-weight:600;line-height:1.35}
+.rbHere{color:#a7edcb}
+.rbHere:before{content:"";display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 6px #a7edcb66}
+.rbBio{display:flex;align-items:center;gap:20px;margin:16px 0}
+.rbBio .rbPortrait{width:124px;height:138px;border-radius:70px 70px 24px 24px}
+.rbBio .dwSprite{width:87%;left:7%;top:0}
+.rbPet{position:absolute;bottom:-3%;right:-3%;z-index:2;width:56%}
+.rbPet svg{width:100%;height:auto}
+.rbBio h3{font-size:1.55rem}
+.rbBio p{margin:5px 0 10px;color:#ecdaeb}
+.rbSeat{color:var(--gold);flex-wrap:wrap;gap:6px;font-size:.88rem}
+.rbMilestone{padding:12px 0;border-block:1px solid var(--edge);font-size:.89rem;justify-content:flex-start}
+.rbMilestone small{margin-left:auto;color:#efc9ac}
+.rbStatus{flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.rbStatus .rbAction{margin-left:auto}
+.rbStatus .rbAction:only-child{width:100%}
+.rbStatus .rbNext{width:100%;min-height:38px}
+.rbQuestions,.rbOrder,.rbResponse{margin-top:16px}
+.rbQuestions button{width:100%;text-align:left;justify-content:flex-start;margin-top:6px;padding:10px 12px;min-height:42px;border:1px solid var(--edge);background:#ffefde0b}
+.rbQuestions .icon,.rbQuestions [aria-pressed=true],.rbProfile summary{color:var(--gold)}
+.rbResponse{background:#ffe7c9;color:#3e2738;padding:14px 16px;border-radius:4px 18px 18px}
+.rbResponse small{color:#775267}
+.rbResponse q,.rbOrder q{display:block;font:1.15rem/1.35 var(--face);margin-top:4px}
+.rbOrder{border-top:1px solid var(--edge);padding-top:16px;display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px}
+.rbOrder b{display:block;color:var(--gold);margin:6px 0}
+.rbOrder p{margin:7px 0}
+.rbOrder .rbNote{font-style:italic;color:#f1bed0}
+.rbArt svg{width:100%;height:auto;max-height:108px}
+.rbProfile summary{cursor:pointer;margin:14px 0 0;padding:6px 0}
+@media(max-width:750px){
+ .rbPeople{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rbPace{order:3;width:100%}
+ .rbPace button{min-height:38px}
+}
+@media(max-width:540px){
+ #sheet[data-modal="neighbors"]{padding:16px}
+ .rbPeople{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .rbBio{gap:12px}
+ .rbBio .rbPortrait{width:88px;height:105px}
+ .rbBio h3{font-size:1.3rem}
+ .rbControls [role=switch]{font-size:.86rem;gap:6px}
+ .rb button.rbSoft{padding-inline:10px;font-size:.85rem}
+ .rbOrder{grid-template-columns:60px minmax(0,1fr);gap:8px}
+ .rbControls{gap:6px}
+ .rbStatus .rbAction{flex:1 0 auto}
+}
+@media(max-width:370px){
+ .rbControls .rbSoft{width:100%;order:3}
+ .rbControls [role=switch]{margin-inline:auto}
+ .rbMilestone small{margin-left:0}
+ .rbBio .rbPortrait{width:74px;height:88px}
+}

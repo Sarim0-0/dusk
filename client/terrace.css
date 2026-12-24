@@ -1,0 +1,125 @@
+/* The pavement and studio use the same 444-unit plot. */
+.tfPave{display:block;position:absolute;pointer-events:none;top:427px;left:-2px;width:424px;height:113px;border:3px double color-mix(in srgb,var(--edge) 62%,#3b2036);border-radius:11px;background-color:var(--tile);box-shadow:0 5px 0 #29193870,inset 0 0 32px #160e365c;opacity:.87}
+.tfP1{background-image:linear-gradient(90deg,#3315335e 1.5px,transparent 2px),linear-gradient(#32153757 1.5px,transparent 2px);background-size:46px 18px;transform:skewX(-4deg)}
+.tfP2{background-image:conic-gradient(from 45deg,#fff2c845 25%,#260d320c 0 50%,#fff2c845 0 75%,#260d320c 0);background-size:42px 29px}
+.tfP3{background-image:repeating-linear-gradient(to bottom,#ffe3b348 0 2px,transparent 2px 15px,#341c3977 16px 18px)}
+#tfEdit{--tfx:#ffd483;--tfline:#ffcc9f36;--tfbg:#38263c;--pale:#ffefd0;position:fixed;inset:0;isolation:isolate;z-index:1200;display:grid;grid-template-columns:minmax(0,1fr) clamp(384px,36%,575px);grid-template-rows:auto minmax(0,1fr);background:#251b31;color:var(--pale);font:500 1rem/1.35 system-ui,sans-serif;text-align:left;letter-spacing:0;overscroll-behavior:none}
+#tfEdit [hidden]{display:none!important}
+#tfEdit button{border-radius:14px;gap:6px;color:var(--pale);min-height:37px;font:550 .89rem/1.25 system-ui,sans-serif;border:1px solid var(--tfline);background:#54344b66;padding:7px 12px;box-shadow:0 2px 3px #240d2214}
+#tfEdit button:hover{background-color:#68425d}
+#tfEdit button.on{border-color:#ffce86;background:#653c48;color:#ffe1a5}
+#tfEdit button:disabled{opacity:.5;cursor:default}
+#tfEdit button.tfPrimary{background:linear-gradient(#ffe4aa,#ffbe76);color:#432336;box-shadow:0 3px 0 #883e44}
+#tfEdit button svg.icon{color:var(--tfx)}
+#tfEdit .tfTiny{padding:0;min-width:38px}
+#tfEdit .tfTiny span{display:none}
+.tfHeader,.tfHeader>div,.tfPieceRow,.tfPills,.tfTools,.tfColors,#tfTabs{display:flex;gap:8px;align-items:center}
+.tfHeader{padding:12px 20px;grid-column:1/-1;background:linear-gradient(110deg,#3d263e,#281c35);box-shadow:0 3px 15px #0002;border-bottom:1px solid var(--tfline);z-index:2}
+.tfHeader>b{font:600 1.45rem/1.2 Georgia,serif;margin-left:6px}
+.tfHeader>div{margin-left:auto}
+.tfScene{position:relative;min-height:0;min-width:0;background:radial-gradient(ellipse at center,#985973 0%,#584167 45%,#281c35 85%);overflow:hidden}
+.tfScene:before{content:"";inset:0;position:absolute;background:radial-gradient(#ffe2ac 1px,transparent 1.4px) 0 0/73px 93px,radial-gradient(#ffc7cf 1px,transparent 1.5px) 36px 44px/121px 119px;opacity:.32}
+#tfWindow{position:absolute;inset:8px 0 37px;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;overscroll-behavior:contain;scrollbar-width:thin}
+#tfFrame{flex:none;position:relative;margin:0 20px;box-shadow:0 18px 60px #160e3099,0 0 0 3px #ffdb902e;border-radius:20px}
+#tfStage{width:444px;height:760px;position:absolute;top:0;left:0;transform-origin:top left;user-select:none;-webkit-user-select:none}
+#tfStage canvas{position:absolute;inset:0;border-radius:20px;pointer-events:none}
+#tfFront{width:420px;height:440px;position:absolute;left:12px;top:100px;pointer-events:none}
+#tfLot{position:absolute;inset:0}
+#tfStage.tfGrid #tfLot{background:linear-gradient(to right,#fff2 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#fff2 1px,transparent 1px) 0 0/20px 20px}
+#tfEdit .pqPiece{position:absolute;display:block;transform-origin:50% 100%;border:0;padding:0;min-height:0;line-height:0;background:none;box-shadow:none;overflow:visible;touch-action:none;cursor:grab}
+#tfEdit .tfSelected{outline:3px dashed #fff6bf;outline-offset:2px;filter:drop-shadow(0 0 5px #ffd379)}
+.tfTools{position:absolute;top:19px;left:19px}
+#tfEdit .tfTools button{background:#281c35e6;box-shadow:0 2px 5px #1b0f2b77}
+#tfEdit .tfTools .on{background:#75425b}
+#tfNotice{position:absolute;bottom:5px;left:4%;width:92%;font-size:.91rem;text-align:center;color:#ffe3a9;background:#21182af5;box-shadow:0 3px 20px #21182a33;border-radius:15px;padding:6px}
+#tfNotice:empty{display:none}
+#tfEdit aside{background:linear-gradient(140deg,#39233a,#251b31);border-left:1px solid var(--tfline);min-height:0;min-width:0;display:flex;flex-direction:column;position:relative;box-shadow:-10px 0 34px #23142e44}
+#tfTabs{gap:4px;padding:13px 12px 10px;border-bottom:1px solid var(--tfline)}
+#tfTabs button{padding:7px 1px;flex:1;flex-direction:column;font-size:.87rem;line-height:1.3;gap:5px;background:none;min-width:0;border:0}
+#tfTabs button.on{color:#392139;background:#ffd798}
+#tfTabs button.on .icon{color:inherit}
+#tfOptions{flex:1;overflow:auto;overscroll-behavior:contain;padding:17px clamp(16px,2vw,34px);scrollbar-width:thin;scrollbar-color:#d0958b66 transparent}
+#tfOptions h3{font:600 1.2rem Georgia,serif;color:#fff0d8;margin:20px 0 10px}
+#tfOptions h3:first-child{margin-top:0}
+.tfPills,.tfColors{flex-wrap:wrap;gap:7px;margin-block:8px}
+.tfPills button{flex:auto}
+.tfPalette,.tfGallery,.tfPlans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tfPalette button,.tfPlans button,.tfGallery button{flex-direction:column}
+#tfEdit .tfPalette button{padding:8px;font-size:.87rem;background:#412b43}
+.tfPalette i{width:100%;height:25px;border-radius:8px;overflow:hidden;display:flex;border:1px solid #fff4}
+.tfPalette i b{flex:1}
+.tfSwatch{display:flex;align-items:center;gap:7px;font-size:.9rem;flex:1 0 29%;cursor:pointer}
+.tfSwatch input{padding:0;background:transparent;border:0;border-radius:12px;overflow:hidden;width:37px;height:38px;cursor:pointer}
+.tfSwatch input::-webkit-color-swatch{border-radius:9px;border:2px solid #fff5}
+.tfSwatch input::-webkit-color-swatch-wrapper{padding:1px}
+.tfField{display:flex;flex-direction:column;gap:5px;margin:6px 0 16px;font-size:.94rem}
+.tfField input{padding:11px 14px;font-size:1rem;color:#fff0d7;border:1px solid #ffda8e66;border-radius:12px;background:#211a31;min-width:0}
+.tfHelp{font-size:.93rem;color:#efd5cd;line-height:1.45}
+.tfGallery,.tfPlans{margin:14px 0}
+#tfEdit .tfGallery button,#tfEdit .tfPlans button{padding:8px 4px;font-size:.87rem}
+.tfGallery i,.tfPlans i{height:76px;width:95%;display:block}
+.tfPlans i{height:110px}
+.tfGallery svg,.tfPlans svg{width:100%;height:100%;overflow:visible}
+.tfPieceRow{justify-content:space-between;margin:0 0 13px}
+.tfSlide{display:flex;gap:10px;align-items:center;font-size:.94rem;margin-top:10px}
+.tfSlide input{flex:1;min-width:50px;height:28px;accent-color:#ffd897}
+.tfSlide output{min-width:32px}
+.tfEnd{height:25px}
+#tfCheck{position:absolute;inset:0;background:#11091b96;display:grid;place-items:center;z-index:50;padding:16px}
+#tfCheck>div{max-width:430px;border:1px solid #ffec9c80;border-radius:26px;background:#342237;box-shadow:0 15px 60px #23122088;padding:22px}
+#tfCheck h2{font:600 1.55rem Georgia,serif;margin:0 0 10px}
+#tfCheck p{line-height:1.55}
+#qwRoot.tfStreet #pqBar .qwExit{white-space:nowrap}
+#qwRoot.tfStreet .pqPiece{pointer-events:auto}
+#qwRoot.tfStreet #qwPrompt{max-width:100%;min-width:0}
+#qwRoot.tfStreet .qwEnter{min-width:0}
+#qwRoot.tfStreet:not(.pqSeated) .qwBottom{flex-direction:column;display:flex}
+#qwRoot.tfStreet:not(.pqSeated) #pqBar:empty{display:none}
+#qwRoot.tfStreet .tfName{color:#ffe3a1}
+@media(max-width:760px) and (orientation:portrait){
+ #tfEdit{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45%) minmax(0,1fr)}
+ #tfEdit .tfHeader{gap:4px;padding:8px}
+ #tfEdit .tfHeader b,#tfEdit .tfHeader button:not(.tfTiny) .icon{display:none}
+ #tfEdit .tfHeader>div{gap:4px}
+ #tfEdit .tfHeader button{padding:7px 8px;font-size:.85rem}
+ #tfEdit .tfHeader .tfTiny{min-width:31px;padding:0}
+ #tfWindow{inset:2px 0}
+ .tfTools{left:7px;top:8px;flex-direction:column}
+ #tfEdit .tfTools button{padding:7px;flex-direction:column;min-width:51px;font-size:.82rem;gap:3px}
+ #tfTabs{padding:6px 5px}
+ #tfTabs button{font-size:.85rem;min-height:36px;padding:5px 1px}
+ #tfTabs .icon{display:none}
+ #tfOptions{padding:13px}
+ #tfNotice{font-size:.82rem;bottom:3px}
+ #qwRoot.tfStreet #pqBar{gap:4px}
+ #qwRoot.tfStreet #pqBar .qwExit{font-size:.81rem;padding-inline:7px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #tfEdit{grid-template-columns:1fr 340px}#tfEdit .tfHeader{padding:5px 10px}
+ #tfEdit .tfHeader b,#tfTabs .icon{display:none}#tfTabs{padding:7px}
+}
+.tfHarbor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tfBoat{position:absolute;width:83px;height:61px;pointer-events:none}
+.tfBoat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px #ffa0554d)}
+@media(prefers-reduced-motion:no-preference){
+ .motion .tfBoat{animation:tfFerry 42s linear var(--tfDelay) infinite alternate}
+ .motion .tfBoat svg{animation:tfBob 3.4s ease-in-out var(--tfDelay) infinite alternate}
+}
+@keyframes tfFerry{from{transform:translateX(-260px)}to{transform:translateX(340px)}}
+@keyframes tfBob{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+#qwRoot.tfStreet .tfCall{background:#195d56;color:#fff9cd;border-color:#ffe0a4;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 3px #ffdb7d44,0 3px 15px #4115425c}
+#qwRoot.tfStreet .tfCall:after{border-top-color:#195d56}
+#qwRoot.tfStreet .tfAside{background:#4a2d45;color:#ffe4ac;border-color:#f5c288}
+#qwRoot.tfStreet .tfAside:after{border-top-color:#4a2d45}
+#qwRoot.tfStreet .pqChatQuick{flex-wrap:wrap}
+#qwRoot.tfStreet #pqChat .pqChatQuick button{flex:auto;font-size:.85rem;padding:6px 7px}
+#qwRoot.tfStreet #pqChat .pqHead b{overflow-wrap:anywhere;font-size:1.14rem;line-height:1.2}
+#qwRoot.tfStreet #pqChat .pqHead button{flex-shrink:0}
+#qwRoot.tfStreet .qwExit{flex-shrink:0}
+@media(max-width:560px){
+ #qwRoot.tfStreet #qwPrompt{width:100%;padding-inline:7px;justify-content:center;gap:5px}
+ #qwRoot.tfStreet #qwPrompt .qwExit{gap:4px;padding-inline:9px}
+ #qwRoot.tfStreet #qwPrompt .qwExit svg{display:none}
+ #qwRoot.tfStreet #qwPrompt .qwEnter{max-width:66vw}
+ #qwRoot.tfStreet #pqBar .qwExit{padding-inline:6px}
+}

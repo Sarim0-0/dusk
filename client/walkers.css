@@ -1,0 +1,62 @@
+/* Local coordinates are relative to the walker's 120 × 160 viewport. */
+.dwSprite{display:block;overflow:visible;pointer-events:none}
+.dwSprite .dwBack,.dwSprite .dwHappy{display:none}
+.dwActor.back .dwFront,.dwActor.back .dwPouch,.dwActor:is(.waving,.dancing) .dwSmile{display:none}
+.dwActor.back .dwBack,.dwActor:is(.waving,.dancing) .dwHappy{display:inline}
+.dwActor .dwRig{transform-origin:60px 153px}
+.dwActor .dwBody{transform-origin:60px 124px}
+.dwActor .dwHead{transform-origin:62px 91px}
+.dwActor .dwEyes{transform-origin:65px 66px}
+.dwActor .dwArmL{transform-origin:41px 97px}
+.dwActor .dwArmR{transform-origin:80px 97px}
+.dwActor .dwLegL{transform-origin:49px 124px}
+.dwActor .dwLegR{transform-origin:72px 124px}
+.dwActor .dwKneeL{transform-origin:49px 134px}
+.dwActor .dwKneeR{transform-origin:72px 134px}
+.dwActor .dwPouch{transform-origin:47px 115px}
+.dwActor .dwTail{transform-origin:42px 96px}
+.dwActor.sitting .dwRig{transform:translateY(16px)}
+.dwActor.sitting .dwLegL{transform:rotate(55deg)}
+.dwActor.sitting .dwLegR{transform:rotate(-63deg)}
+.dwActor.sitting .dwArmR{transform:rotate(34deg)}
+.dwActor.sitting .dwArmL{transform:rotate(-30deg)}
+.dwActor.waving .dwArmR{transform:translate(4px,0) rotate(-99deg)}
+.dwActor.dancing .dwArmL{transform:rotate(46deg)}
+.dwActor.dancing .dwArmR{transform:rotate(-59deg)}
+.dwActor.dancing .dwHead{transform:rotate(-7deg)}
+.motion .dwActor .dwBody{animation:dwBreathe 3.1s ease-in-out infinite}
+.motion .dwActor .dwEyes{animation:dwBlink 4.15s infinite both;animation-delay:var(--dwDelay,-1s)}
+.motion .dwActor .dwTail{animation:dwFlutter 2.45s ease-in-out infinite alternate}
+.motion .dwActor.walking .dwBody{animation:dwStride .29s ease-in-out infinite}
+.motion .dwActor.walking .dwHead{animation:dwTilt .58s ease-in-out infinite}
+.motion .dwActor.walking .dwPouch{animation:dwSwing .58s ease-in-out infinite}
+.motion .dwActor.walking .dwTail{animation:dwFlutter .31s ease-in-out infinite alternate}
+.motion .dwActor.walking :is(.dwLegL,.dwLegR){animation:dwStep .58s ease-in-out infinite}
+.motion .dwActor.walking :is(.dwKneeL,.dwKneeR){animation:dwKnee .58s ease-in-out infinite}
+.motion .dwActor.walking :is(.dwArmL,.dwArmR){animation:dwArmSwing .58s ease-in-out infinite}
+.motion .dwActor.walking :is(.dwLegR,.dwKneeR,.dwArmR){animation-delay:-.29s}
+.motion .dwActor.waving .dwArmR{animation:dwHello .42s ease-in-out infinite}
+.motion .dwActor.waving .dwHead{animation:dwNod .72s ease-in-out infinite}
+.motion .dwActor.dancing .dwRig{animation:dwHop .77s ease-in-out infinite}
+.motion .dwActor.dancing .dwArmL{animation:dwLiftL .77s ease-in-out infinite}
+.motion .dwActor.dancing .dwArmR{animation:dwLiftR .77s ease-in-out infinite}
+.motion .dwActor.dancing .dwHead{animation:dwTilt .77s ease-in-out infinite}
+.motion .dwActor.dancing .dwLegL{animation:dwKickL .77s ease-in-out infinite}
+.motion .dwActor.dancing .dwLegR{animation:dwKickR .77s ease-in-out infinite}
+@keyframes dwBlink{0%,11%,15%,80%,84%,100%{transform:scaleY(1)}13%,82%{transform:scaleY(.07)}}
+@keyframes dwBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes dwFlutter{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+@keyframes dwStride{0%,100%{transform:translateY(1.4px)}50%{transform:translateY(-2.6px)}}
+@keyframes dwTilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes dwNod{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-1deg)}}
+@keyframes dwSwing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes dwStep{0%,100%{transform:rotate(-29deg)}50%{transform:rotate(24deg)}75%{transform:translateY(-2px) rotate(-10deg)}}
+@keyframes dwKnee{0%,100%{transform:rotate(1deg)}45%{transform:rotate(7deg)}66%{transform:translateY(-1px) rotate(41deg)}}
+@keyframes dwArmSwing{0%,100%{transform:rotate(21deg)}50%{transform:rotate(-23deg)}}
+@keyframes dwHello{0%,100%{transform:translate(6px,1px) rotate(-91deg)}50%{transform:translate(8px,1px) rotate(-117deg)}}
+@keyframes dwHop{0%,100%{transform:rotate(-4deg)}25%{transform:translateY(-8px) rotate(1deg)}50%{transform:rotate(4deg)}75%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes dwLiftL{0%,100%{transform:rotate(26deg)}50%{transform:rotate(86deg)}}
+@keyframes dwLiftR{0%,100%{transform:rotate(-86deg)}50%{transform:rotate(-26deg)}}
+@keyframes dwKickL{0%,50%,100%{transform:rotate(0deg)}25%{transform:rotate(38deg)}}
+@keyframes dwKickR{0%,50%,100%{transform:rotate(0deg)}75%{transform:rotate(-38deg)}}
+@media(prefers-reduced-motion:reduce){.motion .dwActor .dwSprite g{animation:none!important}}
