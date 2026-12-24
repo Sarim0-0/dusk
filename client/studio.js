@@ -186,7 +186,7 @@ function collection(items){
   items.innerHTML=closet.length?mode+'<div class="dsTiles dsSaves">'+closet.slice(savedPage*16,savedPage*16+16).map(({name,look},j)=>{
    const i=j+savedPage*16;
    return '<article>'+tile('load',i,name,portrait(clean(look)),JSON.stringify(clean(look))===JSON.stringify(o))+'<div>'+action('rename','Rename','Pencil',i)+action('replace','Update with current look','Save',i)+action('delete','Remove','Trash2',i)+'</div></article>'
-  }).join('')+'</div>':'<div class="dsFiles"><h3>Your closet is ready</h3><p>Save a complete look, then wear it again or borrow just its outfit. Your collection stays in this browser.</p>'+btn('save','Save first look','Bookmark')+'</div>'
+  }).join('')+'</div>':'<div class="dsFiles"><h3>Your closet is ready</h3><p>Save a complete look, then wear it again or borrow just its outfit. Your collection stays private.</p>'+btn('save','Save first look','Bookmark')+'</div>'
   if(ctx.openPieces)items.insertAdjacentHTML('afterbegin','<div class="dsMode">'+btn('pieces','Clothing shop & purchases','Layers')+'</div>')
  }
 }

@@ -6,11 +6,18 @@ Lantern Quay is home to player shops and ten fictional neighbors. Start your own
 
 ## Play as a guest or keep your progress
 
-Open the game to play immediately. **Go live → Join live** lets guests meet other travelers. You can create shops, trade, purchase garments and send postcards without registering. Choose **Save progress** to give your current traveler a username, email and password. Registration keeps the same player, published shop, stamps, purchases, mailbox and private browser save. Write down your password somewhere safe. Email verification and password reset by email are not configured.
+Open the game to play immediately. **Go live → Join live** lets guests meet other travelers. Choose **Save progress** to give this traveler a username, email and password. Register before clearing cookies or moving to a new device. Registration keeps the same player, published shop, stamps, purchases, mailbox and private save.
 
-**Sign in** switches to an existing account instead. Dusk holds this browser's guest separately and restores it when you sign out. Players can edit a public username and bio from their profile. Other players never receive your account email.
+**Sign in** switches to an existing account. Dusk keeps this browser’s guest separate and restores it on sign-out. Your username and bio are public. Your email stays private.
 
-**Before clearing cookies, leaving private browsing or changing devices**, register the guest you want to keep. Your online market progress travels with your account. Personal rooms, journal entries, local characters and design drafts stay in the browser that created them. Use the game's backup tools to move local data. A new host has separate browser storage and a separate market database. Registration on this host cannot import another host's balances or purchases.
+### Cloud saves
+
+- **First sync** — Open Dusk on the browser that holds your existing game and sign in. Wait for **Synced** under **Account → Cloud saves** before moving devices. Sign in on the other device with the same email. Existing accounts upload their first private save from the original browser. A different host has separate storage and a separate database.
+- **Included** — Rooms, furniture, companions, night progress, avatars, named looks, outfits, clothing purchases, clothing designs, local characters, regulars, private shop drafts, interior plans and storefront slots follow the account. Publishing remains a separate action.
+- **Journal** — By default, writing, letters, dates, private room notes and journal prompts stay on the device. **Include my journal** opts the account into syncing them too. Disabling it removes writing from the next cloud snapshot. Existing copies on devices remain. Anyone signed in can access synced content. The server operator controls the cloud encryption key.
+- **Switch devices** — Changes save locally first, then upload automatically. Use **Sync now** before closing a session. If connectivity drops during play, uploads retry when you reconnect. A fresh game launch loads the current cloud copy. To protect an active game, a newer cloud version offers a choice. **Review saves** lets you download readable private files and choose which copy to keep. Selecting one replaces the other version. Keep downloads private. Large snapshots over 8 MiB stay local until reduced.
+- **Recovery** — With a password account, go to **Account → Recovery codes**, re-enter your password and save the six one-time codes somewhere private. They are shown once. They expire in one year. Generating another set replaces them. Use **Sign in → Forgot password? → Use a recovery code** with your email address. Resetting your password signs out all devices and retires all old codes. Sign back in and generate a fresh set.
+- **Email** — Until a sender is configured, keep your codes. When email is enabled, use the signup link or **Resend link** to verify your address within 24 hours. Verified players can request a 30-minute reset link through **Forgot password?**. Generating another link invalidates the previous one of that type.
 
 ## Run locally
 
@@ -36,7 +43,7 @@ Open **Menu → Clothing shop** or **Run shop → Clothing shop** on Lantern Qua
 6. **Visit shops → Clothing** finds player boutiques. Pick a mannequin to see the fit on your own character. **Buy & wear** transfers the listed stamps to the designer and adds a copy to **Purchases**. You can buy each edition once. You keep it if the seller changes their displays or closes. You can also open the collection in **Style → Closet → Saved**. Change tops to take a designer piece off.
 7. While live, tap a traveler in a custom garment and select **Find this design**. Choose a matching public display to go straight to its fitting room. This searches current public designs and does not disclose a traveler's receipts. **Sales** shows player sales and local payments separately.
 
-Design drafts and local visitors are saved in this browser. Use **Settings → Privacy & backup → Save market only** to back up your clothing designs with your other shops. **Restore market** replaces the local designs when the backup contains a boutique. Player purchases and stamps stay with your signed-in account. In **Shop details**, **Load published collection** brings your published pieces to another browser.
+Design drafts and local visitors sync when signed in. Use **Settings → Privacy & backup → Save market only** to back up your clothing designs with your other shops. **Restore market** replaces the local designs when the backup contains a boutique. Player purchases and stamps stay with your signed-in account. In **Shop details**, **Load published collection** brings your published pieces to another browser.
 
 ## Style studio
 
@@ -47,9 +54,9 @@ Open **Style** at the bottom of the market, tap your own traveler or visit the t
 * **Hair** includes 24 styles with separate bangs, highlights and pins. Try removing a hat for a clearer view. Use a swatch, color picker or six-digit hex color. A beanie can cover part of the hairstyle.
 * **Clothes** separates tops, outer layers, bottoms, socks, shoes and prints. Try shorts or a skirt with low shoes to see sock designs. **Extras** includes hats, glasses, earrings, neckwear, bags, gloves, belts and brooches.
 * In any section use the wand to randomize that group. Lock a group to keep it during **Shuffle**. The preview lets you change the light, turn around, zoom or test a pose.
-* **Closet** has 16 outfits and 12 palettes. **Save look** stores your complete design by name. Under **Saved**, choose **Outfit only** to keep your current face, build and hairstyle. You can rename, update or remove a saved look. Your closet stays in this browser. In **Import & export**, move one appearance or the entire named collection between devices using Dusk JSON files. Importing a collection merges new designs. You can also download a transparent PNG portrait.
+* **Closet** has 16 outfits and 12 palettes. **Save look** stores your complete design by name. Under **Saved**, choose **Outfit only** to keep your current face, build and hairstyle. You can rename, update or remove a saved look. Your closet syncs with your account. In **Import & export**, move one appearance or the entire named collection between devices using Dusk JSON files. Importing a collection merges new designs. You can also download a transparent PNG portrait.
 * When live, tap a traveler and choose **Try their outfit** to preview their clothing on your own character. Only the current appearance is shared during live play. Other players cannot see the names of your saved looks.
-* In **Regulars**, select a portrait and choose **Style** to dress that neighbor. You can also tap Nia, Pipkin, Rin or Beau on the street to change their clothes. These local makeovers stay on your device. Restore the original design and choose **Apply** to undo a makeover.
+* In **Regulars**, select a portrait and choose **Style** to dress that neighbor. You can also tap Nia, Pipkin, Rin or Beau on the street to change their clothes. These makeovers are private to your save. Restore the original design and choose **Apply** to undo a makeover.
 
 ## Serve your neighbors
 
@@ -72,7 +79,7 @@ Open **Style** at the bottom of the market, tap your own traveler or visit the t
 Select **Run shop → Design storefront** from the market. **Front** changes the roof, door, lighting, paving and awnings. Choose a palette or mix individual colors. **Sign** sets the street name, a second line, emblem, paint and lettering. A blank first line uses your published shop name. Changing the sign leaves your name in the shop directory intact. **Windows** changes the shape, glass tint, frames and display, including a sleeping cat.
 
 * Under **Patio**, tap a piece to add it and drag on the street to place it. Select a piece on the street or in the list to recolor, move, resize, tilt, mirror, duplicate, lock or delete it. Adjust its layer to tuck a parasol behind the chairs. Use Snap for a grid or the arrow keys for small adjustments. Tables and seats stay on the pavement. Each shop has space for 28 outdoor pieces, separate from its interior.
-* **Plans** includes six starting designs, three save slots per shop type in this browser, a clear patio option, and your last private draft. Presets keep your sign text. Undo and redo keep up to 60 changes during an editing session. **Try it** saves a draft and puts you in a solo street preview. **End preview** restores the normal street.
+* **Plans** includes six starting designs, three private save slots per shop type, a clear patio option, and your last private draft. Presets keep your sign text. Undo and redo keep up to 60 changes during an editing session. **Try it** saves a draft and puts you in a solo street preview. **End preview** restores the normal street.
 * Publish the shop first to share a design. Then choose **Publish → Publish storefront** in the studio. People already on your block will see your new storefront. Those seated at your outdoor tables stand up when you publish. Indoor furniture stays in place. **Run shop → My patio** returns you to your shop's street.
 
 ## Meeting on the street
@@ -86,8 +93,8 @@ Tap a chair or choose **Patio** near a storefront to see the seats. A chair link
 Choose **Run shop → Decorate interior**, or **Decorate** inside your own shop. In **Pieces**, search for a furnishing or open a category. Add a piece and drag it on the floor plan. Use the controls to change its size, angle, depth and colors, mirror it, lock it or make copies. Arrow keys move the selected piece. Shift moves it farther. The grid snaps movement to 20-unit intervals. Zoom in for small objects. Select an obscured piece under Plans. A shop holds up to 72 pieces.
 
 * **Menu** turns a saved or preset recipe into a display sample. Customize its ingredients and color. Guests can tap it while the owner is serving to open that order. Recipe notes stay private.
-* **Room** offers independent colors, floor textures, lighting, a movable service counter, shelves, windows and weather. **Plans** has six starting layouts, undo and three local slots for each shop type.
-* **Save draft** keeps a layout in this browser. Open a shop before publishing. If needed, choose **Plans → Last draft**. Confirm **Publish → Publish room** to replace the live interior. Guests stand up when the layout changes. The editor in private practice keeps changes local.
+* **Room** offers independent colors, floor textures, lighting, a movable service counter, shelves, windows and weather. **Plans** has six starting layouts, undo and three private slots for each shop type.
+* **Save draft** keeps a layout private. Open a shop before publishing. If needed, choose **Plans → Last draft**. Confirm **Publish → Publish room** to replace the live interior. Guests stand up when the layout changes. The editor in private practice keeps changes private.
 
 ## Tables and refreshments
 
@@ -139,11 +146,11 @@ Live play shares your traveler number, outfit, companion appearance, in-game pos
 
 Dusk uses an HttpOnly session cookie, secure on HTTPS. The database stores session token digests. A guest cookie lasts up to a year and an account session lasts 30 days, with renewal during active use. Logging in, signing up or signing out rotates the cookie. Email addresses, salted password hashes and linked provider identifiers are private account data. Traveler numbers, usernames and bios are public in the market. Server records include stall ownership, the latest published shop, visits, favorites, trades, stamps, reports, block lists and mail. Shop owners see the visitor count, and postcards reveal the sender's traveler number and their storefront if open. The operator can read the database. Avoid personal details. Reports record evidence and block the other player immediately. The operator must review reports in the reports table and may set players.suspended to 1 for abusive accounts. There is no staffed moderation service.
 
-The client keeps rooms, journal entries, companion settings and local drafts in browser storage, separate for each browser profile and origin. Anyone with access to that profile may see local data. Use Settings → Privacy & backup → Save market only in the original client and Restore market in the online client to move your designs without the journal. Confirming a restore replaces the local market. Published designs, account balances and mail stay on the server.
+Browser saves use a different namespace for every profile and origin. Signed-in players also have encrypted, revisioned cloud snapshots. Device encryption keys stay in the local browser. A cloud save is encrypted with a separate server key. Anyone with access to that profile may see local data. Use Settings → Privacy & backup → Save market only in the original client and Restore market in the online client to move your designs without the journal. Confirming a restore replaces the local market. Published designs, account balances and mail stay on the server.
 
 ## Source and local testing
 
-Use Node.js 24 or later. Run `npm ci`, then `npm test` to build the Worker and run the test suites. The tests use disposable SQLite databases, local HTTP requests, browser storage doubles and simulated Google and Apple token responses. They need no live accounts or provider secrets.
+Use Node.js 24 or later. Run `npm ci`, then `npm test` to build the Worker and run the test suites. The tests use disposable SQLite databases, local HTTP requests, browser storage doubles and simulated email delivery, cross-device saves and simulated Google and Apple token responses. They need no live accounts or provider secrets.
 
 Run `npm start` after building. The loopback preview uses SQLite in `.local` and the same application, login and session code as the Worker. For disposable sessions run `node preview.mjs --memory`. Keep this server local. To build a separate, device-only HTML file, use `node scripts/build.mjs Dusk.html`. Standalone HTML has no multiplayer service.
 
@@ -155,9 +162,14 @@ This is a Cloudflare Worker with a D1 database. The browser calls the same origi
 2. Sign in using `npx wrangler login` and create a D1 database with `npx wrangler d1 create dusk-lantern-quay`.
 3. Copy `wrangler.jsonc` to `wrangler.local.jsonc`. Add `"database_id": "YOUR_DATABASE_ID"` to the object under `d1_databases`. Keep the binding `DB`. Change the Worker and database names if necessary. Keep local settings out of the repository.
 4. Apply the ordered schema migrations with `npx wrangler d1 migrations apply DB --remote --config wrangler.local.jsonc`.
-5. Run `npm run deploy`. Future updates use the same database, migrations and deployment commands. A Git push alone does not deploy.
+5. Configure `SAVE_KEY` as a Worker secret before allowing cloud saves. Use 32 cryptographically random bytes encoded as base64, generated once for this deployment. Keep a secure backup outside the repository. Losing or overwriting this key makes earlier cloud saves unreadable. For an existing Worker use `npx wrangler secret put SAVE_KEY --config wrangler.local.jsonc`. For a first deployment, deploy once to create the Worker and then add the secret before opening it to players. Local preview creates its own key in `.local/preview.key`.
+6. Run `npm run deploy`. Future updates use the same database, migrations and deployment commands. A Git push alone does not deploy.
 
 ### Optional Google and Apple sign-in
+
+### Optional email delivery
+
+Set `PUBLIC_ORIGIN` to the canonical HTTPS origin without a trailing slash under `vars` in your local Wrangler configuration. Configure `MAIL_FROM` with your verified sender address and add exactly one provider secret, `BREVO_API_KEY` ([Brevo transactional email](https://developers.brevo.com/docs/send-a-transactional-email)) or `RESEND_API_KEY` ([Resend](https://resend.com/docs/api-reference/emails/send-email)). Use Worker secrets for credentials. Disable tracking and link rewriting on authentication email. Verify end-to-end delivery with an address you control. Single-use links use fragments and explicit confirmation. Token digests and expiry timestamps are stored in D1. Recovery codes work independently of email.
 
 Guest access, email/password accounts and public profiles work with no provider keys. Each social sign-in option appears when its set of secrets is configured. Use `npx wrangler secret put KEY --config wrangler.local.jsonc` for each value, replacing KEY with the variable name and entering the value only at the secure prompt. Keep identity provider keys and browser session tokens out of source control. For a single production hostname set `PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash.
 

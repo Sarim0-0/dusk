@@ -72,7 +72,7 @@ function shop(){
  <div class="stFlex">${B('closeShop','Close shop','Moon','','mSoft')}${B('blocks','Blocked players','ShieldCheck','','mSoft')}</div>`:
  `<p>Pick a shop in Counter and use Design shop to make it yours. When you’re ready, choose a host and preview what strangers will see.</p>
  <div class="stFlex">${btn('tab','Choose shop','Coffee','counter','outline')}${btn('style','Design shop','Palette','','outline')}</div>
- ${muted('Your journal and room stay on this device. You can close your shop at any time.')}
+ ${muted('Your journal and personal room stay private. You can close your shop at any time.')}
  ${B('publishForm','Preview & open','House','','primary')}`}
  </aside></div>`;
 }

@@ -1,4 +1,4 @@
-// The boutique keeps design drafts on this device. Opening a shop sends only
+// The boutique keeps design drafts private. Opening a shop sends only
 // its three displays. Completed purchases have their own permanent receipt.
 window.DuskFashion=function(ctx){
 'use strict';
@@ -63,7 +63,7 @@ function manage(){
   row(primary('new','Design clothes','','Plus')+btn('collection','My pieces','','','Layers')+btn('sales','Sales','','','BookOpen'))+
   '<div class="ftRule"></div>'+row(primary('local','Visit privately','','House')+(live?btn('confirmOpen',active?'Update public shop':'Publish boutique','','ftRose','Waypoints'):'')+
   (active?btn('goLiveShop','Enter public shop','','','HouseHeart'):'') )+
-  tip(!live?'Visit privately to sell to local customers for stars. Use the online edition to sell to players.':active?'Your public shop keeps the last collection you published. Private changes stay on this device.':'Private visits let local customers shop with stars. Publish your collection to sell for stamps, even while you’re away.')+
+  tip(!live?'Visit privately to sell to local customers for stars. Use the online edition to sell to players.':active?'Your public shop keeps the last collection you published. Unpublished changes stay private.':'Private visits let local customers shop with stars. Publish your collection to sell for stamps, even while you’re away.')+
   row((local()?btn('leavePrivate','Leave private boutique'):'')+(active?btn('confirmRestore','Switch back / close'):'')+(active?btn('share','Copy shop link','','','Copy'):'')+btn('orders','Purchases','','','Bookmark')))
 }
 async function open(){

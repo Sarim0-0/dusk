@@ -6,7 +6,7 @@ const pet=()=>api.data.pet;
 const $=s=>document.querySelector(s),clamp=(x,min,max)=>Math.max(min,Math.min(x,max)),rand=a=>a[Math.floor(Math.random()*a.length)];
 const active=()=>api.active&&!editMode();
 const moving=()=>api.data.prefs.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const live=()=>pet().early||api.data.nights.length>=5;
+const live=()=>pet().early||api.data.nights.length+(api.data.nightOffset||0)>=5;
 const residents=()=>getRoom().items.filter(o=>o.k==='companion'&&!o.hidden);
 const home=()=>residents()[0];
 const perches={
@@ -402,7 +402,7 @@ function dock(){
 }
 function menu(){
  const list=(arr,cmd,heading)=>arr.length?`<h3>${heading}</h3><div class="petTargets">${arr.map(o=>`<button data-play="${cmd}" data-for="${o.id}">${api.thumb(o.k,o)}<span>${esc(label(o))}</span></button>`).join('')}</div>`:'';
- const p=pet(),n=api.data.nights.length;
+ const p=pet(),n=api.data.nights.length+(api.data.nightOffset||0);
  show('visit',p.name,`<div class="friendInfo">${critter(s.pose)}<div><b>${esc(s.status)}</b>
  <p class="sub">${n<5?`Visiting early · ${n} of 5 nights until hatching`:n+' nights together'}</p></div></div>
  <div class="petCommands">${['love','play','treat','nap','trick','walk','follow','stay','home'].map(k=>button(k)).join('')}</div>

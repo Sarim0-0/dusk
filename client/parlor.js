@@ -87,7 +87,7 @@ function read(kind,slot='draft'){
  try{const d=JSON.parse(localStorage.getItem(key(kind,slot)));return safe(d)?d:null}catch{return null}
 }
 function storePlan(slot='draft'){
- try{localStorage.setItem(key(shop.kind,slot),JSON.stringify(plan));return true}
+ try{localStorage.setItem(key(shop.kind,slot),JSON.stringify(plan));window.duskCloud?.planChanged();return true}
  catch{flash('Browser storage is full. Save a file copy.');return false}
 }
 const current=()=>plan.items.find(i=>i.id===selected);
@@ -203,9 +203,9 @@ function paint(){
 function plans(){
  return `<h3>Room layouts</h3><div class="pqLayouts">${layouts.map((n,i)=>btn('preset',n,'',i)).join('')}</div>
  <p>Start with a layout and make it yours. Undo restores your last arrangement.</p>
- <h3>Saved on this device</h3>${[1,2,3].map(i=>`<div class="pqRow"><b>Plan ${i}</b>${btn('save',read(shop.kind,i)?'Replace':'Save','',i)}${read(shop.kind,i)?btn('load','Load','',i):''}</div>`).join('')}
+ <h3>Private plans</h3>${[1,2,3].map(i=>`<div class="pqRow"><b>Plan ${i}</b>${btn('save',read(shop.kind,i)?'Replace':'Save','',i)}${read(shop.kind,i)?btn('load','Load','',i):''}</div>`).join('')}
  <div class="pqRow">${read(shop.kind)?btn('load','Last draft','','draft'):''}${btn('revert',context.publish?'Published':'Original')}</div>
- <p>Save draft keeps the design on this device. ${context.publish?'Publish updates the room for every visitor.':'Open a public shop to share a layout.'}</p>
+ <p>Save draft keeps the design private. ${context.publish?'Publish updates the room for every visitor.':'Open a public shop to share a layout.'}</p>
  <h3>Find a piece</h3><div class="pqLayers">${plan.items.map(i=>btn('select',pieces[i.k].name+' · '+i.id,i.lock?'Lock':'',i.id)).join('')}</div>`
 }
 function add(k,clone,sample){
@@ -240,10 +240,10 @@ function click(e){
  if(k==='sample')return add('special',null,samples()[+v]);
  if(k==='select'){select(+v);$('#pqPanel').scrollTop=0;return}
  if(k==='copy'&&f)return add(f.k,f);
- if(k==='save'){if(read(shop.kind,v))ask('Replace this saved plan?','Replace','write',v);else if(storePlan(v)){panel();flash('Saved on this device.')}return}
+ if(k==='save'){if(read(shop.kind,v))ask('Replace this saved plan?','Replace','write',v);else if(storePlan(v)){panel();flash('Private plan saved.')}return}
  if(k==='write'){if(storePlan(v))flash('Plan saved.');return}
  if(k==='draft'||k==='try'){
-   if(storePlan()){dirty=false;const apply=context.local;finish();flash('Interior saved on this device.');apply(copy(plan),k==='try')}return
+   if(storePlan()){dirty=false;const apply=context.local;finish();flash('Private interior saved.');apply(copy(plan),k==='try')}return
  }
  if(k==='publish'){ask('Publish this design for all visitors? Seated guests will stand up as the room changes.','Publish room','commit');return}
  if(k==='commit'){publish();return}

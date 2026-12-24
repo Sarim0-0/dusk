@@ -81,7 +81,7 @@ function read(n='draft'){
  try{const d=JSON.parse(localStorage.getItem(key(n)));return valid(d)?d:null}catch{return null}
 }
 function save(n='draft'){
- try{localStorage.setItem(key(n),JSON.stringify(plan));note(n==='draft'?'Draft saved in this browser.':'Saved design '+n+'.');return true}
+ try{localStorage.setItem(key(n),JSON.stringify(plan));window.duskCloud?.planChanged();note(n==='draft'?'Private draft saved.':'Saved design '+n+'.');return true}
  catch{note('This browser could not save a design.');return false}
 }
 function note(t){if(editor)$('#tfNotice').textContent=t}
@@ -158,7 +158,7 @@ function panel(keep=false){
  if(tab==='Sign')html=field('title','Street sign',22,shop.name)+field('caption','Second line',36,'Come in for a warm cup')+'<p class="tfHelp">Leave the first line blank to use your shop name. The sign only changes the street view.</p>'+h('Sign shape')+picks('sign',['Arch','Board','Oval','Marquee'],signs)+choices('font')+h('Emblem')+picks('emblem',['Moon','Star','Leaf','Heart'],seals)+h('Sign paint')+hues('ink','wood','trim');
  if(tab==='Windows')html=choices('pane','glass','display')+h('Frames and fabric')+hues('sash','trim','awning','wall')+choices('shade')+'<div class="tfPills">'+check('stripe','Stripes')+check('lights','Lights')+check('plant','Plants')+'</div>'+choices('garland');
  if(tab==='Patio')html=f?effects(f):gallery();
- if(tab==='Plans')html=h('Start with a design')+'<div class="tfPlans">'+plans.map((name,n)=>`<button data-tf="preset" data-v="${n}"><i>${window.DuskFront({...shop,...preset(shop,n),name:shop.name},n)}</i>${name}</button>`).join('')+'</div><div class="tfPills">'+button('empty','Clear patio')+button('revert',state.publish?'Published design':'Original design')+(read()?button('load','Last draft','draft'):'')+'</div>'+h('Saved in this browser')+[1,2,3].map(n=>'<div class="tfPieceRow"><b>Design '+n+'</b>'+button('save','Save',n)+(read(n)?button('load','Load',n):'')+'</div>').join('');
+ if(tab==='Plans')html=h('Start with a design')+'<div class="tfPlans">'+plans.map((name,n)=>`<button data-tf="preset" data-v="${n}"><i>${window.DuskFront({...shop,...preset(shop,n),name:shop.name},n)}</i>${name}</button>`).join('')+'</div><div class="tfPills">'+button('empty','Clear patio')+button('revert',state.publish?'Published design':'Original design')+(read()?button('load','Last draft','draft'):'')+'</div>'+h('Private designs')+[1,2,3].map(n=>'<div class="tfPieceRow"><b>Design '+n+'</b>'+button('save','Save',n)+(read(n)?button('load','Load',n):'')+'</div>').join('');
  body.innerHTML=html+'<div class="tfEnd"></div>';body.scrollTop=top;
 }
 function loadPlan(d){
@@ -173,7 +173,7 @@ function finish(){
 function confirm(mode){
  const z=$('#tfCheck');z.hidden=false;
  const publish=mode==='publish',leave=mode==='exit';
- z.innerHTML='<div><h2>'+(publish?'Publish your storefront?':leave?'Leave the studio?':'Try your patio?')+'</h2><p>'+(publish?'Your sign and patio will be public. People at this shop’s outdoor tables will stand up. Inside stays as it is.':leave?'Save a private draft in this browser or discard the changes since your last save.':'This saves a private draft and takes you to a solo preview on the street. You can rejoin live play whenever you like.')+'</p><div class="tfPills">'+button('cancel','Cancel')+(leave?button('discard','Discard'):'')+button(publish?'commit':leave?'saveExit':'preview',publish?'Publish storefront':leave?'Save draft':'Try outside','','tfPrimary')+'</div></div>';
+ z.innerHTML='<div><h2>'+(publish?'Publish your storefront?':leave?'Leave the studio?':'Try your patio?')+'</h2><p>'+(publish?'Your sign and patio will be public. People at this shop’s outdoor tables will stand up. Inside stays as it is.':leave?'Save a private draft or discard the changes since your last save.':'This saves a private draft and takes you to a solo preview on the street. You can rejoin live play whenever you like.')+'</p><div class="tfPills">'+button('cancel','Cancel')+(leave?button('discard','Discard'):'')+button(publish?'commit':leave?'saveExit':'preview',publish?'Publish storefront':leave?'Save draft':'Try outside','','tfPrimary')+'</div></div>';
  z.querySelector('button').focus()
 }
 function exit(){

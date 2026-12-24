@@ -1,6 +1,7 @@
 // Loopback server for the same application and session code used in production.
 import { createServer } from 'node:http';
-import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { existsSync, writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import worker from './dist/server/index.js';
@@ -12,6 +13,9 @@ const port = Number(values.port);
 if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('Invalid port');
 const dir = new URL('./.local/', import.meta.url);
 if (!values.memory) mkdirSync(dir, { recursive: true });
+const keyPath = new URL('preview.key', dir);
+if (!values.memory && !existsSync(keyPath)) writeFileSync(keyPath,randomBytes(32),{flag:'wx', mode:0o600});
+const SAVE_KEY = (values.memory ? randomBytes(32) : readFileSync(keyPath)).toString('base64');
 const db = new DatabaseSync(values.memory ? ':memory:' : new URL('Dusk.sqlite', dir));
 db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000');
 
@@ -80,13 +84,13 @@ const server = createServer(async (req, res) => {
     let bytes = 0;
     for await (const chunk of req) {
       bytes += chunk.length;
-      if (bytes > 131072) return res.writeHead(413).end();
+      if (bytes > (req.url==='/auth/save'?8*1024*1024+4096:131072)) return res.writeHead(413).end();
       chunks.push(chunk);
     }
     const request = new Request(origin + req.url, {
       method: req.method, headers, body: bytes ? Buffer.concat(chunks) : undefined
     });
-    const result = await worker.fetch(request, { ...process.env, DB }, {});
+    const result = await worker.fetch(request, { ...process.env, DB, SAVE_KEY }, {});
     res.writeHead(result.status, Object.fromEntries(result.headers));
     res.end(Buffer.from(await result.arrayBuffer()));
   } catch (e) {

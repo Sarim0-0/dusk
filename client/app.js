@@ -37,7 +37,8 @@ let data=defaults(),pref=data.prefs,pet=data.pet;
 let page='tonight',expanded=false,editing=null,filter='all',query='',visible=8,activeId=null;
 let draftTimer,flashTimer,modal='',working=false,dirty=false,saveCounter=0,due=null;
 const current=()=>editing||data.draft;
-const nights=()=>data.nights.length;
+const nights=()=>data.nights.length+(data.nightOffset||0);
+const journalPrivacy=()=>window.duskCloud?.journal?'Private journal · sync on':'Private on this device';
 const hatch=()=>nights()>=5;
 const bodyText=e=>e.mode==='guided'?[e.first,e.second].filter(Boolean).join('  ·  '):e.text;
 const pendingLetter=()=>data.letters.filter(x=>x.date<=day()).sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -45,7 +46,7 @@ const valid=e=>bodyText(e).trim().length>0||e.mood>=0;
 const petPic=(p=pet,n=nights())=>n<5?window.duskPet(p.animal,p.coat,p.accessory,n):window.duskCritter(p,'sleep');
 const quoteName=e=>e.moodName||pref.moods[e.mood];
 const account=window.duskAccount=window.DuskAccount({
-  icon,esc,show,close,flash,look:()=>window.DuskStyle.clean(data.walkLook||{skin:'#f3b98c',hair:'#5e3338',accent:'#f5b545',coat:'#2d9092',cut:1,hat:1}),
+  icon,esc,show,close,flash,game:()=>data,look:()=>window.DuskStyle.clean(data.walkLook||{skin:'#f3b98c',hair:'#5e3338',accent:'#f5b545',coat:'#2d9092',cut:1,hat:1}),
   backup(){
     const copy=editing?{...data,entries:data.entries.map(e=>e.id===editing.id?editing:e)}:data;
     download(new Blob([JSON.stringify(copy,null,2)],{type:'application/json'}),'Dusk-recovery-'+day()+'.json')
@@ -80,7 +81,7 @@ async function persist(value=data){
     await duskVault.save(value);
     if(serial===saveCounter){
       dirty=false;
-      if($('#localState'))$('#localState').textContent=editing?'Editing a private entry':valid(value.draft)?'Draft saved':'Private on this device';
+      if($('#localState'))$('#localState').textContent=editing?'Editing a private entry':valid(value.draft)?'Draft saved':journalPrivacy();
     }
     return true;
   }catch(err){dirty=true;report(err);return false}
@@ -144,7 +145,7 @@ function quickPage(){
     <div class="toolbar"><h2>Tonight</h2><button data-do="tonight" class="rGentle" aria-label="Open full journal editor">${icon('Maximize2',16)}Full page</button></div>
     <div class="writing"><textarea aria-label="Tonight’s journal entry" data-field="${key}" maxlength="${guided?30000:60000}" rows="3" placeholder="${esc(prompt)}">${esc(e[key])}</textarea></div>
     <div class="paperfoot">${moods(e)}<button class="primary" data-do="save">Save entry</button></div>
-    <div class="local">${icon('LockKeyhole',14)}<span id="localState">${valid(e)?'Draft saved':'Private on this device'}</span></div>
+    <div class="local">${icon('LockKeyhole',14)}<span id="localState">${valid(e)?'Draft saved':journalPrivacy()}</span></div>
   </article>`
 }
 function meter(){
@@ -202,7 +203,7 @@ function tonight(){
       </div>
     </article>
     <div class="under">${editing?`<button class="pill glass" data-do="cancelEdit">Cancel edits</button>`:pref.showEgg?sidekick():''}${audioButton()}</div>
-    <div class="local">${icon('LockKeyhole',14)}<span id="localState">${editing?'Editing a private entry':valid(e)?'Draft saved':'Private on this device'}</span></div>
+    <div class="local">${icon('LockKeyhole',14)}<span id="localState">${editing?'Editing a private entry':valid(e)?'Draft saved':journalPrivacy()}</span></div>
     </section>`;
   if(guided&&!e.pair)e.pair=[...hints];
 }
@@ -414,8 +415,8 @@ function settings(){
   <div class="actions"><button class="primary" data-do="close">Done</button></div>`)
 }
 function storage(){
-  show('storage','Privacy & backup',`<p>Your writing and settings stay in this browser. Dusk stores them encrypted, with the key in the same browser profile. Anyone who can open Dusk here can read them.</p>
-    <p>Clearing site data removes this journal. Different devices and browser profiles have separate journals.</p>
+  show('storage','Privacy & backup',`<p>Anyone who can open Dusk in this browser profile can read your local data. Clearing site data removes it.</p>
+    <p>${!account.session||account.session.guest?'Your local game and journal are stored in this browser.':'Games sync to your account. '+(window.duskCloud.journal?'Your journal and private room notes sync too.':'Writing and private room notes stay here.')+' Change this in Account → Cloud saves. The server operator holds the cloud encryption key.'}</p>
     <h3>Take a copy</h3><p>A full backup includes the market, room, companion, journal and drafts. Save the readable JSON file somewhere private.</p>
     <div class="actions"><button class="outline" data-do="import">${icon('Upload',16)}Import entries</button><button class="primary" data-do="export">${icon('Download',16)}Back up</button></div>
     <input hidden type="file" id="readfile" accept="application/json,.json">
@@ -536,7 +537,7 @@ async function act(action,v,b){
     case 'edit':editing=structuredClone(data.entries.find(e=>e.id===activeId));close();return openPage('tonight');
     case 'cancelEdit':return openPage('journal');
     case 'dropEdit':editing=null;close();return openPage(v);
-    case 'trash':show('trash','Delete this entry?',`<p>This permanently removes it from this browser. Companion progress stays.</p><div class="actions"><button class="outline" data-do="read" data-val="${activeId}">Cancel</button><button class="danger" data-do="confirmTrash">Delete</button></div>`);return;
+    case 'trash':show('trash','Delete this entry?',`<p>This removes it from your journal${window.duskCloud?.journal?' across synced devices':''}. Companion progress stays.</p><div class="actions"><button class="outline" data-do="read" data-val="${activeId}">Cancel</button><button class="danger" data-do="confirmTrash">Delete</button></div>`);return;
     case 'confirmTrash':return commit({...data,entries:data.entries.filter(e=>e.id!==activeId)},()=>{close();render();flash('Entry deleted.')});
     case 'close':return dismiss();
     case 'account':return account.home();
@@ -678,7 +679,7 @@ async function boot(){
     return
   }
   try{
-    const state=await duskVault.open(session);
+    const state=await duskVault.open(session,defaults());
     if(state)assign(state);
     if(data.version!==1)throw Error('Unknown journal format');
     if(typeof pref.roomFirst!=='boolean')pref.roomFirst=true;

@@ -7,11 +7,14 @@ const online=document.documentElement.hasAttribute('data-street');
 const $=selector=>document.querySelector(selector);
 const sheet=$('#sheet');
 let session=null,channel,notice='',busy=false,leaving=false,checking=false,stale=false;
+let mailLink=null;
+const formTokens=new WeakMap();
 const open=()=>sheet.open&&sheet.dataset.modal==='account';
 const nick=s=>s?.username||'Traveler '+s?.id;
 const known={google:'Google',apple:'Apple',password:'Email and password'};
 const messages={
  created:'Your guest progress is now part of your account.',
+ reset:'Password updated. Sign in with your new password.',
  'signed-in':'Welcome back. Your guest is saved in this browser.',
  linked:'Your new sign-in method is ready.',
  unavailable:'This sign-in method is unavailable. Try another way to continue.',
@@ -44,7 +47,7 @@ function chip(){
  if(!online||!session)return '';
  const guest=session.guest;
  return '<button type="button" data-q="account" id="daChip" title="Account &amp; profile">'+
-   icon(guest?'BookmarkPlus':'BadgeCheck',21)+'<span><small>'+(guest?'Guest':'Account')+'</small><b>'+
+   icon(guest?'BookmarkPlus':'BadgeCheck',21)+'<span><small>'+(guest?'Guest':esc(window.duskCloud?.label||'Account'))+'</small><b>'+
    esc(guest?'Save progress':nick(session))+'</b></span></button>'
 }
 function update(s){
@@ -79,15 +82,28 @@ async function refresh(){
  checking=true;
  try{
   const next=await request('session');
-  if(next.saveKey!==session.saveKey||next.id!==session.id)return changedPlayer();
-  const wasGuest=session.guest;
+  if(next.saveKey!==session.saveKey||next.id!==session.id||next.guest!==session.guest)return changedPlayer();
+  const wasVerified=session.verified;
   update(next);
-  if(wasGuest!==next.guest&&open())home()
+  if(open()&&wasVerified!==next.verified&&$('.daPrivate'))home()
  }catch{/* Do not discard a playable local scene on a transient disconnect. */}
  finally{checking=false}
 }
+// Keep single-use secrets out of navigation history, form markup and API URLs.
+// The link only opens a confirmation screen. No token is redeemed on a GET.
+function takeMailLink(){
+ const url=new URL(location.href);
+ if(!/^#(?:verify|reset)=/.test(url.hash))return false;
+ const params=new URLSearchParams(url.hash.slice(1)),action=params.keys().next().value;
+ url.hash='';
+ history.replaceState(history.state,'',url);
+ const token=params.get(action);
+ mailLink={action,token:params.size===1&&/^[a-zA-Z0-9_-]{24,160}$/.test(token)?token:''};
+ return true
+}
 async function start(){
  if(!online)return null;
+ takeMailLink();
  if(navigator.cookieEnabled===false)throw Error('Dusk needs cookies.');
  // Serialize initial cookie creation across first-time tabs where available.
  const load=()=>request('session');
@@ -109,7 +125,16 @@ async function start(){
  return session
 }
 function ready(){
- if(notice){home(notice);notice=''}
+ if(!online)return;
+ window.addEventListener('hashchange',()=>{
+  if(takeMailLink()&&!busy&&!leaving)mailScreen()
+ });
+ if(mailLink)mailScreen();
+ else if(notice){
+  if(notice===messages.reset&&session.guest)credentials('login',notice);
+  else home(notice)
+ }
+ notice=''
 }
 function button(key,label,img='',style=''){
  return '<button type="button" class="daAction '+style+'" data-da="'+key+'">'+(img?icon(img,17):'')+esc(label)+'</button>'
@@ -144,18 +169,33 @@ const submit=(label,sym)=>'<button class="daAction daPrimary" type="submit">'+ic
 function username(){
  return '<label>Public username<input name="username" autocomplete="nickname" maxlength="24" minlength="3" placeholder="Choose a name for the market" required value="'+esc(session.username)+'"></label>'
 }
+function emailInput(value=''){
+ return '<label>Email<input type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="you@example.com" value="'+esc(value)+'"></label>'
+}
+function passwordInput(label,create=false,name='password'){
+ return '<label>'+label+'<span class="daSecret"><input name="'+name+'" type="password" required autocomplete="'+(create?'new-password':'current-password')+'" '+
+  (create?'minlength="12" maxlength="128" placeholder="At least 12 characters"':'placeholder="Your password"')+'>'+
+  '<button type="button" data-da="reveal" aria-label="Show password">'+icon('Eye',20)+'</button></span></label>'
+}
 function credentials(mode,message=''){
  const signup=mode==='signup';
- const pass=signup?'new-password':'current-password';
  draw('Account & profile',portrait(session)+
   '<div class="daChoice">'+button('signup','Create account','',signup?'daSelected':'')+button('login','Sign in','',signup?'':'daSelected')+'</div>'+
-  '<p class="daHint">'+(signup?'Keep this traveler, your shop, stamps and purchases. Room designs and journal entries stay in this browser.':'Switch to an existing account. Sign out on this browser to return to this guest. The two players stay separate.')+'</p>'+
-  '<form data-da-form="'+mode+'" class="daForm">'+(signup?username():'')+
-  '<label>Email<input type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="you@example.com"></label>'+
-  '<label>Password<span class="daSecret"><input name="password" type="password" required autocomplete="'+pass+'" '+(signup?'minlength="12" maxlength="128" placeholder="At least 12 characters"':'placeholder="Your password"')+'>'+
-  '<button type="button" data-da="reveal" aria-label="Show password">'+icon('Eye',20)+'</button></span></label>'+
+  '<p class="daHint">'+(signup?'Keep this traveler and sync your rooms, companion, outfits and designs across devices. Your journal stays here unless you choose to sync it.':'Switch to an existing account. Sign out on this browser to return to this guest. The two players stay separate.')+'</p>'+
+  '<form data-da-form="'+mode+'" class="daForm">'+(signup?username():'')+emailInput()+passwordInput('Password',signup)+
   submit(signup?'Save guest progress':'Sign in',signup?'BookmarkPlus':'LockKeyholeOpen')+'</form>'+
+  (signup?'':'<div class="daLinks daForgot">'+button('forgot','Forgot password?')+'</div>')+
   providerForms(mode)+'<div class="daLinks">'+button('edit','Edit guest profile','Pencil')+button('done','Keep playing as guest')+'</div>',message)
+}
+function emailDetails(){
+ if(!session.email)return '';
+ return '<div class="daAddress"><b>'+esc(session.email)+'</b>'+
+  (session.verified?'<span class="daVerified">'+icon('BadgeCheck',16)+'Verified</span>':'<span>'+icon('Mail',16)+'Unverified</span>')+'</div>'+
+  (!session.mailEnabled?'<p>Email delivery is off. Save recovery codes now so you can reset your password later.</p>':
+   !session.verified?'<p>Verify your email to enable password resets by email.</p>':'')+
+  '<div class="daLine">'+(session.mailEnabled&&!session.verified?
+    '<form data-da-form="resend">'+submit('Resend link','Send')+'</form>':'')+
+    button('codes','Recovery codes','ShieldCheck')+'</div>'
 }
 function home(message=''){
  if(!session)return;
@@ -165,10 +205,10 @@ function home(message=''){
  draw('Account & profile',portrait(session)+
   '<div class="daLine">'+button('edit','Edit public profile','Pencil','daPrimary')+button('done','Back to Dusk','MoonStar')+'</div>'+
   '<div class="daPrivate"><h3>'+icon('LockKeyhole',16)+'Private account details</h3>'+
-  (session.email?'<p>'+esc(session.email)+'</p>':'')+
-  '<p>Sign-in methods · '+esc(methods)+'</p></div>'+
+  '<p>Sign-in methods · '+esc(methods)+'</p>'+emailDetails()+'</div>'+
   providerForms('link')+
-  '<p class="daHint">Your published shop, purchases and stamps follow your account. Private saves like your journal and room stay on this browser.</p>'+
+  button('sync','Cloud saves · '+(window.duskCloud?.label||'Account'),'CloudMoon','daSync')+
+  '<p class="daHint">Your game syncs across devices. Manage private journal sync in Cloud saves.</p>'+
   '<div class="daLinks">'+button('signout','Sign out','Lock')+'</div>',message)
 }
 function edit(){
@@ -190,6 +230,43 @@ async function profile(id,look){
   }
  }catch(err){if(open()&&frame.isConnected)error(err.message)}
 }
+const newPassword=()=>passwordInput('New password',true)+passwordInput('Repeat new password',true,'repeat');
+function forgot(message=''){
+ draw('Recover your account',
+   (session.mailEnabled?'<form class="daForm" data-da-form="forgot"><p>Enter your verified email to request a 30-minute reset link.</p>'+emailInput()+submit('Send reset link','Send')+'</form><div class="daOr">or</div>':'<p>Email delivery is off. Enter a recovery code saved from your account.</p>')+
+   button('use-code','Use a recovery code','ShieldCheck')+button('login','Back to sign in','ChevronLeft'),message)
+}
+function resetByCode(){
+ draw('Use a recovery code','<form class="daForm" data-da-form="reset">'+emailInput()+
+  '<label>Recovery code<input name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="40"></label>'+
+  newPassword()+'<p>Resetting signs out all devices and retires all previous codes.</p>'+submit('Change password','Lock')+'</form>'+button('forgot','Go back'))
+}
+function mailScreen(needsPassword=false){
+ const {action,token}=mailLink;
+ if(!token)return draw('Invalid link','<p>Open the complete link in your email or ask for a fresh link.</p>'+button('home','Back to account'));
+ const reset=action==='reset';
+ draw(reset?'Reset your password':'Verify your email',
+  '<form class="daForm" data-da-form="'+action+'">'+
+  (reset?newPassword()+'<p>This signs out every device and retires all recovery codes. Your progress stays with your account.</p>':
+    '<p>Confirm this address only if you requested the link from Dusk.</p>'+(needsPassword?passwordInput('Password for the account in the email'):''))+
+  submit(reset?'Change password':'Verify email',reset?'Lock':'BadgeCheck')+'</form>'+button('done','Cancel'));
+ formTokens.set($('.daForm'),token)
+}
+function codes(){
+ draw('Recovery codes','<p>Keep a set of six codes somewhere private. Each code can reset your password without access to your inbox.</p>'+
+  '<form class="daForm" data-da-form="recovery">'+passwordInput('Current password')+
+  '<p>Generating a set replaces your old codes. Codes expire after one year.</p>'+submit('Generate new codes','ShieldCheck')+'</form>'+button('home','Back to account'))
+}
+function showCodes(codes){
+ draw('Save these codes','<p>Only shown once. Save them in a password manager or print a copy. Using any one of them retires the entire set.</p>'+
+   '<pre class="daCodes">'+esc(codes.join('\n'))+'</pre>'+
+   '<div class="daLine">'+button('download-codes','Download codes','Download','daPrimary')+button('home','Done','Check')+'</div>')
+}
+function downloadCodes(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['Dusk recovery codes · '+new Date().toLocaleDateString()+'\n'+$('.daCodes').textContent+'\nKeep private. All expire after a year or one password reset.'],{type:'text/plain'}));
+ a.download='Dusk-recovery-codes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
 function signout(){
  draw('Sign out?',portrait(session)+'<p class="daHint">Your account will keep your online progress. Dusk will reopen your previous guest on this browser, or create a new guest if there isn’t one.</p>'+
  '<form class="daLine" data-da-form="logout">'+button('home','Stay signed in')+submit('Sign out','Lock')+'</form>')
@@ -208,14 +285,37 @@ async function send(form){
  try{
   if(!await flush())return recovery(true);
   if(!open()||!form.isConnected)return;
+  if(mode==='reset'){
+   if(body.password!==body.repeat)throw Error('The two passwords must match.');
+   delete body.repeat
+  }
+  if(formTokens.has(form))body.token=formTokens.get(form);
+  if(['login','logout','provider'].includes(mode)&&window.duskCloud&&!await window.duskCloud.beforeSwitch())
+    if(mode!=='logout'||!confirm('Your latest changes are saved only on this browser. Sign out anyway? Return on this device to sync them.'))
+     throw Error('Your progress is saved here but hasn’t synced yet. Open Cloud saves to review.');
   if(mode==='provider'){form.submit();return}
   const next=await request(mode,body);
+  if(mode==='forgot')return forgot('If this address is verified, a reset link will arrive shortly. Check your spam folder too.');
+  if(mode==='recovery')return showCodes(next.codes);
+  if(mode==='resend')return home('New verification link sent. It expires in 24 hours.');
+  if(mode==='verify'){
+   if(next.needsPassword)return mailScreen(true);
+   mailLink=null;
+   if(next.current)update({...session,verified:true});
+   notify();return home('Email verified. You can now reset your password by email.')
+  }
   notify();
+  if(mode==='reset'){
+   mailLink=null;
+   if(next.signedOut){leaving=true;location.replace('/?account=reset');return}
+   return session.guest?credentials('login',messages.reset):home('Password updated.')
+  }
   if(mode==='login'||mode==='logout'||next.id!==session.id||next.saveKey!==session.saveKey){
    leaving=true;location.reload();return
   }
   update(next);
-  const text=mode==='signup'?'Account created. Your guest progress is saved.':'Public profile updated.';
+  if(mode==='signup')await window.duskCloud?.registered(next);
+  const text=mode==='signup'?'Account created. '+(next.verificationSent?'Check your email to verify your address.':next.mailEnabled?'Couldn’t send your link. Try Resend link.':'Keep recovery codes for password resets.'):'Public profile updated.';
   if(open())home(text);else flash(text)
  }catch(e){
   error(e.name==='TimeoutError'||e.name==='TypeError'?'Dusk couldn’t reach your account. Check your connection and try again.':e.message)
@@ -239,6 +339,11 @@ document.addEventListener('click',e=>{
  case 'signup':case 'login':credentials(b.dataset.da);break;
  case 'edit':edit();break;
  case 'signout':signout();break;
+ case 'sync':window.duskCloud.open();break;
+ case 'forgot':forgot();break;
+ case 'use-code':resetByCode();break;
+ case 'codes':codes();break;
+ case 'download-codes':downloadCodes();break;
  case 'reveal':{
   const input=b.previousElementSibling,visible=input.type==='password';
   input.type=visible?'text':'password';b.ariaLabel=visible?'Hide password':'Show password';
@@ -246,5 +351,5 @@ document.addEventListener('click',e=>{
  }
  }
 });
-return {get session(){return session},get online(){return online},start,ready,home,profile,chip,street};
+return {get session(){return session},get online(){return online},flushLocal:flush,game:ctx.game,draw,button,flash,start,ready,home,profile,chip,street};
 };

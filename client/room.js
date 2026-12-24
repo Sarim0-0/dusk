@@ -6,7 +6,7 @@ const art=window.duskInterior, catalog=window.duskPieces;
 catalog.shopGift={name:'Market keepsake',category:'Special',w:150,h:130,colors:['#e5b58b','#fac686']};
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const uid=()=>crypto.randomUUID(),clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
-const clone=structuredClone,night=()=>api.data.nights.length;
+const clone=structuredClone,night=()=>api.data.nights.length+(api.data.nightOffset||0);
 const attrs=(a,v='')=>`data-r="${a}" data-v="${esc(v)}"`;
 const btn=(a,label,i,v='',cls='',on=null)=>`<button type="button" ${attrs(a,v)} class="${cls}" ${on===null?'':'aria-pressed="'+on+'"'} title="${esc(label)}" aria-label="${esc(label)}">${i?icon(i,18):''}<span>${esc(label)}</span></button>`;
 const mini=(a,label,i,v='',on=null)=>btn(a,label,i,v,'mini',on);
@@ -442,7 +442,7 @@ function help(){
     <p><b>Decorate.</b> Tap a piece to restyle it or drag to move it. Switch on the grid to snap every 20 units. The Layers button by the grid carries small objects with their furniture.</p>
     <p><b>Reach hidden items.</b> Use the Layers tab to select, lock or hide a piece. Zoom in for precise placement, then drag the background to pan.</p>
     <p><b>Keys.</b> Use the arrow keys to nudge or hold Shift for bigger steps. Delete removes a selected object. Ctrl or Command with Z undoes an edit. Escape leaves the editor.</p>
-    <p><b>Keep a layout.</b> Select the room name to duplicate, rename or create a room. Changes save automatically in this browser.</p></div>`);
+    <p><b>Keep a layout.</b> Select the room name to duplicate, rename or create a room. Changes save automatically.</p></div>`);
 }
 function importRoom(source,privateBackup=false){
   if(!source||source.format!=='DuskLayout1'||!Array.isArray(source.items)||source.items.length>160)throw Error();
@@ -585,6 +585,7 @@ function handle(a,v,b){
       if(!title){$('#rTitle').focus();return}
       if(mode==='rename'){h.rooms[+src].name=title;close();resetView();break}
       const layout=mode==='copy'?clone(h.rooms[+src]):build(src);layout.name=title;
+      if(mode==='copy')for(const item of layout.items)item.id=uid();
       addRoom(layout);break
     }
     case 'layout':{

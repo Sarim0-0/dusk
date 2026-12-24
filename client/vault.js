@@ -1,5 +1,5 @@
 // The server keeps the same saveKey when a guest signs up. It is only a
-// namespace. The private snapshot and its encryption key stay in this browser.
+// namespace. This device key stays here. sync.js handles account copies.
 window.duskVault = (() => {
   let db, key, revision = 0, pending = Promise.resolve();
   let prefix;

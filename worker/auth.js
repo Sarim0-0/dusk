@@ -4,6 +4,9 @@ import { randomBytes, createHash, scryptSync, timingSafeEqual } from 'node:crypt
 import { Buffer } from 'node:buffer';
 import { providers, beginProvider, finishProvider } from './providers.js';
 
+import {saves} from './saves.js';
+import {mailEnabled,sendLink} from './mail.js';
+
 const DAY = 86400;
 const random = () => randomBytes(32).toString('hex');
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -18,7 +21,7 @@ function cookie(req, token, account) {
 const secretOf = req => (req.headers.get('cookie') || '').split(/;\s*/)
   .find(t => t.startsWith(cookieName(req)+'='))?.split('=')[1];
 const sessionQuery = `SELECT s.id AS sid, s.parked, s.expires, p.id, p.owner, p.username,
- p.bio, p.registered, p.suspended, p.email, (p.google_sub IS NOT NULL) AS google,
+ p.bio, p.registered, p.suspended, p.email, p.verified, p.credential_version, (p.google_sub IS NOT NULL) AS google,
  (p.apple_sub IS NOT NULL) AS apple FROM dusk_sessions s JOIN players p ON p.id=s.player
  WHERE s.id=? AND s.expires>?`;
 async function lookup(db, id) {
@@ -35,11 +38,11 @@ function info(row,env) {
   return {
     id:row.id, saveKey:hash('local:'+row.owner), guest:!row.registered,
     username:row.username||'', bio:row.bio, email:row.email||'',
-    providers:providers(env), linked:[row.email&&'password',row.google&&'google',row.apple&&'apple'].filter(Boolean)
+    verified:!!row.verified, mailEnabled:mailEnabled(env), providers:providers(env), linked:[row.email&&'password',row.google&&'google',row.apple&&'apple'].filter(Boolean)
   };
 }
-function respond(env, row, setCookie) {
-  return Response.json(info(row,env),{headers:setCookie?{'Set-Cookie':setCookie}:{}});
+function respond(env, row, setCookie, extra={}) {
+  return Response.json({...info(row,env),...extra},{headers:setCookie?{'Set-Cookie':setCookie}:{}});
 }
 // Expiring rate buckets store neither the raw address nor the email.
 async function throttle(req,db,scope,max,subject=req.headers.get('CF-Connecting-IP')||'local') {
@@ -93,6 +96,102 @@ function matches(password,record) {
   const actual=derive(password,salt||'0'.repeat(32));
   return version==='s1' && timingSafeEqual(actual,Buffer.from(value,'hex'));
 }
+const tokenDigest=(purpose,value)=>hash('dusk:'+purpose+':'+value);
+async function issueLink(env,row,purpose){
+  if(!mailEnabled(env))return false;
+  const db=env.DB,token=random(),now=Date.now(),digest=tokenDigest(purpose,token);
+  const expires=now+(purpose==='reset'?1800:DAY)*1000;
+  const [,added]=await db.batch([
+    db.prepare('DELETE FROM account_tokens WHERE expires<=? OR (player=? AND purpose=?)').bind(now,row.id,purpose),
+    db.prepare(`INSERT INTO account_tokens(digest,player,purpose,created,expires,version)
+      SELECT ?,id,?,?,?,credential_version FROM players WHERE id=? AND credential_version=? AND suspended=0`)
+      .bind(digest,purpose,now,expires,row.id,row.credential_version)
+  ]);
+  if(!added.meta.changes)return false;
+  if(await sendLink(env,row.email,purpose,token))return true;
+  await db.prepare('DELETE FROM account_tokens WHERE digest=?').bind(digest).run();
+  return false;
+}
+async function sendReset(env,email){
+  const target=await env.DB.prepare(`SELECT id,email,credential_version FROM players
+    WHERE email=? AND verified IS NOT NULL AND password_hash IS NOT NULL AND suspended=0`).bind(email).first();
+  if(target)await issueLink(env,target,'reset');
+}
+async function recovery(req,env,ctx,row,action,b){
+  const db=env.DB,now=Date.now();
+  const q=(sql,...args)=>db.prepare(sql).bind(...args);
+  const bad=()=>failure(400,'This link or code is invalid or has expired.');
+  await throttle(req,db,'recovery:'+action,20);
+  if(action==='resend'){
+    if(!row.email||row.verified)failure(400,'Check your email verification status.');
+    await throttle(req,db,'verify-mail',4,row.email);
+    if(!await issueLink(env,row,'verify'))failure(400,'Email delivery is unavailable. Try again later.');
+    return Response.json({sent:true});
+  }
+  if(action==='forgot'){
+    if(!mailEnabled(env))failure(400,'Email is unavailable. Use a recovery code.');
+    const {email}=credentials({email:b.email,password:'unused-value'});
+    await throttle(req,db,'reset-mail',4,email);
+    const pending=sendReset(env,email).catch(()=>{});
+    if(ctx?.waitUntil)ctx.waitUntil(pending);
+    else await pending;
+    return Response.json({ok:true});
+  }
+  if(action==='recovery'){
+    if(!row.email||!row.registered)failure(400,'Sign in with a password first.');
+    await throttle(req,db,'create-codes',6,String(row.id));
+    const {password}=credentials({email:row.email,password:b.password});
+    const record=await q('SELECT password_hash FROM players WHERE id=? AND credential_version=?',row.id,row.credential_version).first();
+    if(!matches(password,record?.password_hash))failure(401,'Check your password.');
+    const codes=Array.from({length:6},()=>randomBytes(12).toString('hex'));
+    const ops=[q(`DELETE FROM account_tokens WHERE player=? AND purpose='code' AND version=?`,row.id,row.credential_version)];
+    for(const code of codes){
+      ops.push(q(`INSERT INTO account_tokens(digest,player,purpose,created,expires,version)
+        SELECT ?,id,'code',?,?,credential_version FROM players WHERE id=? AND credential_version=? AND
+        EXISTS(SELECT 1 FROM dusk_sessions WHERE id=? AND player=players.id AND expires>?) RETURNING player`,
+        tokenDigest('code',code),now,now+365*DAY*1000,row.id,row.credential_version,row.sid,now));
+    }
+    const created=await db.batch(ops);
+    if(!created[1].results.length)return switched();
+    return Response.json({codes:codes.map(code=>code.toUpperCase().match(/.{4}/g).join('-'))});
+  }
+  const code=action==='reset'&&typeof b.code==='string';
+  const purpose=code?'code':action;
+  const secret=code?b.code.replace(/[\s-]/g,'').toLowerCase():b.token;
+  if(typeof secret!=='string'||!(code?/^[\da-f]{24}$/:/^[\da-f]{64}$/).test(secret))bad();
+  const digest=tokenDigest(purpose,secret);
+  const valid=`EXISTS(SELECT 1 FROM account_tokens t WHERE t.player=players.id AND t.digest=?
+    AND t.purpose=? AND t.expires>? AND t.version=players.credential_version)`;
+  const target=await q('SELECT id,email,credential_version,password_hash FROM players WHERE suspended=0 AND '+valid,digest,purpose,now).first();
+  if(!target)bad();
+  if(action==='verify'){
+    // A verification opened on another device also requires the account password.
+    if(target.id!==row.id){
+      if(!b.password)return Response.json({needsPassword:true});
+      if(!matches(credentials({email:target.email,password:b.password}).password,target.password_hash))bad();
+    }
+    const [verified]=await db.batch([
+      q('UPDATE players SET verified=? WHERE id=? AND verified IS NULL AND '+valid+' RETURNING id',now,target.id,digest,purpose,Date.now()),
+      q('DELETE FROM account_tokens WHERE digest=?',digest)
+    ]);
+    if(!verified.results.length)bad();
+    return Response.json({verified:true,current:target.id===row.id});
+  }
+  const {email,password}=credentials({email:code?b.email:target.email,password:b.password});
+  if(target.email!==email)bad();
+  const record=encodePassword(password);
+  // Consume the token and revoke every existing session in one transaction.
+  // The fresh, randomized password record guards the dependent operations.
+  const won='EXISTS(SELECT 1 FROM players WHERE id=? AND password_hash=?)';
+  const [changed]=await db.batch([
+    q('UPDATE players SET password_hash=?,credential_version=credential_version+1 WHERE id=? AND '+valid+' RETURNING id',
+      record,target.id,digest,purpose,Date.now()),
+    q('DELETE FROM dusk_sessions WHERE player=? AND '+won,target.id,target.id,record),
+    q('DELETE FROM account_tokens WHERE player=? AND '+won,target.id,target.id,record)
+  ]);
+  if(!changed.results.length)bad();
+  return Response.json({ok:true,signedOut:target.id===row.id});
+}
 const collision = e => /UNIQUE constraint failed/i.test(String(e?.message));
 const providerCol = name => name==='google'?'google_sub':name==='apple'?'apple_sub':failure(400,'Unknown provider.');
 // A successful change rotates the cookie. Transactions bind the old session
@@ -129,8 +228,8 @@ async function transition(req,env,row,action,args={}) {
   } else return null;
   const targetSql=typeof target==='string'?'(SELECT id FROM players WHERE owner=?)':'?';
   sql(`UPDATE dusk_sessions SET id=?,player=${targetSql},parked=?,expires=?
-    WHERE id=? AND player=? AND expires>? RETURNING id`,
-    sid,target,parked,now+life(registered)*1000,row.sid,row.id,now);
+    WHERE id=? AND player=? AND expires>? ${args.passwordHash&&action==='login'?'AND EXISTS(SELECT 1 FROM players WHERE id=? AND password_hash=?)':''} RETURNING id`,
+    sid,target,parked,now+life(registered)*1000,row.sid,row.id,now,...(args.passwordHash&&action==='login'?[target,args.passwordHash]:[]));
   const result=await db.batch(operations);
   if (!result.at(-1).results?.length) return null;
   const session=await lookup(db,sid);
@@ -174,7 +273,7 @@ async function jsonInput(req,limit) {
   if(!data||Array.isArray(data)||typeof data!=='object')failure(400,'Check the request.');
   return data;
 }
-export async function dispatch(req,env,game) {
+export async function dispatch(req,env,game,ctx) {
   const url=new URL(req.url),db=env.DB,path=url.pathname;
   const route=path.match(/^\/auth\/(google|apple)\/(start|callback)$/);
   if (route?.[2]==='callback') return callback(req,env,route[1]);
@@ -191,6 +290,11 @@ export async function dispatch(req,env,game) {
     return respond(env,row);
   }
   if (!row) return switched();
+  if (path==='/auth/save'){
+    if(req.headers.get('X-Dusk-Player')!==String(row.id))return switched();
+    if(!get)await throttle(req,db,'save',600,String(row.id));
+    return saves(req,env,row,jsonInput);
+  }
   if (get && path==='/auth/profile') {
     const id=Number(url.searchParams.get('id'));
     if (!Number.isSafeInteger(id)||id<1)failure(400,'Choose a player.');
@@ -218,6 +322,7 @@ export async function dispatch(req,env,game) {
   }
   const fields=await jsonInput(req,4096);
   const action=path.substring('/auth/'.length);
+  if(['verify','resend','recovery','forgot','reset'].includes(action))return recovery(req,env,ctx,row,action,fields);
   if(!['profile','signup','login','logout'].includes(action))failure(404,'Not found.');
   try {
     if(action==='profile') {
@@ -241,11 +346,16 @@ export async function dispatch(req,env,game) {
       } else {
         const account=await db.prepare('SELECT id,password_hash,suspended FROM players WHERE email=?').bind(email).first();
         if(!matches(password,account?.password_hash)||account?.suspended)failure(401,'The email or password did not match.');
-        args={id:account.id};
+        args={id:account.id,passwordHash:account.password_hash};
       }
     }
     const change=await transition(req,env,row,action,args);
-    return change?respond(env,change.session,change.setCookie):switched();
+    if(!change)return switched();
+    if(action==='signup'&&mailEnabled(env)){
+      const verificationSent=await issueLink(env,change.session,'verify').catch(()=>false);
+      return respond(env,change.session,change.setCookie,{verificationSent});
+    }
+    return respond(env,change.session,change.setCookie);
   }catch(e) {
     if(collision(e))failure(409,action==='profile'?'This username is taken.':'This username or email is already in use. Sign in or choose another.');
     throw e;

@@ -14,6 +14,8 @@ for (const test of [
   "boutique-test.mjs",
   "vault-test.mjs",
   "providers-test.mjs",
+  "sync-test.mjs",
+  "cloud-test.mjs",
   "account-test.mjs"
 ]) {
   execFileSync(process.execPath,['--no-warnings',test],{stdio:'inherit'});
